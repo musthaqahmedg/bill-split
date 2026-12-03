@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Vibe Out",
+    "name": "Vaybee",
     "slug": "bill-split-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "billsplitmobile",
+    "scheme": ["vaybee", "billsplitmobile"],
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0E0E13",
     "android": {

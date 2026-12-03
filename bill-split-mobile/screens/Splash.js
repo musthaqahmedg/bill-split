@@ -6,7 +6,7 @@ import { BRAND, F } from '../services/theme';
 // Plays once at app start, tap anywhere to skip. Every blink runs on the phone's UI thread (native driver).
 const PINK = '#FF2BD6';
 const BLUE = '#4D6BFF';
-const LETTER_AT = [350, 550, 750, 1220, 1450, 1600, 1750]; // ms
+const LETTER_AT = [350, 550, 750, 1220, 1420, 1620]; // ms: VAY · BEE
 const FRAME_AT = 2000;
 const DONE_AT = 4300; // the lit name stays on screen ~2 s before moving on
 
