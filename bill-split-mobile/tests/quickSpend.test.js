@@ -1,0 +1,44 @@
+// ⚡ Back Tap / Shortcuts spend links. Run: npm test
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { catFrom, onSpend, parseSpendUrl, pushSpend } from '../services/quickSpend.js';
+
+test('plain link opens Quick add', () => {
+  assert.deepEqual(parseSpendUrl('vaybee://spend'), { open: true, cat: null, note: '' });
+  assert.deepEqual(parseSpendUrl('exp://u.expo.dev/abc/--/spend'), { open: true, cat: null, note: '' });
+});
+
+test('link with amount saves straight away', () => {
+  assert.deepEqual(parseSpendUrl('vaybee://spend?amount=250&cat=food&note=chai%20%26%20puffs'), { amount: 250, cat: 'snacks', note: 'chai & puffs' });
+  assert.deepEqual(parseSpendUrl('vaybee://spend?amount=₹1,250.50&cat=Uber'), { amount: 1250.5, cat: 'cab', note: '' });
+});
+
+test('bad or missing amount just opens Quick add', () => {
+  assert.equal(parseSpendUrl('vaybee://spend?amount=abc').open, true);
+  assert.equal(parseSpendUrl('vaybee://spend?amount=0').open, true);
+  assert.equal(parseSpendUrl('vaybee://spend?amount=-50').open, true);
+});
+
+test('other links are ignored', () => {
+  assert.equal(parseSpendUrl('vaybee://party/123'), null);
+  assert.equal(parseSpendUrl('vaybee://spending-report'), null);
+  assert.equal(parseSpendUrl(''), null);
+});
+
+test('category words map to our categories', () => {
+  assert.equal(catFrom('Taxi'), 'cab');
+  assert.equal(catFrom('beer'), 'drinks');
+  assert.equal(catFrom('movie'), 'entry');
+  assert.equal(catFrom('random thing'), 'other');
+  assert.equal(catFrom(''), null);
+});
+
+test('a link that arrives before the app is ready waits, then is handed over once', () => {
+  const got = [];
+  pushSpend({ open: true });
+  const off = onSpend((r) => got.push(r));
+  pushSpend({ amount: 10, cat: 'cab', note: '' });
+  off();
+  pushSpend({ open: true }); // nobody listening → waits
+  assert.equal(got.length, 2);
+});

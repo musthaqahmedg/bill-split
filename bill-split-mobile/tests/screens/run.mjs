@@ -20,7 +20,7 @@ const stubs = {
     b.onResolve({ filter: /^react-native$/ }, () => ({ path: join(mobile, 'node_modules/react-native-web/dist/index.js') }));
     // one React for everything (the website and the app folders each have their own copy)
     b.onResolve({ filter: /^react(-dom)?(\/.*)?$/ }, (x) => ({ path: require.resolve(x.path, { paths: [mobile] }) }));
-    b.onResolve({ filter: /^expo-haptics$|services\/profile$|supabaseBrowser$|services\/bills$|services\/pockets$|services\/upi$|^expo-sharing$|^react-native-view-shot$|^qrcode$/ }, (a) => ({ path: a.path, namespace: 'stub' }));
+    b.onResolve({ filter: /^expo-haptics$|services\/profile$|supabaseBrowser$|services\/bills$|services\/pockets$|services\/upi$|^expo-sharing$|^react-native-view-shot$|^qrcode$|services\/expenses$|services\/budgetWarn$|components\/SafeGradient$|^expo-linking$|^react-native-safe-area-context$/ }, (a) => ({ path: a.path, namespace: 'stub' }));
     b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({
       loader: 'js',
       contents: a.path === 'expo-haptics'
@@ -28,10 +28,15 @@ const stubs = {
         : a.path.endsWith('services/bills')
           ? 'const n=async()=>{};export const getBill=async()=>window.__bill;export const getSelfClaims=async()=>[];export const getBillPhones=async()=>window.__phones||{};export const setBillsSent=async(id,s)=>{window.__sent.push(s);return s?"x":null;};export const setSentAmount=async(id,a)=>{window.__amounts.push([id,a]);};export const applySelfClaims=(f)=>f;export const billToFlow=(b)=>b;export const archiveBill=n,deleteBill=n,dismissSelfClaims=n,setNote=n,setPaid=n,setPayer=n;'
         : a.path.endsWith('services/pockets')
-          ? 'export const getPockets=async()=>({setup:false,pockets:[]});export const billPocketOf=async()=>null;export const alertAfterSpend=()=>{};export const suggestBillPocket=()=>null;export const tagBill=async()=>{};'
+          ? 'export const getPockets=async()=>({setup:false,pockets:[]});export const billPocketOf=async()=>null;export const alertAfterSpend=()=>{};export const suggestBillPocket=()=>null;export const tagBill=async()=>{};export const pocketFor=()=>null;'
         : a.path.endsWith('services/upi')
           ? 'export const knownUpi=async()=>null;export const openUpi=async()=>{};export const rememberUpi=async()=>{};export const UPI_APPS=[];export const validUpi=()=>true;'
         : a.path === 'expo-sharing' ? 'export const shareAsync=async()=>{};export const isAvailableAsync=async()=>false;'
+        : a.path.endsWith('services/expenses') ? 'export const addExpense=async(e)=>{window.__expenses.push(e);};export const listExpenses=async()=>[];export const removeExpense=async()=>{};'
+        : a.path.endsWith('components/SafeGradient') ? 'import { View } from "react-native";export const LinearGradient=View;export default View;'
+        : a.path === 'react-native-safe-area-context' ? 'import { View } from "react-native";export const initialWindowMetrics=null;export const SafeAreaProvider=({children})=>children;export const SafeAreaView=View;export const useSafeAreaInsets=()=>({top:0,bottom:0,left:0,right:0});'
+        : a.path === 'expo-linking' ? 'export const createURL=(p,o)=>"vaybee://"+p+(o&&o.queryParams?"?"+new URLSearchParams(o.queryParams).toString():"");export const getInitialURL=async()=>null;export const addEventListener=()=>({remove(){}});'
+        : a.path.endsWith('services/budgetWarn') ? 'export const checkBudgetWarning=()=>{};'
         : a.path === 'qrcode' ? 'export default { toDataURL: async (t) => { window.__qr = t; return "data:image/png;base64,iVBORw0KGgo="; } };'
         : a.path === 'react-native-view-shot' ? 'export const captureRef=async()=>"";'
         : a.path.endsWith('supabaseBrowser')
@@ -40,7 +45,7 @@ const stubs = {
     }));
   },
 };
-const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx' };
+const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx' };
 for (const name of Object.keys(ENTRY)) {
   const entry = join(here, ENTRY[name]);
   await esbuild.build({
@@ -241,6 +246,24 @@ console.log('\n📤 Send each friend their bill (app)');
   check('then the next friend', await has('Next: Alina → Send (2/2)'));
   await p.getByText(/Next: Alina/).click(); await p.waitForTimeout(200);
   check('queue ends after the last friend', !(await has('Next:')));
+  await p.close();
+}
+
+console.log('\n⚡ Back Tap: add a spend from outside the app');
+{
+  const p = await newPage();
+  const has = async (t) => (await p.getByText(t, { exact: false }).count()) > 0;
+  await p.goto(page('backtap')); await p.waitForTimeout(500);
+  await p.evaluate(() => window.__go('vaybee://spend?amount=250&cat=chai&note=with%20puffs')); await p.waitForTimeout(300);
+  check('link with an amount saves straight away', JSON.stringify(await p.evaluate(() => window.__expenses)) === JSON.stringify([{ category: 'snacks', amount: 250, note: 'with puffs' }]));
+  check('and shows Saved', (await p.evaluate(() => window.__alerts)).some((a) => a[0] === '✅ Saved' && a[1].includes('₹250')));
+  check('Quick add did not open for it', !(await has('💸 Quick add')));
+  await p.evaluate(() => window.__go('vaybee://spend?cat=taxi')); await p.waitForTimeout(400);
+  check('plain link opens Quick add', await has('💸 Quick add'));
+  check('…and saves nothing until you tap Done', (await p.evaluate(() => window.__expenses.length)) === 1);
+  await p.evaluate(() => window.__go('vaybee://party/123')); await p.waitForTimeout(200);
+  check('other links are ignored', (await p.evaluate(() => window.__expenses.length)) === 1);
+  check('Back Tap guide shows the iPhone steps and the link', (await has('Add a spend in one tap')) && (await has('Turn on Back Tap')) && (await has('vaybee://spend')));
   await p.close();
 }
 

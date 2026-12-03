@@ -4,6 +4,7 @@ import { listBills, listBillsDetailed } from '../services/bills';
 import { listExpenses, removeExpense } from '../services/expenses';
 import { myGroupMoney } from '../services/groupExpenses';
 import QuickAdd from './QuickAdd';
+import BackTapGuide from '../components/BackTapGuide';
 import SetBudgetSheet from './SetBudgetSheet';
 import { getBudgets } from '../services/budget';
 import { EXPENSE_CATS, MOTIVATION, budgetStatus, habitsSummary, monthKey, monthLabel, moneySummary, yearSummary, shiftMonth, swapsFor, todaySummary, weekSummary } from '../services/money';
@@ -30,6 +31,7 @@ export default function MyMoneyScreen({ onBack, onProfile, onMemories, onYourDat
   const [expenses, setExpenses] = useState([]); // 💸 quick-add spends
   const [gm, setGm] = useState({ spends: [], groups: [], owed: 0, owe: 0 }); // ✍️ Manual Split: your shares + group balances
   const [adding, setAdding] = useState(false);
+  const [backTap, setBackTap] = useState(false); // ⚡ Back Tap guide
   const [addCat, setAddCat] = useState(null); // quick-add chip that opened the sheet
   const [budget, setBudget] = useState(0);
   const [warn, setWarn] = useState(true); // ⚠️ warn at 80% / 100%
@@ -187,6 +189,9 @@ export default function MyMoneyScreen({ onBack, onProfile, onMemories, onYourDat
                     </TouchableOpacity>
                   ))}
                 </View>
+                <TouchableOpacity onPress={() => setBackTap(true)} hitSlop={8} activeOpacity={0.7}>
+                  <Text style={styles.backTapLink}>⚡ Add spends without opening the app ›</Text>
+                </TouchableOpacity>
               </View>
             );
           })()
@@ -472,6 +477,7 @@ export default function MyMoneyScreen({ onBack, onProfile, onMemories, onYourDat
         <Text style={styles.foot}>🔒 Built only from bills in the app. We never read your bank or SMS.</Text>
       </ScrollView>
 
+      <BackTapGuide visible={backTap} onClose={() => setBackTap(false)} />
       <QuickAdd visible={adding} onClose={() => { setAdding(false); setAddCat(null); }} onSaved={load} initialCat={addCat} />
 
       {/* 🎯 Set a budget: tonight · this week · this month */}
@@ -561,6 +567,7 @@ const styles = StyleSheet.create({
   quick: { flexDirection: 'row', flexWrap: 'wrap' },
   quickChip: { borderRadius: 16, paddingVertical: 9, paddingHorizontal: 13, marginRight: 8, marginBottom: 8, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   quickOther: { borderWidth: 1, borderColor: C.border },
+  backTapLink: { color: C.lime, fontSize: 13, fontWeight: '800', marginTop: 6 },
   quickText: { color: C.onLime, fontSize: 14, fontWeight: '800' },
   cardKicker: { fontFamily: F.pixel, color: C.text, fontSize: 11, letterSpacing: 1.5 },
   catRow: { marginTop: 14 },

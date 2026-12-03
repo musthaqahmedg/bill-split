@@ -1,0 +1,17 @@
+// ⚡ Tab bar receiving a Back Tap / Shortcuts link, plus the setup guide
+import { createRoot } from 'react-dom/client';
+import { Alert, Platform } from 'react-native';
+Platform.OS = 'ios';
+import TabBar from '../../screens/TabBar';
+import BackTapGuide from '../../components/BackTapGuide';
+import { parseSpendUrl, pushSpend } from '../../services/quickSpend';
+window.__expenses = [];
+window.__alerts = [];
+Alert.alert = (...a) => window.__alerts.push(a);
+window.__go = (url) => pushSpend(parseSpendUrl(url));
+createRoot(document.getElementById('root')).render(
+  <div>
+    <TabBar current="home" onTab={() => {}} onPlan={() => {}} onBill={() => {}} />
+    <BackTapGuide visible onClose={() => {}} />
+  </div>
+);

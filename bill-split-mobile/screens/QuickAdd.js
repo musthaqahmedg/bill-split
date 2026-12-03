@@ -10,7 +10,7 @@ import { alertAfterSpend, getPockets, pocketFor } from '../services/pockets';
 // 💸 Log a spend in 2 taps: pick what, tap an amount (or type), done. Goes into the Vault.
 const QUICK = [50, 100, 200, 500];
 
-export default function QuickAdd({ visible, onClose, partyId = null, onSaved, initialCat = null }) {
+export default function QuickAdd({ visible, onClose, partyId = null, onSaved, initialCat = null, initialNote = '' }) {
   const [cat, setCat] = useState('cab');
   const [amount, setAmount] = useState('');
   const [note, setNote] = useState('');
@@ -21,7 +21,7 @@ export default function QuickAdd({ visible, onClose, partyId = null, onSaved, in
   useEffect(() => {
     if (visible) {
       setAmount('');
-      setNote('');
+      setNote(initialNote || '');
       setPocketTouched(false);
       if (initialCat) setCat(initialCat);
       getPockets().then((s) => setPockets(s.setup ? s.pockets : [])).catch(() => setPockets([]));

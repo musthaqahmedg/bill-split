@@ -36,6 +36,8 @@ import { crashScreen, crashUser, initCrash, wrapApp } from './services/crash';
 initCrash();
 import { startPresence } from './services/active';
 import { listenPushTaps, registerPush, unregisterPush } from './services/push';
+import * as ExpoLinking from 'expo-linking';
+import { parseSpendUrl, pushSpend } from './services/quickSpend';
 import ItemsScreen from './screens/ItemsScreen';
 import LockScreen from './screens/LockScreen';
 import LoginScreen from './screens/LoginScreen';
@@ -183,6 +185,12 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
     }
   }, [loggedIn, locked, checking]);
   useEffect(() => listenPushTaps(), []);
+  // ⚡ Back Tap / Shortcuts: vaybee://spend opens Quick add (or saves it if the link has an amount)
+  useEffect(() => {
+    ExpoLinking.getInitialURL().then((u) => u && pushSpend(parseSpendUrl(u))).catch(() => {});
+    const sub = ExpoLinking.addEventListener('url', ({ url }) => pushSpend(parseSpendUrl(url)));
+    return () => sub.remove();
+  }, []);
   // 📊 log each screen people open
   useEffect(() => {
     if (loggedIn && !locked) track(screen);

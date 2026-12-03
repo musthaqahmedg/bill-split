@@ -1,10 +1,14 @@
 import { LinearGradient } from '../components/SafeGradient';
 import * as Haptics from 'expo-haptics';
-import { useState } from 'react';
-import { Modal, Platform, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { Alert, Modal, Platform, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { initialWindowMetrics } from 'react-native-safe-area-context';
 import { C, F, G } from '../services/theme';
 import QuickAdd from './QuickAdd';
+import { addExpense } from '../services/expenses';
+import { EXPENSE_CATS } from '../services/money';
+import { checkBudgetWarning } from '../services/budgetWarn';
+import { onSpend } from '../services/quickSpend';
 
 // 📱 Bottom tabs (new UX, Nov): Tonight · Discover · Squad · Night · Me
 // Split a bill lives on the Split Bills tile on Tonight.
@@ -25,6 +29,28 @@ const tap = () => {
 export default function TabBar({ current, onTab, onPlan, onBill }) {
   const [menu, setMenu] = useState(false);
   const [spend, setSpend] = useState(false); // 💸 quick add
+  const [spendInit, setSpendInit] = useState({ cat: null, note: '' });
+  // ⚡ from Back Tap / Shortcuts: with an amount it saves now, without one it opens Quick add
+  useEffect(
+    () =>
+      onSpend(async (req) => {
+        if (req.amount > 0) {
+          try {
+            await addExpense({ category: req.cat, amount: req.amount, note: req.note });
+            try { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success); } catch (e) {}
+            const c = EXPENSE_CATS[req.cat] || EXPENSE_CATS.other;
+            Alert.alert('✅ Saved', `₹${Math.round(req.amount)} · ${c.emoji} ${c.label}${req.note ? ` · ${req.note}` : ''}`);
+            setTimeout(checkBudgetWarning, 600);
+          } catch (e) {
+            Alert.alert("Couldn't save", e.message);
+          }
+        } else {
+          setSpendInit({ cat: req.cat, note: req.note || '' });
+          setSpend(true);
+        }
+      }),
+    []
+  );
   const on = (t) => t.key === current || (t.also || []).includes(current);
   const bottom = Math.max((initialWindowMetrics && initialWindowMetrics.insets.bottom) || 0, Platform.OS === 'ios' ? 20 : 10);
 
@@ -119,7 +145,7 @@ export default function TabBar({ current, onTab, onPlan, onBill }) {
           </View>
         </Pressable>
       </Modal>
-      <QuickAdd visible={spend} onClose={() => setSpend(false)} />
+      <QuickAdd visible={spend} onClose={() => { setSpend(false); setSpendInit({ cat: null, note: '' }); }} initialCat={spendInit.cat} initialNote={spendInit.note} />
     </View>
   );
 }
