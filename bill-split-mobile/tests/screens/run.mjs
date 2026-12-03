@@ -20,6 +20,8 @@ const stubs = {
     b.onResolve({ filter: /^react-native$/ }, () => ({ path: join(mobile, 'node_modules/react-native-web/dist/index.js') }));
     // one React for everything (the website and the app folders each have their own copy)
     b.onResolve({ filter: /^react(-dom)?(\/.*)?$/ }, (x) => ({ path: require.resolve(x.path, { paths: [mobile] }) }));
+    // 📷 Quick add's screenshot reader: fake picker, fake resize, fake AI answer (window.__shotAnswer)
+    b.onResolve({ filter: /^expo-image-picker$|services\/photos$|services\/supabaseClient$/ }, (a) => (/QuickAdd\.js$/.test(a.importer) ? { path: a.path, namespace: 'stub' } : undefined));
     b.onResolve({ filter: /^expo-haptics$|services\/profile$|supabaseBrowser$|services\/bills$|services\/pockets$|services\/upi$|^expo-sharing$|^react-native-view-shot$|^qrcode$|services\/expenses$|services\/budgetWarn$|components\/SafeGradient$|^expo-linking$|^react-native-safe-area-context$/ }, (a) => ({ path: a.path, namespace: 'stub' }));
     b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({
       loader: 'js',
@@ -37,6 +39,9 @@ const stubs = {
         : a.path === 'react-native-safe-area-context' ? 'import { View } from "react-native";export const initialWindowMetrics=null;export const SafeAreaProvider=({children})=>children;export const SafeAreaView=View;export const useSafeAreaInsets=()=>({top:0,bottom:0,left:0,right:0});'
         : a.path === 'expo-linking' ? 'export const createURL=(p,o)=>"vaybee://"+p+(o&&o.queryParams?"?"+new URLSearchParams(o.queryParams).toString():"");export const getInitialURL=async()=>null;export const addEventListener=()=>({remove(){}});'
         : a.path.endsWith('services/budgetWarn') ? 'export const checkBudgetWarning=()=>{};'
+        : a.path === 'expo-image-picker' ? 'export const launchImageLibraryAsync=async()=>({canceled:false,assets:[{uri:"x",width:500}]});'
+        : a.path.endsWith('services/photos') ? 'export const shrink=async()=>({uri:"x",base64:"QUJD"});'
+        : a.path.endsWith('services/supabaseClient') ? 'export const supabase={functions:{invoke:async(n,o)=>{window.__invoked=[n,o];return {data:window.__shotAnswer,error:null};}}};'
         : a.path === 'qrcode' ? 'export default { toDataURL: async (t) => { window.__qr = t; return "data:image/png;base64,iVBORw0KGgo="; } };'
         : a.path === 'react-native-view-shot' ? 'export const captureRef=async()=>"";'
         : a.path.endsWith('supabaseBrowser')
@@ -263,6 +268,20 @@ console.log('\n⚡ Back Tap: add a spend from outside the app');
   check('…and saves nothing until you tap Done', (await p.evaluate(() => window.__expenses.length)) === 1);
   await p.evaluate(() => window.__go('vaybee://party/123')); await p.waitForTimeout(200);
   check('other links are ignored', (await p.evaluate(() => window.__expenses.length)) === 1);
+  // 📷 payment screenshot → Quick add filled in
+  await p.evaluate(() => { window.__shotAnswer = { amount: 249, to: 'Uber India Systems', status: 'success', ref: '634812905517', date: '3 Dec, 1:12 am', cat: 'cab', note: 'Uber ride' }; });
+  await p.getByText('📷 From a payment screenshot').click(); await p.waitForTimeout(400);
+  check('screenshot is sent to the payment reader', (await p.evaluate(() => window.__invoked && window.__invoked[0])) === 'read-payment');
+  check('amount filled from the screenshot', (await p.locator('input[value="249"]').count()) === 1);
+  check('note filled and source shown', (await p.locator('input[value="Uber ride"]').count()) === 1 && (await has('Read from screenshot · To Uber India Systems')));
+  await p.getByText(/^Add ₹249/).click(); await p.waitForTimeout(300);
+  const last = await p.evaluate(() => window.__expenses[window.__expenses.length - 1]);
+  check('saved as a Cab spend with the UPI reference', last && last.category === 'cab' && Number(last.amount) === 249 && last.ref === '634812905517');
+  await p.evaluate(() => { window.__shotAnswer = { amount: 500, status: 'failed', to: 'X' }; window.__alerts = []; });
+  await p.evaluate(() => window.__go('vaybee://spend')); await p.waitForTimeout(300);
+  await p.getByText('📷 From a payment screenshot').click(); await p.waitForTimeout(300);
+  check('failed payment is not filled in', (await p.evaluate(() => window.__alerts)).some((x) => /failed/.test(x[1] || '')) && (await p.locator('input[value="500"]').count()) === 0);
+  await p.goto(page('backtap') + '#guide'); await p.reload(); await p.waitForTimeout(400);
   check('Back Tap guide shows the iPhone steps and the link', (await has('Add a spend in one tap')) && (await has('Turn on Back Tap')) && (await has('vaybee://spend')));
   await p.close();
 }

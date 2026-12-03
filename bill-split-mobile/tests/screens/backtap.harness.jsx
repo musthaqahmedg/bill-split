@@ -12,6 +12,6 @@ window.__go = (url) => pushSpend(parseSpendUrl(url));
 createRoot(document.getElementById('root')).render(
   <div>
     <TabBar current="home" onTab={() => {}} onPlan={() => {}} onBill={() => {}} />
-    <BackTapGuide visible onClose={() => {}} />
+    <BackTapGuide visible={location.hash === '#guide'} onClose={() => {}} />
   </div>
 );

@@ -67,3 +67,22 @@ export function onSpend(fn) {
     if (listener === fn) listener = null;
   };
 }
+
+// 📷 What the payment-screenshot reader found → what Quick add fills in (or why it shouldn't)
+export function spendFromShot(r) {
+  if (!r || r.error) return { error: (r && r.error) || "Couldn't read that screenshot." };
+  if (r.status === 'failed') return { error: 'This payment failed, so there is nothing to add.' };
+  if (r.status === 'received') return { error: 'This is money you received, not a spend.' };
+  const amount = Math.round(Number(r.amount) || 0);
+  if (amount <= 0) return { error: "Couldn't find the amount in that screenshot." };
+  const to = String(r.to || '').trim();
+  const note = (String(r.note || '').trim() || (to ? `To ${to}` : '')).slice(0, 80);
+  return {
+    amount,
+    cat: r.cat || 'other',
+    note,
+    ref: String(r.ref || '').trim() || null,
+    warn: r.status === 'pending' ? 'This payment was still pending. Add it only if it went through.' : null,
+    from: [to && `To ${to}`, r.date].filter(Boolean).join(' · '),
+  };
+}

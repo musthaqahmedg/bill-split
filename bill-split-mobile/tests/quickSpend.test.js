@@ -42,3 +42,25 @@ test('a link that arrives before the app is ready waits, then is handed over onc
   pushSpend({ open: true }); // nobody listening → waits
   assert.equal(got.length, 2);
 });
+
+import { spendFromShot } from '../services/quickSpend.js';
+
+test('payment screenshot fills Quick add', () => {
+  const s = spendFromShot({ amount: 249.5, to: 'Uber India Systems', status: 'success', ref: '634812905517', date: '3 Dec 2026, 1:12 am', cat: 'cab', note: 'Uber ride' });
+  assert.deepEqual(s, { amount: 250, cat: 'cab', note: 'Uber ride', ref: '634812905517', warn: null, from: 'To Uber India Systems · 3 Dec 2026, 1:12 am' });
+});
+
+test('no note → "To <who was paid>"', () => {
+  assert.equal(spendFromShot({ amount: 80, to: 'Ramesh Tea Stall', status: 'success', cat: 'snacks' }).note, 'To Ramesh Tea Stall');
+});
+
+test('failed, received or unreadable screenshots are not added', () => {
+  assert.match(spendFromShot({ amount: 100, status: 'failed' }).error, /failed/);
+  assert.match(spendFromShot({ amount: 100, status: 'received' }).error, /received/);
+  assert.match(spendFromShot({ error: "That doesn't look like a payment screenshot." }).error, /payment screenshot/);
+  assert.ok(spendFromShot({ amount: 0, status: 'success' }).error);
+});
+
+test('pending payment comes with a warning', () => {
+  assert.match(spendFromShot({ amount: 300, status: 'pending', to: 'X' }).warn, /pending/);
+});
