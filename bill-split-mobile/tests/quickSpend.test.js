@@ -64,3 +64,12 @@ test('failed, received or unreadable screenshots are not added', () => {
 test('pending payment comes with a warning', () => {
   assert.match(spendFromShot({ amount: 300, status: 'pending', to: 'X' }).warn, /pending/);
 });
+
+import { SPEND_CHECK_AMOUNTS, spendFromAction } from '../services/quickSpend.js';
+
+test('nightly check buttons: an amount saves, anything else opens Quick add', () => {
+  assert.deepEqual(spendFromAction('spend_200'), { amount: 200, cat: 'other', note: 'Night out' });
+  assert.equal(spendFromAction('spend_other').open, true);
+  assert.equal(spendFromAction('expo.modules.notifications.actions.DEFAULT').open, true);
+  assert.deepEqual(SPEND_CHECK_AMOUNTS, [100, 200, 500]);
+});

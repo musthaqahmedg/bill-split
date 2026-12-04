@@ -21,6 +21,8 @@ const stubs = {
     // one React for everything (the website and the app folders each have their own copy)
     b.onResolve({ filter: /^react(-dom)?(\/.*)?$/ }, (x) => ({ path: require.resolve(x.path, { paths: [mobile] }) }));
     // 📷 Quick add's screenshot reader: fake picker, fake resize, fake AI answer (window.__shotAnswer)
+    // 🌙 nightly check: fake phone notifications, only for push.js / spendCheck.js
+    b.onResolve({ filter: /^expo-notifications$|^expo-device$|^expo-constants$|\/notifications$|\/track$|\/supabaseClient$/ }, (a) => (/(push|spendCheck)\.js$/.test(a.importer) ? { path: 'n:' + a.path, namespace: 'stub' } : undefined));
     b.onResolve({ filter: /^expo-image-picker$|services\/photos$|services\/supabaseClient$/ }, (a) => (/QuickAdd\.js$/.test(a.importer) ? { path: a.path, namespace: 'stub' } : undefined));
     b.onResolve({ filter: /^expo-haptics$|services\/profile$|supabaseBrowser$|services\/bills$|services\/pockets$|services\/upi$|^expo-sharing$|^react-native-view-shot$|^qrcode$|services\/expenses$|services\/budgetWarn$|components\/SafeGradient$|^expo-linking$|^react-native-safe-area-context$/ }, (a) => ({ path: a.path, namespace: 'stub' }));
     b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({
@@ -39,6 +41,12 @@ const stubs = {
         : a.path === 'react-native-safe-area-context' ? 'import { View } from "react-native";export const initialWindowMetrics=null;export const SafeAreaProvider=({children})=>children;export const SafeAreaView=View;export const useSafeAreaInsets=()=>({top:0,bottom:0,left:0,right:0});'
         : a.path === 'expo-linking' ? 'export const createURL=(p,o)=>"vaybee://"+p+(o&&o.queryParams?"?"+new URLSearchParams(o.queryParams).toString():"");export const getInitialURL=async()=>null;export const addEventListener=()=>({remove(){}});'
         : a.path.endsWith('services/budgetWarn') ? 'export const checkBudgetWarning=()=>{};'
+        : a.path === 'n:expo-notifications' ? 'window.__notif={cats:{},scheduled:[],cancelled:[],listener:null};export const setNotificationHandler=()=>{};export const getPermissionsAsync=async()=>({status:"granted"});export const requestPermissionsAsync=async()=>({status:"granted"});export const setNotificationChannelAsync=async()=>{};export const AndroidImportance={DEFAULT:3,HIGH:4};export const SchedulableTriggerInputTypes={DAILY:"daily"};export const setNotificationCategoryAsync=async(id,a)=>{window.__notif.cats[id]=a;};export const scheduleNotificationAsync=async(r)=>{window.__notif.scheduled.push(r);return "n"+window.__notif.scheduled.length;};export const cancelScheduledNotificationAsync=async(id)=>{window.__notif.cancelled.push(id);};export const getLastNotificationResponseAsync=async()=>null;export const addNotificationResponseReceivedListener=(f)=>{window.__notif.listener=f;return {remove(){}};};export const setBadgeCountAsync=async()=>{};export const getExpoPushTokenAsync=async()=>({data:"x"});'
+        : a.path === 'n:expo-device' ? 'export const isDevice=false;'
+        : a.path === 'n:expo-constants' ? 'export default {expoConfig:{}};'
+        : a.path.startsWith('n:') && a.path.endsWith('/notifications') ? 'export const openNotification=(n)=>{window.__opened=(window.__opened||[]).concat([n]);};'
+        : a.path.startsWith('n:') && a.path.endsWith('/track') ? 'export const track=()=>{};'
+        : a.path.startsWith('n:') && a.path.endsWith('/supabaseClient') ? 'export const supabase={rpc:async()=>({}),from:()=>({delete:()=>({eq:async()=>({})})})};'
         : a.path === 'expo-image-picker' ? 'export const launchImageLibraryAsync=async()=>({canceled:false,assets:[{uri:"x",width:500}]});'
         : a.path.endsWith('services/photos') ? 'export const shrink=async()=>({uri:"x",base64:"QUJD"});'
         : a.path.endsWith('services/supabaseClient') ? 'export const supabase={functions:{invoke:async(n,o)=>{window.__invoked=[n,o];return {data:window.__shotAnswer,error:null};}}};'
@@ -281,6 +289,22 @@ console.log('\n⚡ Back Tap: add a spend from outside the app');
   await p.evaluate(() => window.__go('vaybee://spend')); await p.waitForTimeout(300);
   await p.getByText('📷 From a payment screenshot').click(); await p.waitForTimeout(300);
   check('failed payment is not filled in', (await p.evaluate(() => window.__alerts)).some((x) => /failed/.test(x[1] || '')) && (await p.locator('input[value="500"]').count()) === 0);
+  // 🌙 nightly check: switch on at 11 PM, then tap the notification's buttons
+  await p.evaluate(() => { window.__expenses = []; window.__alerts = []; });
+  await p.evaluate(() => window.__spendCheck(23)); await p.waitForTimeout(200);
+  const sched = await p.evaluate(() => window.__notif.scheduled[0]);
+  check('nightly check is scheduled every day at 11 PM', sched && sched.trigger.type === 'daily' && sched.trigger.hour === 23 && sched.trigger.minute === 0);
+  check('it asks "Spent anything tonight?"', sched && sched.content.title.includes('Spent anything tonight?'));
+  check('with ₹100 · ₹200 · ₹500 · Other buttons', JSON.stringify(await p.evaluate(() => window.__notif.cats['spend-check'].map((x) => x.buttonTitle))) === JSON.stringify(['₹100', '₹200', '₹500', 'Other…']));
+  const tap = (action, date) => p.evaluate(([a, d]) => window.__notif.listener({ actionIdentifier: a, notification: { date: d, request: { identifier: 'n1', content: { title: 't', body: 'b', data: { kind: 'spend_check' } } } } }), [action, date]);
+  await tap('spend_200', 1); await p.waitForTimeout(300);
+  check('tapping ₹200 saves ₹200', JSON.stringify(await p.evaluate(() => window.__expenses)) === JSON.stringify([{ category: 'other', amount: 200, note: 'Night out' }]));
+  await tap('spend_200', 2); await p.waitForTimeout(300);
+  check('next night the same button works again', (await p.evaluate(() => window.__expenses.length)) === 2);
+  await tap('spend_other', 3); await p.waitForTimeout(400);
+  check('tapping Other opens Quick add', (await has('💸 Quick add')) && (await p.evaluate(() => window.__expenses.length)) === 2);
+  await p.evaluate(() => window.__spendCheck(null)); await p.waitForTimeout(200);
+  check('turning it off cancels it', (await p.evaluate(() => window.__notif.cancelled)).includes('n1'));
   await p.goto(page('backtap') + '#guide'); await p.reload(); await p.waitForTimeout(400);
   check('Back Tap guide shows the iPhone steps and the link', (await has('Add a spend in one tap')) && (await has('Turn on Back Tap')) && (await has('vaybee://spend')));
   await p.close();

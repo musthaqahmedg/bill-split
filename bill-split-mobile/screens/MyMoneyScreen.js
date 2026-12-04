@@ -5,6 +5,7 @@ import { listExpenses, removeExpense } from '../services/expenses';
 import { myGroupMoney } from '../services/groupExpenses';
 import QuickAdd from './QuickAdd';
 import BackTapGuide from '../components/BackTapGuide';
+import { getSpendCheck, setSpendCheck } from '../services/spendCheck';
 import SetBudgetSheet from './SetBudgetSheet';
 import { getBudgets } from '../services/budget';
 import { EXPENSE_CATS, MOTIVATION, budgetStatus, habitsSummary, monthKey, monthLabel, moneySummary, yearSummary, shiftMonth, swapsFor, todaySummary, weekSummary } from '../services/money';
@@ -32,6 +33,20 @@ export default function MyMoneyScreen({ onBack, onProfile, onMemories, onYourDat
   const [gm, setGm] = useState({ spends: [], groups: [], owed: 0, owe: 0 }); // ✍️ Manual Split: your shares + group balances
   const [adding, setAdding] = useState(false);
   const [backTap, setBackTap] = useState(false); // ⚡ Back Tap guide
+  const [nightly, setNightly] = useState(null); // 🌙 nightly spend check hour (null = off)
+  useEffect(() => {
+    getSpendCheck().then(setNightly).catch(() => {});
+  }, []);
+  const pickNightly = async (hour) => {
+    const before = nightly;
+    setNightly(hour);
+    try {
+      await setSpendCheck(hour);
+    } catch (e) {
+      setNightly(before);
+      Alert.alert('🌙 Nightly check', e.message);
+    }
+  };
   const [addCat, setAddCat] = useState(null); // quick-add chip that opened the sheet
   const [budget, setBudget] = useState(0);
   const [warn, setWarn] = useState(true); // ⚠️ warn at 80% / 100%
@@ -192,6 +207,14 @@ export default function MyMoneyScreen({ onBack, onProfile, onMemories, onYourDat
                 <TouchableOpacity onPress={() => setBackTap(true)} hitSlop={8} activeOpacity={0.7}>
                   <Text style={styles.backTapLink}>⚡ Add spends without opening the app ›</Text>
                 </TouchableOpacity>
+                <Text style={styles.nightlyLabel}>🌙 Nightly check: “Spent anything tonight?”</Text>
+                <View style={styles.nightlyRow}>
+                  {[[null, 'Off'], [21, '9 PM'], [22, '10 PM'], [23, '11 PM']].map(([h, label]) => (
+                    <TouchableOpacity key={label} style={[styles.nightlyChip, nightly === h && styles.nightlyOn]} onPress={() => pickNightly(h)} activeOpacity={0.8}>
+                      <Text style={[styles.nightlyText, nightly === h && styles.nightlyTextOn]}>{label}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
               </View>
             );
           })()
@@ -568,6 +591,12 @@ const styles = StyleSheet.create({
   quickChip: { borderRadius: 16, paddingVertical: 9, paddingHorizontal: 13, marginRight: 8, marginBottom: 8, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   quickOther: { borderWidth: 1, borderColor: C.border },
   backTapLink: { color: C.lime, fontSize: 13, fontWeight: '800', marginTop: 6 },
+  nightlyLabel: { color: C.sub, fontSize: 12, fontWeight: '700', marginTop: 12 },
+  nightlyRow: { flexDirection: 'row', gap: 6, marginTop: 6 },
+  nightlyChip: { flex: 1, borderWidth: 1, borderColor: C.border, borderRadius: 12, paddingVertical: 7, alignItems: 'center' },
+  nightlyOn: { backgroundColor: C.lime, borderColor: C.lime },
+  nightlyText: { color: C.text, fontSize: 12, fontWeight: '800' },
+  nightlyTextOn: { color: C.onLime },
   quickText: { color: C.onLime, fontSize: 14, fontWeight: '800' },
   cardKicker: { fontFamily: F.pixel, color: C.text, fontSize: 11, letterSpacing: 1.5 },
   catRow: { marginTop: 14 },

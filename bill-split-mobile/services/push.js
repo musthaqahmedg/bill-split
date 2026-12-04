@@ -4,6 +4,7 @@ import * as Device from 'expo-device';
 import * as Notifications from 'expo-notifications';
 import { AppState, Platform } from 'react-native';
 import { openNotification } from './notifications';
+import { pushSpend, spendFromAction } from './quickSpend';
 import { supabase } from './supabaseClient';
 import { track } from './track';
 
@@ -55,13 +56,16 @@ let handled = null; // each notification opens its page only once
 export function listenPushTaps() {
   const open = async (r) => {
     if (!r) return;
-    const id = r.notification.request.identifier;
+    // a daily notification keeps the same id every night, so the time + button make each tap unique
+    const id = `${r.notification.request.identifier}:${r.notification.date || ''}:${r.actionIdentifier || ''}`;
     if (handled === null) handled = await AsyncStorage.getItem('vibeout.pushHandled').catch(() => '');
     if (id && id === handled) return; // already opened (e.g. after a reload)
     handled = id;
     AsyncStorage.setItem('vibeout.pushHandled', id || '').catch(() => {});
     const c = r.notification.request.content;
     track('push', 'tapped', (c.data && c.data.kind) || c.title);
+    // 🌙 nightly spend check: ₹100 / ₹200 / ₹500 saves it, Other or a tap opens Quick add
+    if (c.data && c.data.kind === 'spend_check') return pushSpend(spendFromAction(r.actionIdentifier));
     openNotification({ title: c.title, body: c.body, data: c.data || {} });
   };
   const check = () => Notifications.getLastNotificationResponseAsync().then(open).catch(() => {});

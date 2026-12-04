@@ -86,3 +86,11 @@ export function spendFromShot(r) {
     from: [to && `To ${to}`, r.date].filter(Boolean).join(' · '),
   };
 }
+
+// 🌙 Nightly "Spent anything tonight?" notification: which button was tapped → what to do
+export const SPEND_CHECK_AMOUNTS = [100, 200, 500];
+export function spendFromAction(actionId) {
+  const m = /^spend_(\d+)$/.exec(String(actionId || ''));
+  if (m) return { amount: Number(m[1]), cat: 'other', note: 'Night out' };
+  return { open: true, cat: null, note: '' }; // "Other…" or a tap on the notification itself → Quick add
+}
