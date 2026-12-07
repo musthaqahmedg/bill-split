@@ -25,13 +25,22 @@ const stubs = {
     b.onResolve({ filter: /services\/parties$/ }, (a) => (/TabBar\.js$/.test(a.importer) ? { path: 'tb:' + a.path, namespace: 'stub' } : undefined));
     // 📷 Add expense screen: fake date picker and fake save
     b.onResolve({ filter: /^@react-native-community\/datetimepicker$|services\/groupExpenses$/ }, (a) => (/AddExpenseScreen\.js$/.test(a.importer) ? { path: 'ae:' + a.path, namespace: 'stub' } : undefined));
+    // 👤 Me tab: fake data loaders
+    b.onResolve({ filter: /services\/(bills|expenses|groupExpenses|budget|supabaseClient|pockets|profile)$/ }, (a) => (/(MyMoneyScreen|SetBudgetSheet)\.js$/.test(a.importer) ? { path: 'me:' + a.path, namespace: 'stub' } : undefined));
     // 🌙 nightly check: fake phone notifications, only for push.js / spendCheck.js
     b.onResolve({ filter: /^expo-notifications$|^expo-device$|^expo-constants$|\/notifications$|\/track$|\/supabaseClient$/ }, (a) => (/(push|spendCheck)\.js$/.test(a.importer) ? { path: 'n:' + a.path, namespace: 'stub' } : undefined));
     b.onResolve({ filter: /^expo-image-picker$|\/photos$|\/supabaseClient$/ }, (a) => (/(QuickAdd|paymentShot)\.js$/.test(a.importer) ? { path: a.path, namespace: 'stub' } : undefined));
-    b.onResolve({ filter: /^expo-haptics$|services\/profile$|supabaseBrowser$|services\/bills$|services\/pockets$|services\/upi$|^expo-sharing$|^react-native-view-shot$|^qrcode$|services\/expenses$|services\/budgetWarn$|components\/SafeGradient$|^expo-linking$|^react-native-safe-area-context$/ }, (a) => ({ path: a.path, namespace: 'stub' }));
+    b.onResolve({ filter: /^expo-haptics$|services\/profile$|supabaseBrowser$|services\/bills$|services\/pockets$|services\/upi$|^expo-sharing$|^react-native-view-shot$|^qrcode$|services\/expenses$|services\/budgetWarn$|\/SafeGradient$|^expo-linking$|^react-native-safe-area-context$/ }, (a) => ({ path: a.path, namespace: 'stub' }));
     b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({
       loader: 'js',
-      contents: a.path === 'expo-haptics'
+      contents: a.path.startsWith('me:') && a.path.endsWith('/bills') ? 'export const listBills=async()=>[];export const listBillsDetailed=async()=>[];'
+      : a.path.startsWith('me:') && a.path.endsWith('/expenses') ? 'export const listExpenses=async()=>window.__meExpenses||[];export const removeExpense=async()=>{};export const addExpense=async(e)=>{window.__expenses.push(e);};'
+      : a.path.startsWith('me:') && a.path.endsWith('/groupExpenses') ? 'export const myGroupMoney=async()=>({spends:[],groups:[]});'
+      : a.path.startsWith('me:') && a.path.endsWith('/budget') ? 'export const getBudgets=async()=>({});export const saveBudget=async()=>{};export const setBudgetWarn=async()=>{};'
+      : a.path.startsWith('me:') && a.path.endsWith('/supabaseClient') ? 'export const supabase={auth:{getUser:async()=>({data:{user:{id:"u1"}}})},from:()=>({update:()=>({eq:async()=>({})})})};'
+      : a.path.startsWith('me:') && a.path.endsWith('/pockets') ? 'export const getPockets=async()=>({setup:false,pockets:[]});export const cycleFor=()=>({start:new Date(),end:new Date()});export const cycleSpends=()=>[];export const pocketBalances=()=>[];'
+      : a.path.startsWith('me:') && a.path.endsWith('/profile') ? 'export const getProfile=async()=>({name:"Musthaq",upi_id:null});'
+        : a.path === 'expo-haptics'
         ? 'export const selectionAsync=()=>{};export const impactAsync=()=>{};export const notificationAsync=()=>{};export const ImpactFeedbackStyle={};export const NotificationFeedbackType={};'
         : a.path.endsWith('services/bills')
           ? 'const n=async()=>{};export const getBill=async()=>window.__bill;export const getSelfClaims=async()=>[];export const getBillPhones=async()=>window.__phones||{};export const setBillsSent=async(id,s)=>{window.__sent.push(s);return s?"x":null;};export const setSentAmount=async(id,a)=>{window.__amounts.push([id,a]);};export const applySelfClaims=(f)=>f;export const billToFlow=(b)=>b;export const archiveBill=n,deleteBill=n,dismissSelfClaims=n,setNote=n,setPaid=n,setPayer=n;'
@@ -41,7 +50,7 @@ const stubs = {
           ? 'export const knownUpi=async()=>null;export const openUpi=async()=>{};export const rememberUpi=async()=>{};export const UPI_APPS=[];export const validUpi=()=>true;'
         : a.path === 'expo-sharing' ? 'export const shareAsync=async()=>{};export const isAvailableAsync=async()=>false;'
         : a.path.endsWith('services/expenses') ? 'export const addExpense=async(e)=>{window.__expenses.push(e);};export const listExpenses=async()=>[];export const removeExpense=async()=>{};'
-        : a.path.endsWith('components/SafeGradient') ? 'import { View } from "react-native";export const LinearGradient=View;export default View;'
+        : a.path.endsWith('/SafeGradient') ? 'import { View } from "react-native";export const LinearGradient=View;export default View;'
         : a.path === 'react-native-safe-area-context' ? 'import { View } from "react-native";export const initialWindowMetrics=null;export const SafeAreaProvider=({children})=>children;export const SafeAreaView=View;export const useSafeAreaInsets=()=>({top:0,bottom:0,left:0,right:0});'
         : a.path === 'expo-linking' ? 'export const createURL=(p,o)=>"vaybee://"+p+(o&&o.queryParams?"?"+new URLSearchParams(o.queryParams).toString():"");export const getInitialURL=async()=>null;export const addEventListener=()=>({remove(){}});'
         : a.path.endsWith('services/budgetWarn') ? 'export const checkBudgetWarning=()=>{};'
@@ -65,7 +74,7 @@ const stubs = {
     }));
   },
 };
-const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx' };
+const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx' };
 for (const name of Object.keys(ENTRY)) {
   const entry = join(here, ENTRY[name]);
   await esbuild.build({
@@ -346,6 +355,22 @@ console.log('\n📷 Split a payment screenshot in a group');
   check('saved as Travel, ₹1,200, paid by you', e && e.category === 'travel' && e.total === 1200 && e.paid && e.paid.Me === 1200);
   check('split equally between all 4', e && Object.keys(e.shares).length === 4 && Math.abs(shares - 1200) < 0.01 && e.shares.Alina === 300);
   check('note keeps who was paid and the UPI ref', e && /Paid to Uber India Systems/.test(e.note) && /634812905517/.test(e.note));
+  await p.close();
+}
+
+console.log('\n👤 Me tab: shorter, nothing lost');
+{
+  const p = await newPage();
+  const has = async (t) => (await p.getByText(t, { exact: false }).count()) > 0;
+  const errs = [];
+  p.on('pageerror', (e) => errs.push(e.message));
+  await p.goto(page('me')); await p.waitForTimeout(1200);
+  check('Me opens without errors', errs.length === 0);
+  check('shows this month, where it went and Quick add', (await has('Spent this month')) && (await has('Quick add')));
+  check('extra charts are folded behind one row', (await has('More about your spending')) && !(await has('Last 6 months')) && !(await has('This week')));
+  await p.getByText('📊 More about your spending').click(); await p.waitForTimeout(400);
+  check('tapping it opens the weekly check-in and 6 months', (await has('This week')) && (await has('Last 6 months')));
+  if (errs.length) console.log('   errors:', errs.slice(0, 2).join(' | '));
   await p.close();
 }
 

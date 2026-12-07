@@ -33,6 +33,7 @@ export default function MyMoneyScreen({ onBack, onProfile, onMemories, onYourDat
   const [gm, setGm] = useState({ spends: [], groups: [], owed: 0, owe: 0 }); // ✍️ Manual Split: your shares + group balances
   const [adding, setAdding] = useState(false);
   const [backTap, setBackTap] = useState(false); // ⚡ Back Tap guide
+  const [more, setMore] = useState(false); // 📊 extra charts folded away
   const [nightly, setNightly] = useState(null); // 🌙 nightly spend check hour (null = off)
   useEffect(() => {
     getSpendCheck().then(setNightly).catch(() => {});
@@ -301,89 +302,98 @@ export default function MyMoneyScreen({ onBack, onProfile, onMemories, onYourDat
           })()
         ) : null}
 
-        {/* 📅 Weekly check-in */}
-        {isNow ? (
-          <View style={styles.card}>
-            <View style={styles.heroTop}>
-              <Text style={styles.cardTitle}>📅 This week</Text>
-              <TouchableOpacity onPress={() => openBudget('week')} hitSlop={8}>
-                <Text style={styles.spendAdd}>{budgets.week ? `Budget ${inr(budgets.week)} ✏️` : '🎯 Set'}</Text>
-              </TouchableOpacity>
-            </View>
-            {budgets.week ? (() => {
-              const w = weekSummary(bills, allSpends, budgets.week);
-              return (
-                <>
-                  <View style={styles.track}>
-                    <View style={[styles.fill, { width: `${Math.min(100, Math.round(w.pct * 100))}%`, backgroundColor: w.pct >= 1 ? C.red : w.pct >= 0.8 ? C.pink : C.lime }]} />
-                  </View>
-                  <Text style={styles.body}>{inr(w.spent)} of {inr(w.budget)} · {w.left >= 0 ? `${inr(w.left)} left` : `${inr(-w.left)} over`} · day {w.day} of 7</Text>
-                </>
-              );
-            })() : null}
-            <Text style={styles.body}>
-              {s.week.nights
-                ? `${inr(s.week.spent)} across ${s.week.nights} night${s.week.nights === 1 ? '' : 's'} out.`
-                : 'No nights out yet this week. Saving up for the weekend? 😎'}
-            </Text>
-          </View>
-        ) : null}
-
-        {/* 📊 Last 6 months */}
-        <View style={styles.card}>
-          <View style={styles.chartHead}>
-            <Text style={[styles.cardTitle, { marginBottom: 0 }]}>📊 {chart === 'year' ? `Your ${year}` : 'Last 6 months'}</Text>
-            <View style={styles.chartSeg}>
-              {[['6m', '6 months'], ['year', 'Year']].map(([k, label]) => (
-                <TouchableOpacity key={k} style={[styles.chartSegBtn, chart === k && styles.chartSegOn]} onPress={() => setChart(k)}>
-                  <Text style={[styles.chartSegText, chart === k && styles.chartSegTextOn]}>{label}</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-          </View>
-          {chart === 'year' ? (
-            <View style={styles.yearRow}>
-              <TouchableOpacity onPress={() => setYear(year - 1)} hitSlop={12}><Text style={styles.yearArrow}>‹</Text></TouchableOpacity>
-              <View style={{ flex: 1, alignItems: 'center' }}>
-                <Text style={styles.yearTotal}>{inr(y.total)}</Text>
-                <Text style={styles.yearSub}>
-                  {y.total ? `${y.nights} ${y.nights === 1 ? 'night' : 'nights'} · ~${inr(y.avgMonth)}/month${y.biggest ? ` · top: ${y.biggest.label}` : ''}` : 'Nothing spent this year'}
+        {/* 📊 More about your spending: weekly check-in, last 6 months, insights. Folded so Me stays short */}
+        <TouchableOpacity style={styles.moreRow} onPress={() => setMore((m) => !m)} activeOpacity={0.8} accessibilityRole="button">
+          <Text style={styles.moreText}>📊 More about your spending</Text>
+          <Text style={styles.moreText}>{more ? '▴' : '▾'}</Text>
+        </TouchableOpacity>
+        {more ? (
+          <>
+            {/* 📅 Weekly check-in */}
+            {isNow ? (
+              <View style={styles.card}>
+                <View style={styles.heroTop}>
+                  <Text style={styles.cardTitle}>📅 This week</Text>
+                  <TouchableOpacity onPress={() => openBudget('week')} hitSlop={8}>
+                    <Text style={styles.spendAdd}>{budgets.week ? `Budget ${inr(budgets.week)} ✏️` : '🎯 Set'}</Text>
+                  </TouchableOpacity>
+                </View>
+                {budgets.week ? (() => {
+                  const w = weekSummary(bills, allSpends, budgets.week);
+                  return (
+                    <>
+                      <View style={styles.track}>
+                        <View style={[styles.fill, { width: `${Math.min(100, Math.round(w.pct * 100))}%`, backgroundColor: w.pct >= 1 ? C.red : w.pct >= 0.8 ? C.pink : C.lime }]} />
+                      </View>
+                      <Text style={styles.body}>{inr(w.spent)} of {inr(w.budget)} · {w.left >= 0 ? `${inr(w.left)} left` : `${inr(-w.left)} over`} · day {w.day} of 7</Text>
+                    </>
+                  );
+                })() : null}
+                <Text style={styles.body}>
+                  {s.week.nights
+                    ? `${inr(s.week.spent)} across ${s.week.nights} night${s.week.nights === 1 ? '' : 's'} out.`
+                    : 'No nights out yet this week. Saving up for the weekend? 😎'}
                 </Text>
               </View>
-              <TouchableOpacity onPress={() => year < new Date().getFullYear() && setYear(year + 1)} hitSlop={12} disabled={year >= new Date().getFullYear()}>
-                <Text style={[styles.yearArrow, year >= new Date().getFullYear() && { opacity: 0.25 }]}>›</Text>
-              </TouchableOpacity>
-            </View>
-          ) : null}
-          <View style={styles.bars}>
-            {bars.map((m) => (
-              <TouchableOpacity key={m.key} style={styles.barCol} onPress={() => m.key <= monthKey(new Date()) && setMonth(m.key)} activeOpacity={0.7}>
-                <Text style={[styles.barAmt, chart === 'year' && { fontSize: 8 }]}>{m.spent ? `${Math.round(m.spent / 1000) || '<1'}k` : ''}</Text>
-                <View style={styles.barTrack}>
-                  <View style={[styles.barFill, { height: `${Math.max(m.spent ? 6 : 0, (m.spent / maxBar) * 100)}%` }, m.key === month && styles.barOn]} />
-                </View>
-                <Text style={[styles.barLabel, m.key === month && styles.barLabelOn, chart === 'year' && { fontSize: 9 }]}>{chart === 'year' ? m.label.slice(0, 1) : m.label}</Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-        </View>
-
-        {/* ✨ Insights */}
-        {s.nights ? (
-          <View style={styles.card}>
-            <Text style={styles.cardTitle}>✨ Insights</Text>
-            {s.biggest ? <Text style={styles.insight}>🏆 Biggest night: <Text style={styles.b}>{s.biggest.title}</Text> · {inr(s.biggest.amount)}</Text> : null}
-            {s.topSpot && s.topSpot.count > 1 ? <Text style={styles.insight}>📍 Favourite spot: <Text style={styles.b}>{s.topSpot.name}</Text> · {s.topSpot.count} times</Text> : null}
-            {s.topFriends.length ? (
-              <Text style={styles.insight}>👯 Out most with: <Text style={styles.b}>{s.topFriends.map((f) => show(f.name)).join(', ')}</Text></Text>
             ) : null}
-          </View>
-        ) : (
-          <View style={styles.card}>
-            <Text style={styles.body}>No bills this month yet. Split a bill and it shows up here automatically.</Text>
-          </View>
-        )}
 
+            {/* 📊 Last 6 months */}
+            <View style={styles.card}>
+              <View style={styles.chartHead}>
+                <Text style={[styles.cardTitle, { marginBottom: 0 }]}>📊 {chart === 'year' ? `Your ${year}` : 'Last 6 months'}</Text>
+                <View style={styles.chartSeg}>
+                  {[['6m', '6 months'], ['year', 'Year']].map(([k, label]) => (
+                    <TouchableOpacity key={k} style={[styles.chartSegBtn, chart === k && styles.chartSegOn]} onPress={() => setChart(k)}>
+                      <Text style={[styles.chartSegText, chart === k && styles.chartSegTextOn]}>{label}</Text>
+                    </TouchableOpacity>
+                  ))}
+                </View>
+              </View>
+              {chart === 'year' ? (
+                <View style={styles.yearRow}>
+                  <TouchableOpacity onPress={() => setYear(year - 1)} hitSlop={12}><Text style={styles.yearArrow}>‹</Text></TouchableOpacity>
+                  <View style={{ flex: 1, alignItems: 'center' }}>
+                    <Text style={styles.yearTotal}>{inr(y.total)}</Text>
+                    <Text style={styles.yearSub}>
+                      {y.total ? `${y.nights} ${y.nights === 1 ? 'night' : 'nights'} · ~${inr(y.avgMonth)}/month${y.biggest ? ` · top: ${y.biggest.label}` : ''}` : 'Nothing spent this year'}
+                    </Text>
+                  </View>
+                  <TouchableOpacity onPress={() => year < new Date().getFullYear() && setYear(year + 1)} hitSlop={12} disabled={year >= new Date().getFullYear()}>
+                    <Text style={[styles.yearArrow, year >= new Date().getFullYear() && { opacity: 0.25 }]}>›</Text>
+                  </TouchableOpacity>
+                </View>
+              ) : null}
+              <View style={styles.bars}>
+                {bars.map((m) => (
+                  <TouchableOpacity key={m.key} style={styles.barCol} onPress={() => m.key <= monthKey(new Date()) && setMonth(m.key)} activeOpacity={0.7}>
+                    <Text style={[styles.barAmt, chart === 'year' && { fontSize: 8 }]}>{m.spent ? `${Math.round(m.spent / 1000) || '<1'}k` : ''}</Text>
+                    <View style={styles.barTrack}>
+                      <View style={[styles.barFill, { height: `${Math.max(m.spent ? 6 : 0, (m.spent / maxBar) * 100)}%` }, m.key === month && styles.barOn]} />
+                    </View>
+                    <Text style={[styles.barLabel, m.key === month && styles.barLabelOn, chart === 'year' && { fontSize: 9 }]}>{chart === 'year' ? m.label.slice(0, 1) : m.label}</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            </View>
+
+            {/* ✨ Insights */}
+            {s.nights ? (
+              <View style={styles.card}>
+                <Text style={styles.cardTitle}>✨ Insights</Text>
+                {s.biggest ? <Text style={styles.insight}>🏆 Biggest night: <Text style={styles.b}>{s.biggest.title}</Text> · {inr(s.biggest.amount)}</Text> : null}
+                {s.topSpot && s.topSpot.count > 1 ? <Text style={styles.insight}>📍 Favourite spot: <Text style={styles.b}>{s.topSpot.name}</Text> · {s.topSpot.count} times</Text> : null}
+                {s.topFriends.length ? (
+                  <Text style={styles.insight}>👯 Out most with: <Text style={styles.b}>{s.topFriends.map((f) => show(f.name)).join(', ')}</Text></Text>
+                ) : null}
+              </View>
+            ) : (
+              <View style={styles.card}>
+                <Text style={styles.body}>No bills this month yet. Split a bill and it shows up here automatically.</Text>
+              </View>
+            )}
+
+          </>
+        ) : null}
         {/* 🍺🚬 Habits: private, gentle, motivating */}
         {/* 💸 Quick-add spends */}
         <View style={styles.card}>
@@ -590,6 +600,8 @@ const styles = StyleSheet.create({
   quick: { flexDirection: 'row', flexWrap: 'wrap' },
   quickChip: { borderRadius: 16, paddingVertical: 9, paddingHorizontal: 13, marginRight: 8, marginBottom: 8, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   quickOther: { borderWidth: 1, borderColor: C.border },
+  moreRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 16, marginTop: 14 },
+  moreText: { color: C.text, fontSize: 15, fontWeight: '800' },
   backTapLink: { color: C.lime, fontSize: 13, fontWeight: '800', marginTop: 6 },
   nightlyLabel: { color: C.sub, fontSize: 12, fontWeight: '700', marginTop: 12 },
   nightlyRow: { flexDirection: 'row', gap: 6, marginTop: 6 },
