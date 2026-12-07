@@ -38,19 +38,19 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Vibe Out uses Face ID so you can open the app without typing."
+          "faceIDPermission": "Vaybee uses Face ID so you can open the app without typing."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Vibe Out uses your location to suggest restaurants, bars and cafés near you."
+          "locationWhenInUsePermission": "Vaybee uses your location to suggest restaurants, bars and cafés near you."
         }
       ],
       [
         "expo-contacts",
         {
-          "contactsPermission": "Vibe Out uses your contacts so you can quickly add friends to a party or bill."
+          "contactsPermission": "Vaybee uses your contacts so you can quickly add friends to a party or bill."
         }
       ],
       [
@@ -62,8 +62,8 @@
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Vibe Out uses your camera to scan bills and menus, and to take party photos.",
-          "photosPermission": "Vibe Out lets you pick bill, menu and party photos from your gallery.",
+          "cameraPermission": "Vaybee uses your camera to scan bills and menus, and to take party photos.",
+          "photosPermission": "Vaybee lets you pick bill, menu and party photos from your gallery.",
           "microphonePermission": false
         }
       ]
