@@ -292,6 +292,18 @@ console.log('\n⚡ Back Tap: add a spend from outside the app');
   await p.getByText(/^Add ₹249/).click(); await p.waitForTimeout(300);
   const last = await p.evaluate(() => window.__expenses[window.__expenses.length - 1]);
   check('saved as a Cab spend with the UPI reference', last && last.category === 'cab' && Number(last.amount) === 249 && last.ref === '634812905517');
+  // 🧠 smart categories: change Ramesh's category once → next Ramesh screenshot comes in with it
+  await p.evaluate(() => window.__go('vaybee://spend')); await p.waitForTimeout(300);
+  await p.evaluate(() => { window.__shotAnswer = { amount: 40, to: 'Ramesh Tea Stall', status: 'success', cat: 'other', note: '' }; });
+  await p.getByText('📷 From a payment screenshot').click(); await p.waitForTimeout(400);
+  await p.getByText('Snacks', { exact: true }).first().click(); await p.waitForTimeout(100);
+  await p.getByText(/^Add ₹40/).click(); await p.waitForTimeout(300);
+  await p.evaluate(() => window.__go('vaybee://spend')); await p.waitForTimeout(300);
+  await p.evaluate(() => { window.__shotAnswer = { amount: 30, to: 'RAMESH TEA STALL', status: 'success', cat: 'other', note: '' }; });
+  await p.getByText('📷 From a payment screenshot').click(); await p.waitForTimeout(400);
+  await p.getByText(/^Add ₹30/).click(); await p.waitForTimeout(300);
+  const ram = await p.evaluate(() => window.__expenses.slice(-2).map((x) => x.category));
+  check('smart categories: Ramesh Tea Stall remembered as Snacks', JSON.stringify(ram) === JSON.stringify(['snacks', 'snacks']));
   await p.evaluate(() => { window.__shotAnswer = { amount: 500, status: 'failed', to: 'X' }; window.__alerts = []; });
   await p.evaluate(() => window.__go('vaybee://spend')); await p.waitForTimeout(300);
   await p.getByText('📷 From a payment screenshot').click(); await p.waitForTimeout(300);

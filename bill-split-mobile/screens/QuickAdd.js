@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Keyboard, Modal, Pressable, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { addExpense } from '../services/expenses';
 import { pickAndReadPayment } from '../services/paymentShot';
+import { recallCat, rememberCat } from '../services/payeeMemory';
 import { EXPENSE_CATS } from '../services/money';
 import { C, F } from '../services/theme';
 import { checkBudgetWarning } from '../services/budgetWarn';
@@ -41,6 +42,7 @@ export default function QuickAdd({ visible, onClose, partyId = null, onSaved, in
     setSaving(true);
     try {
       await addExpense({ category: cat, amount, note, partyId, pocketId: pocket, ref: shot && shot.ref });
+      if (shot && shot.to) rememberCat('spend', shot.to, cat); // 🧠 next screenshot from this place gets this category
       try {
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       } catch (e) {}
@@ -63,9 +65,9 @@ export default function QuickAdd({ visible, onClose, partyId = null, onSaved, in
       if (!s) return;
       if (s.error) return Alert.alert('📷 Screenshot', s.error);
       setAmount(String(s.amount));
-      setCat(s.cat);
+      setCat((await recallCat('spend', s.to)) || s.cat); // 🧠 your past pick for this place beats the AI's guess
       setNote(s.note);
-      setShot({ ref: s.ref, from: s.from });
+      setShot({ ref: s.ref, from: s.from, to: s.to });
       try { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success); } catch (e) {}
       if (s.warn) Alert.alert('⏳ Pending payment', s.warn);
     } catch (e) {

@@ -8,6 +8,7 @@ import { deleteGroupExpense, saveGroupExpense } from '../services/groupExpenses'
 import { C, F } from '../services/theme';
 import { pickAndReadPayment } from '../services/paymentShot';
 import { groupCatFrom } from '../services/quickSpend';
+import { recallCat, rememberCat } from '../services/payeeMemory';
 
 // ✍️ Add / edit one typed expense in a group: what, how much, who paid, when, who's in, how to split.
 
@@ -76,6 +77,7 @@ export default function AddExpenseScreen({ groupId, groupName, people, expense, 
   const [inn, setInn] = useState(start ? start.inn.filter((n) => people.includes(n)) : people);
   const [reading, setReading] = useState(false); // 📷 reading a payment screenshot
   const [shotFrom, setShotFrom] = useState('');
+  const [shotTo, setShotTo] = useState(''); // 🧠 who was paid, to remember the category you pick
 
   // 📷 You paid on GPay / PhonePe for the group → pick the screenshot: what, how much and a note fill in
   const fromScreenshot = async () => {
@@ -83,7 +85,9 @@ export default function AddExpenseScreen({ groupId, groupName, people, expense, 
       const s = await pickAndReadPayment(() => setReading(true));
       if (!s) return;
       if (s.error) return Alert.alert('📷 Screenshot', s.error);
-      const c = CATS.find((x) => x.key === groupCatFrom(s.cat)) || CATS[CATS.length - 1];
+      const mine = await recallCat('group', s.to); // 🧠 your past pick for this place beats the AI's guess
+      const c = CATS.find((x) => x.key === (mine || groupCatFrom(s.cat))) || CATS[CATS.length - 1];
+      setShotTo(s.to || '');
       setCategory(c.key);
       setTitle((s.note || c.label).slice(0, 60));
       setAmount(String(s.amount));
@@ -127,6 +131,7 @@ export default function AddExpenseScreen({ groupId, groupName, people, expense, 
         groupId, title, total: Number(String(amount).replace(/[,₹\s]/g, '')), date, note, category,
         method, shares: split.shares, inputs: keepInputs, paid: pay.paid,
       });
+      if (shotTo && category) rememberCat('group', shotTo, category);
       onSaved();
     } catch (e) {
       setBusy(false);

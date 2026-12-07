@@ -83,3 +83,24 @@ test('screenshot category → group expense category', () => {
   assert.equal(groupCatFrom('drinks'), 'drinks');
   assert.equal(groupCatFrom('weird'), 'other');
 });
+
+import { payeeKey, recallIn, rememberIn } from '../services/quickSpend.js';
+
+test('smart categories: same place, different spellings → same memory', () => {
+  assert.equal(payeeKey('Ramesh Tea Stall'), payeeKey('RAMESH TEA STALL '));
+  assert.equal(payeeKey('Uber India Systems Pvt Ltd'), payeeKey('Uber'));
+  let m = rememberIn({}, 'Ramesh Tea Stall', 'snacks');
+  assert.equal(recallIn(m, 'ramesh tea stall'), 'snacks');
+  m = rememberIn(m, 'Ramesh Tea Stall', 'drinks'); // you changed your mind → newest wins
+  assert.equal(recallIn(m, 'Ramesh Tea Stall'), 'drinks');
+  assert.equal(recallIn(m, 'Someone Else'), null);
+  assert.deepEqual(rememberIn(m, '', 'cab'), m); // no name → nothing saved
+});
+
+test('smart categories keep only the newest places', () => {
+  let m = {};
+  for (let i = 0; i < 5; i++) m = rememberIn(m, `Shop number ${'abcde'[i]}`, 'other', 3);
+  assert.equal(Object.keys(m).length, 3);
+  assert.equal(recallIn(m, 'Shop number a'), null);
+  assert.equal(recallIn(m, 'Shop number e'), 'other');
+});

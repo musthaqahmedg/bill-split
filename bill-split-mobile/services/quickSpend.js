@@ -98,3 +98,22 @@ export function spendFromAction(actionId) {
 // 📷 → group expense: our spend categories → the Add expense categories
 const GROUP_CAT = { cab: 'travel', parking: 'travel', snacks: 'food', drinks: 'drinks', entry: 'tickets', smoke: 'other', gift: 'other', other: 'other' };
 export const groupCatFrom = (cat) => GROUP_CAT[cat] || 'other';
+
+// 🧠 Smart categories: remember what you pick for each place you pay (pure helpers; storage in payeeMemory.js)
+export const payeeKey = (to) =>
+  String(to || '')
+    .toLowerCase()
+    .replace(/\b(pvt|private|ltd|limited|llp|inc|india|systems|technologies|services|store|shop)\b/g, '')
+    .replace(/[^a-z0-9]/g, '')
+    .slice(0, 40);
+export function rememberIn(map, to, cat, max = 200) {
+  const k = payeeKey(to);
+  if (!k || !cat) return map;
+  const next = { ...map };
+  delete next[k];
+  next[k] = cat; // newest last
+  const keys = Object.keys(next);
+  for (const old of keys.slice(0, Math.max(0, keys.length - max))) delete next[old];
+  return next;
+}
+export const recallIn = (map, to) => (map || {})[payeeKey(to)] || null;
