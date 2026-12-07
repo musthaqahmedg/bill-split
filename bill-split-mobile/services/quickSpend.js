@@ -94,3 +94,7 @@ export function spendFromAction(actionId) {
   if (m) return { amount: Number(m[1]), cat: 'other', note: 'Night out' };
   return { open: true, cat: null, note: '' }; // "Other…" or a tap on the notification itself → Quick add
 }
+
+// 📷 → group expense: our spend categories → the Add expense categories
+const GROUP_CAT = { cab: 'travel', parking: 'travel', snacks: 'food', drinks: 'drinks', entry: 'tickets', smoke: 'other', gift: 'other', other: 'other' };
+export const groupCatFrom = (cat) => GROUP_CAT[cat] || 'other';

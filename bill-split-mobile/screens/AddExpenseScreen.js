@@ -1,3 +1,4 @@
+import * as Haptics from 'expo-haptics';
 import { useMemo, useState } from 'react';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
@@ -5,6 +6,8 @@ import KeyboardDone from './KeyboardDone';
 import { fmt, paidBy, splitShares } from '../services/manualSplit';
 import { deleteGroupExpense, saveGroupExpense } from '../services/groupExpenses';
 import { C, F } from '../services/theme';
+import { pickAndReadPayment } from '../services/paymentShot';
+import { groupCatFrom } from '../services/quickSpend';
 
 // ✍️ Add / edit one typed expense in a group: what, how much, who paid, when, who's in, how to split.
 
@@ -71,6 +74,31 @@ export default function AddExpenseScreen({ groupId, groupName, people, expense, 
   const [paidInputs, setPaidInputs] = useState(start ? start.paidInputs : {});
   const [how, setHow] = useState(start ? start.how : 'equal');
   const [inn, setInn] = useState(start ? start.inn.filter((n) => people.includes(n)) : people);
+  const [reading, setReading] = useState(false); // 📷 reading a payment screenshot
+  const [shotFrom, setShotFrom] = useState('');
+
+  // 📷 You paid on GPay / PhonePe for the group → pick the screenshot: what, how much and a note fill in
+  const fromScreenshot = async () => {
+    try {
+      const s = await pickAndReadPayment(() => setReading(true));
+      if (!s) return;
+      if (s.error) return Alert.alert('📷 Screenshot', s.error);
+      const c = CATS.find((x) => x.key === groupCatFrom(s.cat)) || CATS[CATS.length - 1];
+      setCategory(c.key);
+      setTitle((s.note || c.label).slice(0, 60));
+      setAmount(String(s.amount));
+      setNote([s.to && `Paid to ${s.to}`, s.ref && `UPI ref ${s.ref}`].filter(Boolean).join(' · '));
+      setPayer('Me');
+      setMulti(false);
+      setShotFrom(s.from || 'payment screenshot');
+      try { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success); } catch (e) {}
+      if (s.warn) Alert.alert('⏳ Pending payment', s.warn);
+    } catch (e) {
+      Alert.alert("Couldn't read the screenshot", e.message || 'Please try again.');
+    } finally {
+      setReading(false);
+    }
+  };
   const [inputs, setInputs] = useState(start ? start.inputs : {});
   const [busy, setBusy] = useState(false);
 
@@ -132,6 +160,12 @@ export default function AddExpenseScreen({ groupId, groupName, people, expense, 
         </TouchableOpacity>
         <Text style={styles.title}>{expense ? 'Edit expense' : 'Add expense'}</Text>
         {groupName ? <Text style={styles.sub}>in {groupName}</Text> : null}
+        {!expense ? (
+          <TouchableOpacity style={styles.shotBtn} onPress={fromScreenshot} disabled={reading} activeOpacity={0.85}>
+            {reading ? <ActivityIndicator color={C.lime} /> : <Text style={styles.shotText}>📷 You paid? Split a payment screenshot</Text>}
+          </TouchableOpacity>
+        ) : null}
+        {shotFrom ? <Text style={styles.shotFrom}>✅ Read from screenshot · {shotFrom}. Check the split below.</Text> : null}
 
         {/* What */}
         <Text style={styles.label}>What for</Text>
@@ -273,6 +307,9 @@ export default function AddExpenseScreen({ groupId, groupName, people, expense, 
 }
 
 const styles = StyleSheet.create({
+  shotBtn: { borderWidth: 1, borderColor: C.lime, borderStyle: 'dashed', borderRadius: 14, paddingVertical: 12, alignItems: 'center', marginTop: 12 },
+  shotText: { color: C.lime, fontSize: 14, fontWeight: '800' },
+  shotFrom: { color: C.sub, fontSize: 12, marginTop: 8 },
   container: { flex: 1, backgroundColor: C.bg },
   body: { paddingTop: 60, paddingHorizontal: 20, paddingBottom: 80 },
   back: { color: C.lime, fontSize: 16, fontWeight: '600', marginBottom: 10 },

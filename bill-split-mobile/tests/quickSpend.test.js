@@ -73,3 +73,13 @@ test('nightly check buttons: an amount saves, anything else opens Quick add', ()
   assert.equal(spendFromAction('expo.modules.notifications.actions.DEFAULT').open, true);
   assert.deepEqual(SPEND_CHECK_AMOUNTS, [100, 200, 500]);
 });
+
+import { groupCatFrom } from '../services/quickSpend.js';
+
+test('screenshot category → group expense category', () => {
+  assert.equal(groupCatFrom('cab'), 'travel');
+  assert.equal(groupCatFrom('snacks'), 'food');
+  assert.equal(groupCatFrom('entry'), 'tickets');
+  assert.equal(groupCatFrom('drinks'), 'drinks');
+  assert.equal(groupCatFrom('weird'), 'other');
+});

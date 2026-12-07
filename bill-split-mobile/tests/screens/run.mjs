@@ -23,9 +23,11 @@ const stubs = {
     // 📷 Quick add's screenshot reader: fake picker, fake resize, fake AI answer (window.__shotAnswer)
     // 🪩 tab bar's live-night check: fake plans (window.__parties)
     b.onResolve({ filter: /services\/parties$/ }, (a) => (/TabBar\.js$/.test(a.importer) ? { path: 'tb:' + a.path, namespace: 'stub' } : undefined));
+    // 📷 Add expense screen: fake date picker and fake save
+    b.onResolve({ filter: /^@react-native-community\/datetimepicker$|services\/groupExpenses$/ }, (a) => (/AddExpenseScreen\.js$/.test(a.importer) ? { path: 'ae:' + a.path, namespace: 'stub' } : undefined));
     // 🌙 nightly check: fake phone notifications, only for push.js / spendCheck.js
     b.onResolve({ filter: /^expo-notifications$|^expo-device$|^expo-constants$|\/notifications$|\/track$|\/supabaseClient$/ }, (a) => (/(push|spendCheck)\.js$/.test(a.importer) ? { path: 'n:' + a.path, namespace: 'stub' } : undefined));
-    b.onResolve({ filter: /^expo-image-picker$|services\/photos$|services\/supabaseClient$/ }, (a) => (/QuickAdd\.js$/.test(a.importer) ? { path: a.path, namespace: 'stub' } : undefined));
+    b.onResolve({ filter: /^expo-image-picker$|\/photos$|\/supabaseClient$/ }, (a) => (/(QuickAdd|paymentShot)\.js$/.test(a.importer) ? { path: a.path, namespace: 'stub' } : undefined));
     b.onResolve({ filter: /^expo-haptics$|services\/profile$|supabaseBrowser$|services\/bills$|services\/pockets$|services\/upi$|^expo-sharing$|^react-native-view-shot$|^qrcode$|services\/expenses$|services\/budgetWarn$|components\/SafeGradient$|^expo-linking$|^react-native-safe-area-context$/ }, (a) => ({ path: a.path, namespace: 'stub' }));
     b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({
       loader: 'js',
@@ -43,6 +45,8 @@ const stubs = {
         : a.path === 'react-native-safe-area-context' ? 'import { View } from "react-native";export const initialWindowMetrics=null;export const SafeAreaProvider=({children})=>children;export const SafeAreaView=View;export const useSafeAreaInsets=()=>({top:0,bottom:0,left:0,right:0});'
         : a.path === 'expo-linking' ? 'export const createURL=(p,o)=>"vaybee://"+p+(o&&o.queryParams?"?"+new URLSearchParams(o.queryParams).toString():"");export const getInitialURL=async()=>null;export const addEventListener=()=>({remove(){}});'
         : a.path.endsWith('services/budgetWarn') ? 'export const checkBudgetWarning=()=>{};'
+        : a.path === 'ae:@react-native-community/datetimepicker' ? 'export default function D(){return null;}'
+        : a.path.startsWith('ae:') ? 'export const saveGroupExpense=async(e)=>{window.__saved=e;return "b1";};export const deleteGroupExpense=async()=>{};'
         : a.path.startsWith('tb:') ? 'export const listParties=async()=>window.__parties||[];'
         : a.path === 'n:expo-notifications' ? 'window.__notif={cats:{},scheduled:[],cancelled:[],listener:null};export const setNotificationHandler=()=>{};export const getPermissionsAsync=async()=>({status:"granted"});export const requestPermissionsAsync=async()=>({status:"granted"});export const setNotificationChannelAsync=async()=>{};export const AndroidImportance={DEFAULT:3,HIGH:4};export const SchedulableTriggerInputTypes={DAILY:"daily"};export const setNotificationCategoryAsync=async(id,a)=>{window.__notif.cats[id]=a;};export const scheduleNotificationAsync=async(r)=>{window.__notif.scheduled.push(r);return "n"+window.__notif.scheduled.length;};export const cancelScheduledNotificationAsync=async(id)=>{window.__notif.cancelled.push(id);};export const getLastNotificationResponseAsync=async()=>null;export const addNotificationResponseReceivedListener=(f)=>{window.__notif.listener=f;return {remove(){}};};export const setBadgeCountAsync=async()=>{};export const getExpoPushTokenAsync=async()=>({data:"x"});'
         : a.path === 'n:expo-device' ? 'export const isDevice=false;'
@@ -51,8 +55,8 @@ const stubs = {
         : a.path.startsWith('n:') && a.path.endsWith('/track') ? 'export const track=()=>{};'
         : a.path.startsWith('n:') && a.path.endsWith('/supabaseClient') ? 'export const supabase={rpc:async()=>({}),from:()=>({delete:()=>({eq:async()=>({})})})};'
         : a.path === 'expo-image-picker' ? 'export const launchImageLibraryAsync=async()=>({canceled:false,assets:[{uri:"x",width:500}]});'
-        : a.path.endsWith('services/photos') ? 'export const shrink=async()=>({uri:"x",base64:"QUJD"});'
-        : a.path.endsWith('services/supabaseClient') ? 'export const supabase={functions:{invoke:async(n,o)=>{window.__invoked=[n,o];return {data:window.__shotAnswer,error:null};}}};'
+        : a.path.endsWith('/photos') ? 'export const shrink=async()=>({uri:"x",base64:"QUJD"});'
+        : a.path.endsWith('/supabaseClient') && !a.path.startsWith('n:') ? 'export const supabase={functions:{invoke:async(n,o)=>{window.__invoked=[n,o];return {data:window.__shotAnswer,error:null};}}};'
         : a.path === 'qrcode' ? 'export default { toDataURL: async (t) => { window.__qr = t; return "data:image/png;base64,iVBORw0KGgo="; } };'
         : a.path === 'react-native-view-shot' ? 'export const captureRef=async()=>"";'
         : a.path.endsWith('supabaseBrowser')
@@ -61,7 +65,7 @@ const stubs = {
     }));
   },
 };
-const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx' };
+const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx' };
 for (const name of Object.keys(ENTRY)) {
   const entry = join(here, ENTRY[name]);
   await esbuild.build({
@@ -313,6 +317,23 @@ console.log('\n⚡ Back Tap: add a spend from outside the app');
   check('Night Mode tab glows when a night is live', (await p.locator('[data-testid="night-live"]').count()) === 1);
   await p.goto(page('backtap') + '#guide'); await p.reload(); await p.waitForTimeout(400);
   check('Back Tap guide shows the iPhone steps and the link', (await has('Add a spend in one tap')) && (await has('Turn on Back Tap')) && (await has('vaybee://spend')));
+  await p.close();
+}
+
+console.log('\n📷 Split a payment screenshot in a group');
+{
+  const p = await newPage();
+  const has = async (t) => (await p.getByText(t, { exact: false }).count()) > 0;
+  await p.goto(page('groupshot')); await p.waitForTimeout(500);
+  await p.getByText('📷 You paid? Split a payment screenshot').click(); await p.waitForTimeout(400);
+  check('amount and title filled from the screenshot', (await p.locator('input[value="1200"]').count()) === 1 && (await p.locator('input[value="Uber ride"]').count()) === 1);
+  check('shows where it was read from', await has('Read from screenshot · To Uber India Systems'));
+  await p.getByText('Add expense', { exact: true }).last().click(); await p.waitForTimeout(400);
+  const e = await p.evaluate(() => window.__saved);
+  const shares = e ? Object.values(e.shares).reduce((a, b) => a + b, 0) : 0;
+  check('saved as Travel, ₹1,200, paid by you', e && e.category === 'travel' && e.total === 1200 && e.paid && e.paid.Me === 1200);
+  check('split equally between all 4', e && Object.keys(e.shares).length === 4 && Math.abs(shares - 1200) < 0.01 && e.shares.Alina === 300);
+  check('note keeps who was paid and the UPI ref', e && /Paid to Uber India Systems/.test(e.note) && /634812905517/.test(e.note));
   await p.close();
 }
 

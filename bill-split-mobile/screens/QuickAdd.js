@@ -1,11 +1,8 @@
 import * as Haptics from 'expo-haptics';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Keyboard, Modal, Pressable, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import * as ImagePicker from 'expo-image-picker';
 import { addExpense } from '../services/expenses';
-import { shrink } from '../services/photos';
-import { spendFromShot } from '../services/quickSpend';
-import { supabase } from '../services/supabaseClient';
+import { pickAndReadPayment } from '../services/paymentShot';
 import { EXPENSE_CATS } from '../services/money';
 import { C, F } from '../services/theme';
 import { checkBudgetWarning } from '../services/budgetWarn';
@@ -62,13 +59,8 @@ export default function QuickAdd({ visible, onClose, partyId = null, onSaved, in
   // 📷 Paid on GPay / PhonePe / Paytm? Pick the screenshot: amount, who and what get filled in.
   const fromScreenshot = async () => {
     try {
-      const res = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.8 });
-      if (res.canceled || !res.assets || !res.assets[0]) return;
-      setReading(true);
-      const small = await shrink(res.assets[0], 1000);
-      const { data, error } = await supabase.functions.invoke('read-payment', { body: { image: small.base64 } });
-      if (error) throw error;
-      const s = spendFromShot(data);
+      const s = await pickAndReadPayment(() => setReading(true));
+      if (!s) return;
       if (s.error) return Alert.alert('📷 Screenshot', s.error);
       setAmount(String(s.amount));
       setCat(s.cat);
