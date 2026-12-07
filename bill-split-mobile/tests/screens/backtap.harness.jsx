@@ -10,6 +10,7 @@ import { setSpendCheck } from '../../services/spendCheck';
 listenPushTaps();
 window.__spendCheck = setSpendCheck;
 window.__expenses = [];
+window.__parties = location.hash === '#live' ? [{ id: 'p1', title: 'Club', party_members: [{ live_status: 'here' }] }] : [];
 window.__alerts = [];
 Alert.alert = (...a) => window.__alerts.push(a);
 window.__go = (url) => pushSpend(parseSpendUrl(url));

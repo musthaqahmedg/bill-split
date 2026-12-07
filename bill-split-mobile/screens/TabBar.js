@@ -1,7 +1,7 @@
 import { LinearGradient } from '../components/SafeGradient';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useState } from 'react';
-import { Alert, Modal, Platform, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, AppState, Modal, Platform, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { initialWindowMetrics } from 'react-native-safe-area-context';
 import { C, F, G } from '../services/theme';
 import QuickAdd from './QuickAdd';
@@ -9,6 +9,8 @@ import { addExpense } from '../services/expenses';
 import { EXPENSE_CATS } from '../services/money';
 import { checkBudgetWarning } from '../services/budgetWarn';
 import { onSpend } from '../services/quickSpend';
+import { listParties } from '../services/parties';
+import { planBucket } from '../services/when';
 
 // 📱 Bottom tabs (new UX, Nov): Tonight · Discover · Squad · Night · Me
 // Split a bill lives on the Split Bills tile on Tonight.
@@ -30,6 +32,18 @@ export default function TabBar({ current, onTab, onPlan, onBill }) {
   const [menu, setMenu] = useState(false);
   const [spend, setSpend] = useState(false); // 💸 quick add
   const [spendInit, setSpendInit] = useState({ cat: null, note: '' });
+  // 🪩 a Space is live tonight → Night Mode tab glows (checked on open, when the app comes back, every 5 min)
+  const [liveNight, setLiveNight] = useState(false);
+  useEffect(() => {
+    const check = () => listParties().then((ps) => setLiveNight((ps || []).some((p) => planBucket(p) === 'live'))).catch(() => {});
+    check();
+    const app = AppState.addEventListener('change', (st) => st === 'active' && check());
+    const timer = setInterval(check, 5 * 60 * 1000);
+    return () => {
+      app.remove();
+      clearInterval(timer);
+    };
+  }, []);
   // ⚡ from Back Tap / Shortcuts: with an amount it saves now, without one it opens Quick add
   useEffect(
     () =>
@@ -85,6 +99,7 @@ export default function TabBar({ current, onTab, onPlan, onBill }) {
             }}
           >
             <Text style={[styles.icon, !on(t) && styles.iconOff]}>{t.icon}</Text>
+            {t.key === 'night' && liveNight ? <View style={styles.liveDot} testID="night-live" accessibilityLabel="A night is live" /> : null}
             <Text style={[styles.label, on(t) && styles.labelOn]}>{t.label}</Text>
             {on(t) ? <View style={styles.dot} /> : null}
           </TouchableOpacity>
@@ -156,6 +171,7 @@ const styles = StyleSheet.create({
   icon: { fontSize: 21 },
   iconOff: { opacity: 0.45 },
   label: { color: 'rgba(255,255,255,0.7)', fontSize: 11, fontWeight: '700', marginTop: 2 },
+  liveDot: { position: 'absolute', top: 6, right: '30%', width: 9, height: 9, borderRadius: 5, backgroundColor: C.lime, shadowColor: C.lime, shadowOpacity: 0.9, shadowRadius: 6, shadowOffset: { width: 0, height: 0 }, elevation: 4 },
   labelOn: { color: C.lime },
   dot: { width: 4, height: 4, borderRadius: 2, backgroundColor: C.lime, marginTop: 3 },
   plus: { width: 56, height: 56, borderRadius: 28, backgroundColor: C.pink, alignItems: 'center', justifyContent: 'center', marginTop: -18, borderWidth: 4, borderColor: C.bg, overflow: 'hidden' },

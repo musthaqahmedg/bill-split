@@ -21,6 +21,8 @@ const stubs = {
     // one React for everything (the website and the app folders each have their own copy)
     b.onResolve({ filter: /^react(-dom)?(\/.*)?$/ }, (x) => ({ path: require.resolve(x.path, { paths: [mobile] }) }));
     // 📷 Quick add's screenshot reader: fake picker, fake resize, fake AI answer (window.__shotAnswer)
+    // 🪩 tab bar's live-night check: fake plans (window.__parties)
+    b.onResolve({ filter: /services\/parties$/ }, (a) => (/TabBar\.js$/.test(a.importer) ? { path: 'tb:' + a.path, namespace: 'stub' } : undefined));
     // 🌙 nightly check: fake phone notifications, only for push.js / spendCheck.js
     b.onResolve({ filter: /^expo-notifications$|^expo-device$|^expo-constants$|\/notifications$|\/track$|\/supabaseClient$/ }, (a) => (/(push|spendCheck)\.js$/.test(a.importer) ? { path: 'n:' + a.path, namespace: 'stub' } : undefined));
     b.onResolve({ filter: /^expo-image-picker$|services\/photos$|services\/supabaseClient$/ }, (a) => (/QuickAdd\.js$/.test(a.importer) ? { path: a.path, namespace: 'stub' } : undefined));
@@ -41,6 +43,7 @@ const stubs = {
         : a.path === 'react-native-safe-area-context' ? 'import { View } from "react-native";export const initialWindowMetrics=null;export const SafeAreaProvider=({children})=>children;export const SafeAreaView=View;export const useSafeAreaInsets=()=>({top:0,bottom:0,left:0,right:0});'
         : a.path === 'expo-linking' ? 'export const createURL=(p,o)=>"vaybee://"+p+(o&&o.queryParams?"?"+new URLSearchParams(o.queryParams).toString():"");export const getInitialURL=async()=>null;export const addEventListener=()=>({remove(){}});'
         : a.path.endsWith('services/budgetWarn') ? 'export const checkBudgetWarning=()=>{};'
+        : a.path.startsWith('tb:') ? 'export const listParties=async()=>window.__parties||[];'
         : a.path === 'n:expo-notifications' ? 'window.__notif={cats:{},scheduled:[],cancelled:[],listener:null};export const setNotificationHandler=()=>{};export const getPermissionsAsync=async()=>({status:"granted"});export const requestPermissionsAsync=async()=>({status:"granted"});export const setNotificationChannelAsync=async()=>{};export const AndroidImportance={DEFAULT:3,HIGH:4};export const SchedulableTriggerInputTypes={DAILY:"daily"};export const setNotificationCategoryAsync=async(id,a)=>{window.__notif.cats[id]=a;};export const scheduleNotificationAsync=async(r)=>{window.__notif.scheduled.push(r);return "n"+window.__notif.scheduled.length;};export const cancelScheduledNotificationAsync=async(id)=>{window.__notif.cancelled.push(id);};export const getLastNotificationResponseAsync=async()=>null;export const addNotificationResponseReceivedListener=(f)=>{window.__notif.listener=f;return {remove(){}};};export const setBadgeCountAsync=async()=>{};export const getExpoPushTokenAsync=async()=>({data:"x"});'
         : a.path === 'n:expo-device' ? 'export const isDevice=false;'
         : a.path === 'n:expo-constants' ? 'export default {expoConfig:{}};'
@@ -305,6 +308,9 @@ console.log('\n⚡ Back Tap: add a spend from outside the app');
   check('tapping Other opens Quick add', (await has('💸 Quick add')) && (await p.evaluate(() => window.__expenses.length)) === 2);
   await p.evaluate(() => window.__spendCheck(null)); await p.waitForTimeout(200);
   check('turning it off cancels it', (await p.evaluate(() => window.__notif.cancelled)).includes('n1'));
+  check('no glowing dot on Night Mode when nothing is live', (await p.locator('[data-testid="night-live"]').count()) === 0);
+  await p.goto(page('backtap') + '#live'); await p.reload(); await p.waitForTimeout(500);
+  check('Night Mode tab glows when a night is live', (await p.locator('[data-testid="night-live"]').count()) === 1);
   await p.goto(page('backtap') + '#guide'); await p.reload(); await p.waitForTimeout(400);
   check('Back Tap guide shows the iPhone steps and the link', (await has('Add a spend in one tap')) && (await has('Turn on Back Tap')) && (await has('vaybee://spend')));
   await p.close();
