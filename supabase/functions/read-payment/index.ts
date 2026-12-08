@@ -46,12 +46,35 @@ async function askGemini(image: string, key: string) {
   }
 }
 
+// 🛡️ Daily AI allowance per person (protects the free Gemini quota). Not signed in or over the limit → no.
+// Only if the counter itself can't be reached (network / server error) do we allow, so real people aren't blocked.
+async function withinDailyLimit(req: Request, kind: string, limit: number): Promise<boolean> {
+  try {
+    const res = await fetch(`${Deno.env.get('SUPABASE_URL')}/rest/v1/rpc/ai_quota_take`, {
+      method: 'POST',
+      headers: {
+        apikey: Deno.env.get('SUPABASE_ANON_KEY') ?? '',
+        Authorization: req.headers.get('Authorization') ?? '',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ p_kind: kind, p_limit: limit }),
+    });
+    if (res.status === 401 || res.status === 403) return false; // refused = not allowed
+    if (!res.ok) return true; // database hiccup: don't block real people
+    return (await res.json()) !== false;
+  } catch {
+    return true;
+  }
+}
+const LIMIT_MSG = "You've scanned a lot today. Try again tomorrow, or type it in.";
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   try {
     const { image } = await req.json();
     if (!image || typeof image !== 'string') throw new Error('No image received');
     if (image.length > 6_000_000) throw new Error('That image is too big');
+    if (!(await withinDailyLimit(req, 'payment', 60))) throw new Error(LIMIT_MSG);
     const key = Deno.env.get('GEMINI_API_KEY') ?? '';
 
     let r: any = null;

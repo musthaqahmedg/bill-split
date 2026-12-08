@@ -15,12 +15,35 @@ Rules:
 - category = the section heading it is under (e.g. "Mocktails", "Starters", "Whisky"), or "".
 - Skip headings, descriptions, taxes and notes. Keep names short as printed. Maximum 150 items.`;
 
+// 🛡️ Daily AI allowance per person (protects the free Gemini quota). Not signed in or over the limit → no.
+// Only if the counter itself can't be reached (network / server error) do we allow, so real people aren't blocked.
+async function withinDailyLimit(req: Request, kind: string, limit: number): Promise<boolean> {
+  try {
+    const res = await fetch(`${Deno.env.get('SUPABASE_URL')}/rest/v1/rpc/ai_quota_take`, {
+      method: 'POST',
+      headers: {
+        apikey: Deno.env.get('SUPABASE_ANON_KEY') ?? '',
+        Authorization: req.headers.get('Authorization') ?? '',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ p_kind: kind, p_limit: limit }),
+    });
+    if (res.status === 401 || res.status === 403) return false; // refused = not allowed
+    if (!res.ok) return true; // database hiccup: don't block real people
+    return (await res.json()) !== false;
+  } catch {
+    return true;
+  }
+}
+const LIMIT_MSG = "You've scanned a lot today. Try again tomorrow, or type it in.";
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   const json = (b: unknown) => new Response(JSON.stringify(b), { headers: { ...cors, 'Content-Type': 'application/json' } });
   try {
     const { image } = await req.json();
     if (!image) throw new Error('No image received');
+    if (!(await withinDailyLimit(req, 'menu', 20))) throw new Error(LIMIT_MSG);
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 45000);
     const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
