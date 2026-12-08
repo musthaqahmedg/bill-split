@@ -74,7 +74,7 @@ const stubs = {
     }));
   },
 };
-const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx' };
+const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', landing: 'landing.harness.tsx' };
 for (const name of Object.keys(ENTRY)) {
   const entry = join(here, ENTRY[name]);
   await esbuild.build({
@@ -384,6 +384,19 @@ console.log('\n✨ Neon intro (OPYO)');
   check('shows the tagline', (await has("DON'T SPLIT EQUALLY.")) && (await has('SPLIT FAIRLY.')));
   await p.waitForTimeout(1500);
   check('intro finishes on its own', await p.evaluate(() => window.__splashDone === true));
+  await p.close();
+}
+
+console.log('\n🏠 Website home page');
+{
+  const p = await newPage();
+  await p.goto(page('landing')); await p.waitForTimeout(600);
+  const you = async () => (await p.locator('.op-you').innerText()).replace(/\s+/g, ' ');
+  check('starts on Kiran: ₹346.50, not ₹498.75 split equally', (await you()) === 'Kiran pays ₹346.50' && (await p.locator('.op-vs').innerText()).includes('₹498.75'));
+  await p.getByRole('radio', { name: 'Sam' }).click(); await p.waitForTimeout(200);
+  check('tap Sam: his 3 items light up, he pays ₹609', (await you()) === 'Sam pays ₹609' && (await p.locator('.op-lines li.mine').count()) === 3);
+  const sum = await p.evaluate(() => ['Alina', 'Ravi', 'Sam', 'Kiran'].length);
+  check('no store buttons until the app is live', (await p.getByText('coming to the App Store and Google Play', { exact: false }).count()) === 1 && sum === 4);
   await p.close();
 }
 

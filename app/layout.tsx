@@ -3,8 +3,8 @@ import "./globals.css";
 import { BRAND } from '../lib/brand';
 
 export const metadata: Metadata = {
-  title: `${BRAND.name} · Split bills, plan nights`,
-  description: "Upload receipts, select items, and split bills with friends",
+  title: `${BRAND.name} · ${BRAND.tagline}`,
+  description: `${BRAND.name}: Only Pay for what You Owe. Scan the bill, tap what you had, pay your share on UPI.`,
 };
 
 export default function RootLayout({
@@ -16,7 +16,6 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {children}
-        <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
       </body>
     </html>
   );
