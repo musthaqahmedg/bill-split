@@ -2,10 +2,10 @@ import { LinearGradient } from '../components/SafeGradient';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Animated, Dimensions, Easing, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { C, F, G } from '../services/theme';
+import { C, F, G, BRAND } from '../services/theme';
 import IntroStory from './IntroStory';
 
-// 👋 First open: 3 punchy slides (Gautham's "PULL UP. LINK UP. VIBE OUT." design), then straight in as a guest
+// 👋 First open: 3 punchy slides (Gautham's "PULL UP. LINK UP." design), then straight in as a guest
 const SLIDES = [
   {
     hero: '🤟',
@@ -20,7 +20,7 @@ const SLIDES = [
     stickers: ['📸', '👆', '💸', '🧮'],
     kicker: 'NO AWKWARD MATHS',
     lines: ['SNAP IT.', 'TAP IT.', 'SPLIT IT.'],
-    body: 'Scan the bill, everyone taps what they had, tax and service shared fairly. To the rupee.',
+    body: "Don't split equally. Scan the bill, everyone taps what they had, and tax is shared fairly. Only pay for what you owe.",
     chips: ['📸 scan any bill', '👆 tap your items', '💸 settle by UPI'],
   },
   {
@@ -186,7 +186,7 @@ function WelcomeSlides({ onGuest, onSignIn }) {
         <TouchableOpacity style={styles.button} onPress={last ? go : next} disabled={busy} activeOpacity={0.85}>
           {busy ? <ActivityIndicator color={C.lime} /> : <Text style={styles.buttonText}>{last ? 'GET IN →' : 'NEXT →'}</Text>}
         </TouchableOpacity>
-        <Text style={styles.note}>{last ? 'PULL UP. LINK UP. VIBE OUT. · No sign-up needed.' : ' '}</Text>
+        <Text style={styles.note}>{last ? 'PULL UP. LINK UP. SPLIT FAIR. · No sign-up needed.' : ' '}</Text>
       </View>
     </View>
   );

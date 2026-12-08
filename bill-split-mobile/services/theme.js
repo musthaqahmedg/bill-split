@@ -69,5 +69,6 @@ export const BRAND = {
   upper: 'OPYO',
   tagline: "DON'T SPLIT EQUALLY.\nSPLIT FAIRLY.", // OPYO = Only Pay for what You Owe
   footer: 'PLAN IT. PULL UP. GET HOME SAFE.',
+  chant: 'PULL UP ✦ LINK UP ✦ SPLIT FAIR ✦ ', // scrolling strips on Home and the intro story
   site: 'https://bill-split-flax.vercel.app', // the website: bill pages, invites, privacy
 };

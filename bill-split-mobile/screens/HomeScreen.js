@@ -20,7 +20,7 @@ import { show } from '../services/names';
 import { getProfile } from '../services/profile';
 import { billBalance, homeBalance } from '../services/settle';
 import { monthKey, monthLabel, moneySummary, todaySummary } from '../services/money';
-import { C, F } from '../services/theme';
+import { C, F, BRAND } from '../services/theme';
 import NightSky from '../components/NightSky';
 import FriendsRow from './FriendsRow';
 import GuestGate from './GuestGate';
@@ -33,7 +33,7 @@ const hello = () => {
   return h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 };
 // 📣 v14: lime strip that scrolls forever at the top of Home
-const STRIP = 'VIBE OUT ✦ PULL UP ✦ LINK UP ✦ ';
+const STRIP = BRAND.chant;
 function Marquee() {
   const x = useRef(new Animated.Value(0)).current;
   useEffect(() => {

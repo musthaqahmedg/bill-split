@@ -12,7 +12,7 @@ export function initCrash() {
     Sentry.init({
       dsn: DSN,
       environment: __DEV__ ? 'expo-go' : 'preview',
-      release: `vibeout@${Constants.expoConfig?.version || '1.0.0'}`,
+      release: `mobile@${Constants.expoConfig?.version || '1.0.0'}`, // internal crash-report label (no brand name, so renames never split it)
       sendDefaultPii: false, // no IP address or personal details
       tracesSampleRate: 0, // errors only, no performance tracking (keeps us on the free plan)
       enableAutoSessionTracking: true,

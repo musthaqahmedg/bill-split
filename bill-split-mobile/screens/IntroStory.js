@@ -87,7 +87,7 @@ export default function IntroStory({ onDone }) {
     );
   }
 
-  const strip = 'PULL UP ✦ LINK UP ✦ VIBE OUT ✦ ';
+  const strip = BRAND.chant;
   const big = Math.min(110, width / (Math.max(top.length, 3) * 0.72));
   const shift = marquee.interpolate({ inputRange: [0, 1], outputRange: [0, -width] });
   const lift = rise.interpolate({ inputRange: [0, 1], outputRange: [60, 0] });

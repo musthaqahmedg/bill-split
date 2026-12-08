@@ -10,7 +10,7 @@ export default function Privacy() {
   return (
     <main style={s.page}>
       <div style={s.wrap}>
-        <p style={s.kicker}>🌙 VIBE OUT</p>
+        <p style={s.kicker}>🌙 {BRAND.upper}</p>
         <h1 style={s.title}>Privacy Policy</h1>
         <p style={s.sub}>Last updated: {UPDATED}</p>
 

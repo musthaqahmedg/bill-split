@@ -12,7 +12,7 @@ const walk = (dir) => readdirSync(dir).flatMap((f) => {
 const files = [...walk('screens'), ...walk('components'), ...walk('services'), 'App.tsx', ...walk('../app'), ...walk('../components')]
   .filter((f) => !/services\/theme\.js$/.test(f));
 // the name in visible text or a link (comments, storage keys like "vibeout.x" and code names are fine)
-const BAD = /(['"`>]|\s)(Vibe ?Out|VIBEOUT)(?![\w.])|bill-split-flax\.vercel\.app/;
+const BAD = /(['"`>]|\s)(vibe ?out|vaybee)(?![\w.])|bill-split-flax\.vercel\.app/i;
 
 test('no hardcoded app name or website link outside BRAND', () => {
   const hits = [];

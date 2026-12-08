@@ -52,7 +52,7 @@ export default function DeleteAccount() {
   return (
     <main style={S.page}>
       <div style={S.card}>
-        <p style={S.kicker}>🌙 VIBE OUT</p>
+        <p style={S.kicker}>🌙 {BRAND.upper}</p>
         <h1 style={S.h1}>Delete your account</h1>
 
         {done ? (
