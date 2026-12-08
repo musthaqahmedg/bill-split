@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "Vaybee",
+    "name": "OPYO",
     "slug": "bill-split-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": ["vaybee", "billsplitmobile"],
+    "scheme": ["opyo", "vaybee", "billsplitmobile"],
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0E0E13",
     "android": {
@@ -38,19 +38,19 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Vaybee uses Face ID so you can open the app without typing."
+          "faceIDPermission": "OPYO uses Face ID so you can open the app without typing."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Vaybee uses your location to suggest restaurants, bars and cafés near you."
+          "locationWhenInUsePermission": "OPYO uses your location to suggest restaurants, bars and cafés near you."
         }
       ],
       [
         "expo-contacts",
         {
-          "contactsPermission": "Vaybee uses your contacts so you can quickly add friends to a party or bill."
+          "contactsPermission": "OPYO uses your contacts so you can quickly add friends to a party or bill."
         }
       ],
       [
@@ -62,8 +62,8 @@
       [
         "expo-image-picker",
         {
-          "cameraPermission": "Vaybee uses your camera to scan bills and menus, and to take party photos.",
-          "photosPermission": "Vaybee lets you pick bill, menu and party photos from your gallery.",
+          "cameraPermission": "OPYO uses your camera to scan bills and menus, and to take party photos.",
+          "photosPermission": "OPYO lets you pick bill, menu and party photos from your gallery.",
           "microphonePermission": false
         }
       ]

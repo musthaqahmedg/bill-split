@@ -74,7 +74,7 @@ const stubs = {
     }));
   },
 };
-const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx' };
+const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx' };
 for (const name of Object.keys(ENTRY)) {
   const entry = join(here, ENTRY[name]);
   await esbuild.build({
@@ -371,6 +371,19 @@ console.log('\n👤 Me tab: shorter, nothing lost');
   await p.getByText('📊 More about your spending').click(); await p.waitForTimeout(400);
   check('tapping it opens the weekly check-in and 6 months', (await has('This week')) && (await has('Last 6 months')));
   if (errs.length) console.log('   errors:', errs.slice(0, 2).join(' | '));
+  await p.close();
+}
+
+console.log('\n✨ Neon intro (OPYO)');
+{
+  const p = await newPage();
+  const has = async (t) => (await p.getByText(t, { exact: false }).count()) > 0;
+  await p.goto(page('splash')); await p.waitForTimeout(3200);
+  if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
+  check('intro spells O P Y O', (await p.getByText('O', { exact: true }).count()) >= 2 && (await has('P')) && (await has('Y')));
+  check('shows the tagline', (await has("DON'T SPLIT EQUALLY.")) && (await has('SPLIT FAIRLY.')));
+  await p.waitForTimeout(1500);
+  check('intro finishes on its own', await p.evaluate(() => window.__splashDone === true));
   await p.close();
 }
 

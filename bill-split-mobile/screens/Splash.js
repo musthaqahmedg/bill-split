@@ -6,7 +6,7 @@ import { BRAND, F } from '../services/theme';
 // Plays once at app start, tap anywhere to skip. Every blink runs on the phone's UI thread (native driver).
 const PINK = '#FF2BD6';
 const BLUE = '#4D6BFF';
-const LETTER_AT = [350, 550, 750, 1220, 1420, 1620]; // ms: VAY · BEE
+const LETTER_AT = [350, 650, 950, 1250]; // ms: O · P · Y · O
 const FRAME_AT = 2000;
 const DONE_AT = 4300; // the lit name stays on screen ~2 s before moving on
 
@@ -117,6 +117,6 @@ const styles = StyleSheet.create({
   haloLit: { borderRadius: 18, borderWidth: 3, borderColor: 'rgba(77,107,255,0.35)', shadowColor: BLUE, shadowOpacity: 0.9, shadowRadius: 22, shadowOffset: { width: 0, height: 0 } },
   mirror: { transform: [{ scaleY: -1 }] },
   reflection: { marginTop: 6, opacity: 0.18, height: 46, overflow: 'hidden', justifyContent: 'flex-start' },
-  tagline: { fontFamily: F.pixel, color: '#E8E8F0', fontSize: 12, letterSpacing: 5, marginTop: 26 },
+  tagline: { fontFamily: F.pixel, color: '#E8E8F0', fontSize: 12, letterSpacing: 4, lineHeight: 22, marginTop: 26, textAlign: 'center' },
   skip: { position: 'absolute', bottom: 60, fontFamily: F.pixel, color: 'rgba(232,232,240,0.45)', fontSize: 10, letterSpacing: 2 },
 });

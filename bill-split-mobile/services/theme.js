@@ -65,9 +65,9 @@ export const STICK = { borderRightWidth: 3, borderBottomWidth: 4, borderRightCol
 // Keep as they are: the store package id (com.maginfosystems.vibeout) and "vibeout.*" phone storage keys,
 // so people don't lose their saved data. tests/brand.test.js fails if the name gets typed into a screen again.
 export const BRAND = {
-  name: 'Vaybee',
-  upper: 'VAYBEE',
-  tagline: 'PULL UP ✦ LINK UP',
+  name: 'OPYO',
+  upper: 'OPYO',
+  tagline: "DON'T SPLIT EQUALLY.\nSPLIT FAIRLY.", // OPYO = Only Pay for what You Owe
   footer: 'PLAN IT. PULL UP. GET HOME SAFE.',
   site: 'https://bill-split-flax.vercel.app', // the website: bill pages, invites, privacy
 };
