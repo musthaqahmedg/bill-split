@@ -41,6 +41,6 @@ if (readFileSync('package-lock.json', 'utf8') !== lockBefore) live('npm', ['ci',
 
 // 3. Publish. The "preview" channel is what Gautham's QR code opens.
 const code = (readFileSync('services/buildInfo.js', 'utf8').match(/CODE_DATE = '([^']+)'/) || [])[1];
-live('eas', ['update', '--channel', 'preview', '--message', JSON.stringify(message), '--non-interactive']);
+live('eas', ['update', '--channel', 'preview', '--message', JSON.stringify(message), '--environment', 'preview', '--non-interactive']);
 console.log(`\n✅ Sent! Code of ${code || '?'}. Testers: close Expo Go fully and open it again (twice if needed).`);
 console.log('   Check on their phone: Me → Help → bottom line shows "code of ' + (code || '?') + '"');
