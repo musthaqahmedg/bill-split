@@ -2,6 +2,7 @@
   "expo": {
     "name": "OPYO",
     "slug": "bill-split-mobile",
+    "owner": "opyo-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -74,14 +75,14 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "fd2ebf8c-9576-4007-8202-e55857696902"
+        "projectId": "2f9b885c-d61f-4d94-8cdd-baba307c7f4a"
       }
     },
     "runtimeVersion": {
       "policy": "sdkVersion"
     },
     "updates": {
-      "url": "https://u.expo.dev/fd2ebf8c-9576-4007-8202-e55857696902"
+      "url": "https://u.expo.dev/2f9b885c-d61f-4d94-8cdd-baba307c7f4a"
     },
     "ios": {
       "bundleIdentifier": "com.maginfosystems.vibeout"
