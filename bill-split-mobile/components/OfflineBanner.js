@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { AppState, Platform, StyleSheet, Text, View } from 'react-native';
 import { initialWindowMetrics } from 'react-native-safe-area-context';
 import { C, F } from '../services/theme';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../services/publicConfig';
 
 // 📴 No internet? A small banner at the top instead of confusing errors.
 // Checks our server every 15 s (and when the app comes back to the front). No extra permissions, no native module.
-const URL = `${process.env.EXPO_PUBLIC_SUPABASE_URL}/auth/v1/health`;
-const KEY = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
+const URL = `${SUPABASE_URL}/auth/v1/health`;
+const KEY = SUPABASE_ANON_KEY;
 
 async function online() {
   const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
