@@ -182,7 +182,7 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
     if (!loggedIn || versionLogged.current) return;
     versionLogged.current = true;
     const sent = updateStamp(Updates);
-    track('app', 'version', `code ${CODE_DATE}${sent ? ` · update ${sent}` : ' · no update'}`);
+    (track as any)('app', 'version', `code ${CODE_DATE}${sent ? ` · update ${sent}` : ' · no update'}`); // track() is plain JS, so TS can't see it takes text
   }, [loggedIn]);
   // 📱 lock-screen notifications: register this phone, and open the right page when one is tapped
   useEffect(() => {
