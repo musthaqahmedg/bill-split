@@ -5,7 +5,11 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": ["opyo", "vaybee", "billsplitmobile"],
+    "scheme": [
+      "opyo",
+      "vaybee",
+      "billsplitmobile"
+    ],
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0E0E13",
     "android": {
@@ -74,7 +78,7 @@
       }
     },
     "runtimeVersion": {
-      "policy": "appVersion"
+      "policy": "sdkVersion"
     },
     "updates": {
       "url": "https://u.expo.dev/fd2ebf8c-9576-4007-8202-e55857696902"

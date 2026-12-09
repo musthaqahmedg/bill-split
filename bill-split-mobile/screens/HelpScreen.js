@@ -1,4 +1,6 @@
 import Constants from 'expo-constants';
+import * as Updates from 'expo-updates';
+import { CODE_DATE, updateStamp } from '../services/buildInfo';
 import { useEffect, useState } from 'react';
 import { LayoutAnimation, Linking, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, UIManager, View } from 'react-native';
 import { FAQ, SUPPORT_EMAIL } from '../services/support';
@@ -15,6 +17,7 @@ export default function HelpScreen({ onBack, onChat, onInbox, onBugs }) {
     isAdmin().then(setAdmin).catch(() => {});
   }, []);
   const version = (Constants.expoConfig && Constants.expoConfig.version) || '1.0.0';
+  const sent = updateStamp(Updates); // 🏷️ when this phone's update was published
   const toggle = (i) => {
     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
     setOpen(open === i ? null : i);
@@ -32,7 +35,7 @@ export default function HelpScreen({ onBack, onChat, onInbox, onBugs }) {
           </View>
           <Text style={styles.name}>{BRAND.name}</Text>
           <Text style={styles.tag}>The night, sorted ✨</Text>
-          <Text style={styles.meta}>Version {version}</Text>
+          <Text style={styles.meta}>Version {version} · code of {CODE_DATE}{sent ? ` · update ${sent}` : ''}</Text>
         </View>
 
         <TouchableOpacity style={styles.chat} activeOpacity={0.85} onPress={onChat}>
