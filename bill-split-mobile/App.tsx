@@ -31,6 +31,8 @@ import NotificationsScreen from './screens/NotificationsScreen';
 import { setNotificationNavigator } from './services/notifications';
 import HomeScreen from './screens/HomeScreen';
 import { track } from './services/track';
+import * as Updates from 'expo-updates';
+import { CODE_DATE, updateStamp } from './services/buildInfo';
 import { crashScreen, crashUser, initCrash, wrapApp } from './services/crash';
 
 initCrash();
@@ -174,6 +176,14 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
   useEffect(() => {
     if (loggedIn && !locked) return startPresence();
   }, [loggedIn, locked]);
+  // 🏷️ once per launch after sign-in: which code this phone runs (so we can see if testers got the latest update)
+  const versionLogged = useRef(false);
+  useEffect(() => {
+    if (!loggedIn || versionLogged.current) return;
+    versionLogged.current = true;
+    const sent = updateStamp(Updates);
+    track('app', 'version', `code ${CODE_DATE}${sent ? ` · update ${sent}` : ' · no update'}`);
+  }, [loggedIn]);
   // 📱 lock-screen notifications: register this phone, and open the right page when one is tapped
   useEffect(() => {
     ready.current = loggedIn && !locked && !checking;
