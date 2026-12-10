@@ -37,8 +37,14 @@ live('git', ['pull', '--ff-only']);
 const after = run('git rev-parse HEAD');
 console.log(before === after ? '✅ Already had the latest code' : `✅ Got the latest code (${run('git log --oneline -1')})`);
 
-// 2. Libraries: only when GitHub changed them. npm ci installs exactly what's listed and doesn't rewrite the file.
-if (readFileSync('package-lock.json', 'utf8') !== lockBefore) live('npm', ['ci', '--no-audit', '--no-fund']);
+// 2. Libraries: install when GitHub changed them OR when the laptop's installed libraries don't match the list
+//    (e.g. someone ran git pull by hand first). `npm ls` fails when anything is missing or the wrong version.
+//    npm ci installs exactly what's listed and doesn't rewrite the file.
+const libsOk = spawnSync('npm ls --depth=0', { stdio: 'ignore', shell: true }).status === 0;
+if (readFileSync('package-lock.json', 'utf8') !== lockBefore || !libsOk) {
+  console.log('📦 Installing the libraries listed on GitHub...');
+  live('npm', ['ci', '--no-audit', '--no-fund']);
+}
 
 // 3. Safety check: the app must point at the opyo-app project (the one testers are members of),
 //    and the update address must match that project, or Expo Go shows "requires authentication".
