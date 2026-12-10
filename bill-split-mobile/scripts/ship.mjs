@@ -5,15 +5,16 @@ import { execSync, spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 
 const run = (cmd) => execSync(cmd, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+// One command string (not cmd + args) so Node doesn't warn about shell args (DEP0190).
 const live = (cmd, args) => {
-  const r = spawnSync(cmd, args, { stdio: 'inherit', shell: true });
+  const r = spawnSync([cmd, ...args].join(' '), { stdio: 'inherit', shell: true });
   if (r.status !== 0) {
     console.error(`\n❌ "${cmd} ${args.join(' ')}" failed. Nothing was sent. Copy the error above to Claude.`);
     process.exit(1);
   }
 };
 
-const message = process.argv.slice(2).join(' ').trim() || `Update ${new Date().toLocaleDateString('en-IN')}`;
+const message = (process.argv.slice(2).join(' ').replace(/["`$]/g, '').trim()) || `Update ${new Date().toLocaleDateString('en-IN')}`;
 console.log('🚀 Shipping:', message);
 
 // 1. npm install on Windows sometimes rewrites package-lock.json, which blocks git pull. That file only
@@ -39,7 +40,16 @@ console.log(before === after ? '✅ Already had the latest code' : `✅ Got the 
 // 2. Libraries: only when GitHub changed them. npm ci installs exactly what's listed and doesn't rewrite the file.
 if (readFileSync('package-lock.json', 'utf8') !== lockBefore) live('npm', ['ci', '--no-audit', '--no-fund']);
 
-// 3. Publish. The "preview" channel is what Gautham's QR code opens.
+// 3. Safety check: the app must point at the opyo-app project (the one testers are members of),
+//    and the update address must match that project, or Expo Go shows "requires authentication".
+const cfg = JSON.parse(readFileSync('app.json', 'utf8')).expo;
+const pid = cfg.extra && cfg.extra.eas && cfg.extra.eas.projectId;
+if (cfg.owner !== 'opyo-app' || !pid || !(cfg.updates && cfg.updates.url || '').endsWith(pid)) {
+  console.error('❌ app.json project settings look wrong (owner / projectId / updates.url). Nothing sent. Tell Claude.');
+  process.exit(1);
+}
+
+// 4. Publish. The "preview" channel is what Gautham's QR code opens.
 const code = (readFileSync('services/buildInfo.js', 'utf8').match(/CODE_DATE = '([^']+)'/) || [])[1];
 live('eas', ['update', '--channel', 'preview', '--message', JSON.stringify(message), '--environment', 'preview', '--non-interactive']);
 console.log(`\n✅ Sent! Code of ${code || '?'}. Testers: close Expo Go fully and open it again (twice if needed).`);
