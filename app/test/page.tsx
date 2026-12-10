@@ -5,7 +5,7 @@ import { BRAND } from '../../lib/brand';
 
 // 📲 Tester page: one tap opens the latest test app in Expo Go (no QR scanning on the same phone).
 // On a laptop it shows the QR to scan with the phone camera. Not listed on Google.
-const EXPO_LINK = 'exp://u.expo.dev/2f9b885c-d61f-4d94-8cdd-baba307c7f4a?channel-name=preview&runtime-version=exposdk:57.0.0';
+const EXPO_LINK = 'exp://u.expo.dev/2f9b885c-d61f-4d94-8cdd-baba307c7f4a?channel-name=preview&runtime-version=exposdk:58.0.0';
 
 export const metadata: Metadata = {
   title: `Test the app · ${BRAND.name}`,
