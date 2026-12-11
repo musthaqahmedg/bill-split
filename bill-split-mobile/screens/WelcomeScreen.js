@@ -1,114 +1,160 @@
-import { LinearGradient } from '../components/SafeGradient';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, Dimensions, Easing, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { C, F, G, BRAND } from '../services/theme';
-import IntroStory from './IntroStory';
+import { ActivityIndicator, Animated, Easing, ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { C, F, BRAND } from '../services/theme';
 
-// 👋 First open: 3 punchy slides (Gautham's "PULL UP. LINK UP." design), then straight in as a guest
-const SLIDES = [
-  {
-    hero: '🤟',
-    stickers: ['😎', '🎶', '✨', '🪩'],
-    kicker: 'YOUR NIGHT, SORTED',
-    lines: ['Where the', 'night comes', 'alive.'],
-    body: 'Plan the night, move as a squad, split the damage and get home safe. All with your people.',
-    chips: ['💬 no group chat chaos', '🧾 bills split in seconds', '🏠 get home safe'],
-  },
-  {
-    hero: '🧾',
-    stickers: ['📸', '👆', '💸', '🧮'],
-    kicker: 'NO AWKWARD MATHS',
-    lines: ['SNAP IT.', 'TAP IT.', 'SPLIT IT.'],
-    body: "Don't split equally. Scan the bill, everyone taps what they had, and tax is shared fairly. Only pay for what you owe.",
-    chips: ['📸 scan any bill', '👆 tap your items', '💸 settle by UPI'],
-  },
-  {
-    hero: '🔒',
-    stickers: ['🙅', '💳', '🗑️', '🛡️'],
-    kicker: 'PRIVATE BY DESIGN',
-    lines: ['YOUR NIGHT.', 'YOUR DATA.', 'NO DRAMA.'],
-    body: 'Try it with no sign-up. We never sync your contacts, never hold your money, and you can delete everything anytime.',
-    chips: ['🙅 no contact sync', '💳 no wallet', '🗑️ delete anytime'],
-  },
+// 👋 First open: 5 slides in Gautham's 11 Dec design — dark canvas, tilted lime ticker, purple moon,
+// big white headline + emoji, then one visual per slide. Slides 3 (Plan) and 5 (Privacy) are his;
+// 1, 2 and 4 follow the same style. Last slide: "Get in" = start as a guest (no sign-up).
+const ROWS_SPLIT = [
+  { icon: '📸', bg: C.lime, title: 'Snap the bill', sub: 'Any receipt, read in seconds' },
+  { icon: '👆', bg: C.violet, title: 'Tap what you had', sub: 'Tax and service shared fairly' },
+  { icon: '💸', bg: C.cyan, title: 'Settle by UPI', sub: 'Everyone gets their own link' },
+];
+const ROWS_PLAN = [
+  { icon: '💬', bg: C.lime, title: 'Squad chat', sub: 'No group chat chaos' },
+  { icon: '🗳️', bg: C.violet, title: 'Vote the spot', sub: 'Decide together' },
+  { icon: '🍽️', bg: C.cyan, title: 'Book a table', sub: 'Cafe Zoe · Sun 8 PM' },
+  { icon: '🏠', bg: C.pink, title: 'Get home safe', sub: 'Check in when you reach' },
+];
+const TILES = [
+  { icon: '🙅', bg: C.lime, title: 'No contact\nsync', sub: 'Your contacts stay yours' },
+  { icon: '💳', bg: C.violet, title: 'No\nwallet', sub: 'We never hold money' },
+  { icon: '🗑️', bg: C.pink, title: 'Delete\nanytime', sub: 'Remove everything' },
+  { icon: '⚡', bg: C.cyan, title: 'No\nsign-up', sub: 'Just try it' },
 ];
 
-// Sticker cluster: a glowing centre emoji with 4 tilted stickers gently bobbing around it
-function Stickers({ hero, stickers }) {
-  const bob = useRef(new Animated.Value(0)).current;
-  const glow = useRef(new Animated.Value(0)).current;
+const SLIDES = [
+  { key: 'idea', lines: ["Don't split", 'equally.', 'Split fairly.'], emoji: '⚖️', sub: 'Only pay for what you owe.', label: 'SAME BILL, 4 FRIENDS' },
+  { key: 'split', lines: ['Snap it.', 'Tap it.', 'Split it.'], emoji: '🧾', sub: 'No awkward maths at the table.', label: 'HOW IT WORKS' },
+  { key: 'plan', lines: ['Where the', 'night comes', 'alive.'], emoji: '🪩', sub: 'Everything for one plan stays in one space.', label: 'ONE PLAN' },
+  { key: 'money', lines: ['Know where', 'the night', 'went.'], emoji: '💸', sub: 'A money tracker made for nights out.', label: 'YOUR MONEY' },
+  { key: 'privacy', lines: ['Your night.', 'Your data.', 'No drama.'], emoji: '🔒', sub: 'Try it with no sign-up.', label: null },
+];
+
+// ✦ Tilted lime ticker across the top, scrolling forever (moves by exactly one copy, so the loop is seamless)
+function Ticker({ width }) {
+  const x = useRef(new Animated.Value(0)).current;
+  const [run, setRun] = useState(0);
+  const text = `${BRAND.upper} ✦ PULL UP ✦ LINK UP ✦ SPLIT FAIR ✦ `;
   useEffect(() => {
-    const a = Animated.loop(Animated.sequence([
-      Animated.timing(bob, { toValue: 1, duration: 1600, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-      Animated.timing(bob, { toValue: 0, duration: 1600, easing: Easing.inOut(Easing.sin), useNativeDriver: true }),
-    ]));
-    const b = Animated.loop(Animated.sequence([
-      Animated.timing(glow, { toValue: 1, duration: 1200, useNativeDriver: true }),
-      Animated.timing(glow, { toValue: 0, duration: 1200, useNativeDriver: true }),
-    ]));
+    if (!run) return;
+    x.setValue(0);
+    const a = Animated.loop(Animated.timing(x, { toValue: 1, duration: run * 28, easing: Easing.linear, useNativeDriver: true }));
     a.start();
-    b.start();
-    return () => {
-      a.stop();
-      b.stop();
-    };
-  }, []);
-  const SPOTS = [
-    { left: 6, top: 8, rot: '-12deg', dir: 1 },
-    { right: 6, top: 0, rot: '10deg', dir: -1 },
-    { left: 18, bottom: 4, rot: '8deg', dir: -1 },
-    { right: 18, bottom: 12, rot: '-8deg', dir: 1 },
+    return () => a.stop();
+  }, [run]);
+  return (
+    <View pointerEvents="none" style={[styles.ticker, { width: width + 60 }]}>
+      <Animated.View style={{ flexDirection: 'row', transform: [{ translateX: x.interpolate({ inputRange: [0, 1], outputRange: [0, -(run || 1)] }) }] }}>
+        {[0, 1, 2, 3].map((i) => (
+          <Text key={i} style={styles.tickerText} onLayout={i === 0 ? (e) => setRun(Math.round(e.nativeEvent.layout.width)) : undefined}>
+            {text}
+          </Text>
+        ))}
+      </Animated.View>
+    </View>
+  );
+}
+
+function Row({ r }) {
+  return (
+    <View style={styles.row}>
+      <View style={[styles.rowIcon, { backgroundColor: r.bg }]}>
+        <Text style={styles.rowEmoji}>{r.icon}</Text>
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={styles.rowTitle}>{r.title}</Text>
+        <Text style={styles.rowSub}>{r.sub}</Text>
+      </View>
+    </View>
+  );
+}
+
+// 1️⃣ Same ₹1,995 bill as the website demo (5% tax shared fairly): equal split vs what each person actually had
+function IdeaCard() {
+  const people = [
+    { n: 'Alina', fair: '₹483', c: C.lime },
+    { n: 'Ravi', fair: '₹556.50', c: C.violet },
+    { n: 'Sam', fair: '₹609', c: C.cyan },
+    { n: 'Kiran', fair: '₹346.50', c: C.pink },
   ];
   return (
-    <View style={styles.cluster}>
-      {/* 🌈 v14 rainbow glow behind the hero */}
-      <Animated.View style={[styles.halo, { opacity: glow.interpolate({ inputRange: [0, 1], outputRange: [0.75, 1] }), transform: [{ scale: glow.interpolate({ inputRange: [0, 1], outputRange: [0.95, 1.05] }) }] }]}>
-        <LinearGradient colors={['#7DF9FF', '#C77DFF', '#FF4FA0', '#FFB86B']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
-      </Animated.View>
-      <View style={styles.heroBubble}>
-        <Text style={styles.heroEmoji}>{hero}</Text>
+    <View style={styles.idea}>
+      <View style={styles.ideaHead}>
+        <Text style={styles.ideaHeadText}>Split equally</Text>
+        <Text style={[styles.ideaHeadText, styles.strike]}>₹499 each</Text>
       </View>
-      {stickers.map((e, i) => (
-        <Animated.View
-          key={i}
-          style={[
-            styles.sticker,
-            SPOTS[i],
-            { transform: [{ rotate: SPOTS[i].rot }, { translateY: bob.interpolate({ inputRange: [0, 1], outputRange: [0, 8 * SPOTS[i].dir] }) }] },
-          ]}
-        >
-          <Text style={styles.stickerEmoji}>{e}</Text>
-        </Animated.View>
+      {people.map((p) => (
+        <View key={p.n} style={styles.ideaRow}>
+          <View style={[styles.dot2, { backgroundColor: p.c }]} />
+          <Text style={styles.ideaName}>{p.n}</Text>
+          <Text style={styles.ideaAmt}>{p.fair}</Text>
+        </View>
+      ))}
+      <View style={styles.ideaFoot}>
+        <Text style={styles.ideaFootText}>Kiran skipped the pizza 🍕 and saves ₹152</Text>
+      </View>
+    </View>
+  );
+}
+
+// 4️⃣ Mini "Me" money card
+function MoneyCard() {
+  return (
+    <View>
+      <View style={styles.money}>
+        <Text style={styles.moneyLabel}>Spent this month</Text>
+        <Text style={styles.moneyBig}>₹4,250</Text>
+        <View style={styles.bar}>
+          <View style={[styles.barFill, { width: '71%' }]} />
+        </View>
+        <Text style={styles.moneySub}>71% of your ₹6,000 Night Budget · 6 nights out</Text>
+      </View>
+      <Row r={{ icon: '🎯', bg: C.lime, title: 'Night Budget', sub: 'A heads-up before you overspend' }} />
+      <Row r={{ icon: '⚡', bg: C.cyan, title: 'Add in 2 taps', sub: 'Or from a payment screenshot' }} />
+    </View>
+  );
+}
+
+function Tiles() {
+  return (
+    <View style={styles.tiles}>
+      {TILES.map((t) => (
+        <View key={t.title} style={[styles.tile, { backgroundColor: t.bg }]}>
+          <Text style={styles.tileEmoji}>{t.icon}</Text>
+          <Text style={styles.tileTitle}>{t.title}</Text>
+          <Text style={styles.tileSub}>{t.sub}</Text>
+        </View>
       ))}
     </View>
   );
 }
 
-// 🎬 First the short "LET'S GO!" story, then the slides
-export default function WelcomeScreen(props) {
-  const [story, setStory] = useState(true);
-  if (story) return <IntroStory onDone={() => setStory(false)} />;
-  return <WelcomeSlides {...props} />;
+function Visual({ k }) {
+  if (k === 'idea') return <IdeaCard />;
+  if (k === 'split') return <View>{ROWS_SPLIT.map((r) => <Row key={r.title} r={r} />)}</View>;
+  if (k === 'plan') return <View>{ROWS_PLAN.map((r) => <Row key={r.title} r={r} />)}</View>;
+  if (k === 'money') return <MoneyCard />;
+  return <Tiles />;
 }
 
-function WelcomeSlides({ onGuest, onSignIn }) {
-  const { width } = Dimensions.get('window');
+export default function WelcomeScreen({ onGuest, onSignIn }) {
+  const { width } = useWindowDimensions();
   const [page, setPage] = useState(0);
   const [busy, setBusy] = useState(false);
   const ref = useRef(null);
-  const x = useRef(new Animated.Value(0)).current;
   const last = page === SLIDES.length - 1;
 
-  const next = () => {
+  const goTo = (p) => {
+    setPage(p);
+    ref.current && ref.current.scrollTo({ x: p * width, animated: true });
+  };
+  const next = async () => {
     try {
       Haptics.selectionAsync();
     } catch (e) {}
-    if (last) return;
-    setPage(page + 1);
-    ref.current && ref.current.scrollTo({ x: (page + 1) * width, animated: true });
-  };
-
-  const go = async () => {
+    if (!last) return goTo(page + 1);
     setBusy(true);
     try {
       await onGuest();
@@ -119,105 +165,93 @@ function WelcomeSlides({ onGuest, onSignIn }) {
 
   return (
     <View style={styles.page}>
-      <LinearGradient colors={['#FFE14D', '#FFB86B', '#FF7DBA']} start={{ x: 0, y: 0 }} end={{ x: 0.4, y: 1 }} style={StyleSheet.absoluteFill} />
-      {/* 💬 speech-bubble stickers (v14) */}
-      <View pointerEvents="none" style={[styles.bubble, { top: 108, left: 22, backgroundColor: C.cyan, transform: [{ rotate: '-4deg' }] }]}>
-        <Text style={styles.bubbleText}>Join the squad? :)</Text>
-      </View>
-      <View pointerEvents="none" style={[styles.bubble, { top: 150, right: 22, backgroundColor: C.pink, transform: [{ rotate: '5deg' }] }]}>
-        <Text style={styles.bubbleText}>THAT'S LIT!</Text>
-      </View>
-      {page === 0 ? (
-        <View pointerEvents="none" style={[styles.bubble, { top: 200, left: 30, backgroundColor: '#fff', transform: [{ rotate: '-6deg' }] }]}>
-          <Text style={styles.bubbleText}>pull up? 😎</Text>
+      <View pointerEvents="none" style={styles.moon} />
+      <Ticker width={width} />
+      <View style={styles.top}>
+        <View style={styles.dots}>
+          {SLIDES.map((s, i) => (
+            <View key={s.key} style={[styles.dot, i === page && styles.dotOn]} />
+          ))}
         </View>
-      ) : null}
-      <View style={styles.topRow}>
-        <View style={styles.pill}>
-          <Text style={styles.pillText}>⚡ {SLIDES[page].kicker}</Text>
-        </View>
-        <TouchableOpacity onPress={onSignIn} hitSlop={10}>
-          <Text style={styles.skipText}>I have an account</Text>
+        <TouchableOpacity onPress={onSignIn} hitSlop={10} accessibilityRole="button">
+          <Text style={styles.account}>I HAVE AN ACCOUNT</Text>
         </TouchableOpacity>
       </View>
 
-      <Animated.ScrollView
+      <ScrollView
         ref={ref}
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        onScroll={Animated.event([{ nativeEvent: { contentOffset: { x } } }], {
-          useNativeDriver: false,
-          listener: (e) => {
-            const p = Math.round(e.nativeEvent.contentOffset.x / width);
-            if (p !== page && p >= 0 && p < SLIDES.length) setPage(p);
-          },
-        })}
+        style={{ flex: 1 }}
+        onMomentumScrollEnd={(e) => setPage(Math.round(e.nativeEvent.contentOffset.x / width))}
         scrollEventThrottle={16}
       >
-        {SLIDES.map((s, i) => (
-          <View key={i} style={[styles.slide, { width }]}>
-            <Stickers hero={s.hero} stickers={s.stickers} />
-            <View style={styles.headline}>
-              {s.lines.map((l, k) => (
-                <Text key={l} style={[styles.line, k === s.lines.length - 1 && styles.lineGold]}>{l}</Text>
-              ))}
-            </View>
-            <Text style={styles.body}>{s.body}</Text>
-            <View style={styles.chips}>
-              {s.chips.map((c) => (
-                <View key={c} style={styles.chip}>
-                  <Text style={styles.chipText}>{c}</Text>
-                </View>
-              ))}
-            </View>
-          </View>
+        {SLIDES.map((s) => (
+          <ScrollView key={s.key} style={{ width }} contentContainerStyle={styles.slide} showsVerticalScrollIndicator={false}>
+            <Text style={styles.h1}>
+              {s.lines.slice(0, -1).join('\n')}
+              {'\n'}
+              {s.lines[s.lines.length - 1]} <Text style={styles.h1Emoji}>{s.emoji}</Text>
+            </Text>
+            <Text style={styles.sub}>{s.sub}</Text>
+            {s.label ? <Text style={styles.label}>{s.label}</Text> : <View style={{ height: 20 }} />}
+            <Visual k={s.key} />
+          </ScrollView>
         ))}
-      </Animated.ScrollView>
+      </ScrollView>
 
       <View style={styles.bottom}>
-        <View style={styles.dots}>
-          {SLIDES.map((_, i) => {
-            const w = x.interpolate({ inputRange: [(i - 1) * width, i * width, (i + 1) * width], outputRange: [8, 24, 8], extrapolate: 'clamp' });
-            const o = x.interpolate({ inputRange: [(i - 1) * width, i * width, (i + 1) * width], outputRange: [0.35, 1, 0.35], extrapolate: 'clamp' });
-            return <Animated.View key={i} style={[styles.dot, { width: w, opacity: o }]} />;
-          })}
-        </View>
-        <TouchableOpacity style={styles.button} onPress={last ? go : next} disabled={busy} activeOpacity={0.85}>
-          {busy ? <ActivityIndicator color={C.lime} /> : <Text style={styles.buttonText}>{last ? 'GET IN →' : 'NEXT →'}</Text>}
+        <TouchableOpacity style={styles.button} onPress={next} disabled={busy} activeOpacity={0.85} accessibilityRole="button">
+          {busy ? <ActivityIndicator color={C.onLime} /> : <Text style={styles.buttonText}>{last ? 'Get in' : 'Next'}</Text>}
         </TouchableOpacity>
-        <Text style={styles.note}>{last ? 'PULL UP. LINK UP. SPLIT FAIR. · No sign-up needed.' : ' '}</Text>
       </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#FFE14D' },
-  bubble: { position: 'absolute', zIndex: 5, borderRadius: 14, paddingVertical: 7, paddingHorizontal: 12, borderWidth: 2, borderColor: C.onLime, borderRightWidth: 4, borderBottomWidth: 5 },
-  bubbleText: { color: C.onLime, fontSize: 13, fontWeight: '900' },
-  topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: 58, paddingHorizontal: 22 },
-  pill: { backgroundColor: '#fff', borderRadius: 14, paddingVertical: 5, paddingHorizontal: 10, borderWidth: 2, borderColor: C.onLime },
-  pillText: { fontFamily: F.pixel, color: C.onLime, fontSize: 11 },
-  skipText: { color: C.onLime, fontSize: 14, fontWeight: '800', textDecorationLine: 'underline' },
-  slide: { flex: 1, justifyContent: 'center', paddingHorizontal: 24 },
-  cluster: { height: 190, alignItems: 'center', justifyContent: 'center', marginBottom: 18 },
-  halo: { position: 'absolute', width: 180, height: 180, borderRadius: 90, overflow: 'hidden' },
-  heroBubble: { width: 116, height: 116, borderRadius: 58, backgroundColor: C.violet, borderWidth: 2, borderColor: C.onLime, borderRightWidth: 4, borderBottomWidth: 5, alignItems: 'center', justifyContent: 'center' },
-  heroEmoji: { textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 3, height: 3 }, textShadowRadius: 0, fontSize: 60 },
-  sticker: { position: 'absolute', width: 58, height: 58, borderRadius: 18, backgroundColor: '#fff', borderWidth: 2, borderColor: C.onLime, borderRightWidth: 3, borderBottomWidth: 4, alignItems: 'center', justifyContent: 'center' },
-  stickerEmoji: { fontSize: 28 },
-  headline: { marginTop: 4 },
-  line: { fontFamily: F.display, color: C.onLime, fontSize: 37, lineHeight: 42, letterSpacing: -0.5 },
-  lineGold: { color: C.onLime },
-  body: { color: 'rgba(14,14,18,0.8)', fontSize: 15, lineHeight: 22, marginTop: 14, fontWeight: '600' },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 16 },
-  chip: { backgroundColor: '#fff', borderWidth: 2, borderColor: C.onLime, borderRightWidth: 3, borderBottomWidth: 4, borderRadius: 16, paddingVertical: 6, paddingHorizontal: 11, marginRight: 8, marginBottom: 8 },
-  chipText: { color: C.onLime, fontSize: 12, fontWeight: '800' },
-  bottom: { paddingHorizontal: 22, paddingBottom: 36 },
-  dots: { flexDirection: 'row', justifyContent: 'center', marginBottom: 18 },
-  dot: { height: 8, borderRadius: 4, backgroundColor: C.onLime, marginHorizontal: 4 },
-  button: { backgroundColor: C.onLime, padding: 17, borderRadius: 18, alignItems: 'center', overflow: 'hidden', borderRightWidth: 4, borderBottomWidth: 5, borderRightColor: C.pink, borderBottomColor: C.pink },
-  buttonText: { color: C.lime, fontSize: 16, fontWeight: '900', letterSpacing: 0.3 },
-  note: { color: 'rgba(14,14,18,0.7)', fontSize: 13, fontWeight: '600', textAlign: 'center', marginTop: 12 },
+  page: { flex: 1, backgroundColor: C.bg, overflow: 'hidden' },
+  moon: { position: 'absolute', top: -90, right: -120, width: 360, height: 360, borderRadius: 180, backgroundColor: '#3A1838' },
+  ticker: { marginTop: 52, marginLeft: -30, backgroundColor: C.lime, paddingVertical: 9, transform: [{ rotate: '-3deg' }], overflow: 'hidden' },
+  tickerText: { flexShrink: 0, color: C.onLime, fontFamily: F.display, fontSize: 15, letterSpacing: 0.5 },
+  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 24, marginTop: 26 },
+  dots: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: '#3A3A4A' },
+  dotOn: { width: 34, backgroundColor: C.lime },
+  account: { color: C.lime, fontFamily: F.pixel, fontSize: 12, letterSpacing: 1, textDecorationLine: 'underline' },
+  slide: { paddingHorizontal: 24, paddingTop: 26, paddingBottom: 16 },
+  h1: { color: C.text, fontFamily: F.display, fontSize: 36, lineHeight: 42, letterSpacing: -0.5 },
+  h1Emoji: { fontSize: 32 },
+  sub: { color: C.sub, fontSize: 16, lineHeight: 22, marginTop: 14 },
+  label: { color: C.sub, fontFamily: F.pixel, fontSize: 12, letterSpacing: 3, marginTop: 18, marginBottom: 10 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: '#16161D', borderWidth: 1.5, borderColor: '#2A2A36', borderRadius: 999, paddingVertical: 12, paddingHorizontal: 12, marginBottom: 10 },
+  rowIcon: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  rowEmoji: { fontSize: 20 },
+  rowTitle: { color: C.text, fontSize: 16, fontWeight: '800' },
+  rowSub: { color: C.sub, fontSize: 14, marginTop: 2 },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 12 },
+  tile: { width: '48%', borderRadius: 26, padding: 16, minHeight: 168, borderTopWidth: 3, borderTopColor: C.text, justifyContent: 'flex-end' },
+  tileEmoji: { fontSize: 30, marginBottom: 12 },
+  tileTitle: { color: C.onLime, fontFamily: F.display, fontSize: 18, lineHeight: 22 },
+  tileSub: { color: C.onLime, fontSize: 13, fontWeight: '700', marginTop: 6 },
+  idea: { backgroundColor: '#16161D', borderWidth: 1.5, borderColor: '#2A2A36', borderRadius: 24, padding: 16 },
+  ideaHead: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 8 },
+  ideaHeadText: { color: C.faint, fontSize: 14, fontWeight: '700' },
+  strike: { textDecorationLine: 'line-through' },
+  ideaRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: 1, borderTopColor: '#24242E' },
+  dot2: { width: 12, height: 12, borderRadius: 6, marginRight: 10 },
+  ideaName: { flex: 1, color: C.text, fontSize: 16, fontWeight: '700' },
+  ideaAmt: { color: C.lime, fontFamily: F.display, fontSize: 17 },
+  ideaFoot: { marginTop: 8, backgroundColor: '#2A1530', borderRadius: 12, paddingVertical: 8, paddingHorizontal: 10 },
+  ideaFootText: { color: C.pink, fontSize: 13, fontWeight: '700' },
+  money: { backgroundColor: '#16161D', borderWidth: 1.5, borderColor: '#2A2A36', borderRadius: 24, padding: 16, marginBottom: 10 },
+  moneyLabel: { color: C.sub, fontSize: 14, fontWeight: '700' },
+  moneyBig: { color: C.lime, fontFamily: F.display, fontSize: 34, marginTop: 4 },
+  bar: { height: 10, borderRadius: 5, backgroundColor: '#2A2A36', marginTop: 12, overflow: 'hidden' },
+  barFill: { height: 10, borderRadius: 5, backgroundColor: C.lime },
+  moneySub: { color: C.sub, fontSize: 13, marginTop: 8 },
+  bottom: { paddingHorizontal: 24, paddingBottom: 34, paddingTop: 8 },
+  button: { backgroundColor: C.lime, borderRadius: 999, paddingVertical: 18, alignItems: 'center' },
+  buttonText: { color: C.onLime, fontFamily: F.display, fontSize: 18 },
 });

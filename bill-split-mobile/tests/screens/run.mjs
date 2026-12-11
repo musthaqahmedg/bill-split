@@ -74,7 +74,7 @@ const stubs = {
     }));
   },
 };
-const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', landing: 'landing.harness.tsx' };
+const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', welcome: 'welcome.harness.jsx', landing: 'landing.harness.tsx' };
 for (const name of Object.keys(ENTRY)) {
   const entry = join(here, ENTRY[name]);
   await esbuild.build({
@@ -94,6 +94,27 @@ async function newPage() {
   const p = await b.newPage({ viewport: { width: 390, height: 844 } });
   p.on('pageerror', (e) => errors.push(String(e)));
   return p;
+}
+
+console.log('\n👋 Welcome slides (app)');
+{
+  const p = await newPage();
+  const has = async (t) => (await p.getByText(t, { exact: false }).count()) > 0;
+  await p.goto(page('welcome'));
+  await p.waitForTimeout(600);
+  await check('slide 1: fair split pitch with the real demo numbers', (await has('Split fairly.')) && (await has('₹346.50')) && (await has('saves ₹152')));
+  for (const t of ['Snap it.', 'Squad chat', 'Night Budget', 'No contact']) {
+    await p.getByText('Next', { exact: true }).click();
+    await p.waitForTimeout(500);
+    await check(`next slide shows "${t}"`, await has(t));
+  }
+  await check('last slide button says Get in', await has('Get in'));
+  await p.getByText('Get in', { exact: true }).click();
+  await p.waitForTimeout(200);
+  await check('Get in starts as a guest', await p.evaluate(() => !!window.__guest));
+  await p.getByText('I HAVE AN ACCOUNT').click();
+  await check('"I have an account" goes to sign in', await p.evaluate(() => !!window.__signin));
+  await p.close();
 }
 
 console.log('\n🧾 Who had what? (app)');
