@@ -1,6 +1,6 @@
 // 🏷️ Which code is this? Shown in Help → bottom, so we can tell at a glance if a phone has the latest version.
 // Bump CODE_DATE whenever we send an update (it travels inside the update itself).
-export const CODE_DATE = '10 Dec 2026';
+export const CODE_DATE = '11 Dec 2026';
 
 // When the update the phone is running was published (from Expo's update service), or null
 export function updateStamp(Updates) {

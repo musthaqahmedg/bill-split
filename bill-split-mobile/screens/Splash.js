@@ -1,24 +1,32 @@
 import { useEffect, useRef } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Animated, Easing, Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { LinearGradient } from '../components/SafeGradient';
 import { BRAND, F } from '../services/theme';
 
-// 💡 Opening moment: a neon sign that switches on letter by letter (no sound).
-// Plays once at app start, tap anywhere to skip. Every blink runs on the phone's UI thread (native driver).
-const PINK = '#FF2BD6';
-const BLUE = '#4D6BFF';
-const LETTER_AT = [350, 650, 950, 1250]; // ms: O · P · Y · O
-const FRAME_AT = 2000;
-const DONE_AT = 4300; // the lit name stays on screen ~2 s before moving on
+// 💎 Opening moment (Gautham's 11 Dec crystal logo): the glass logo fades in, a shine sweeps across it,
+// a few sparkles twinkle, then the tagline. ~3 s, tap anywhere to skip. All motion on the native driver.
+// The logo image spells the name: if BRAND changes, swap assets/images/crystal-logo.jpg too.
+const LOGO = require('../assets/images/crystal-logo.jpg');
+const RATIO = 860 / 900; // image height / width
+const DONE_AT = 3000;
+const SPARKS = [
+  { x: 0.19, y: 0.29, at: 700 },  // top-left of the O
+  { x: 0.79, y: 0.41, at: 950 },  // right of the P
+  { x: 0.30, y: 0.86, at: 1200 }, // under the Y
+  { x: 0.84, y: 0.80, at: 1450 }, // bottom-right O
+];
 
-const step = (v, to, ms) => Animated.timing(v, { toValue: to, duration: ms, useNativeDriver: true });
+const t = (v, to, ms, delay = 0, easing = Easing.out(Easing.cubic)) =>
+  Animated.timing(v, { toValue: to, duration: ms, delay, easing, useNativeDriver: true });
 
 export default function Splash({ onDone }) {
   const { width } = useWindowDimensions();
-  const word = BRAND.upper;
-  const letters = useRef(word.split('').map(() => new Animated.Value(0))).current;
-  const frame = useRef(new Animated.Value(0)).current;
+  const size = Math.min(width - 24, 420);
+  const h = size * RATIO;
+  const logo = useRef(new Animated.Value(0)).current;
+  const shine = useRef(new Animated.Value(0)).current;
   const tag = useRef(new Animated.Value(0)).current;
-  const smoke = useRef(new Animated.Value(0)).current;
+  const sparks = useRef(SPARKS.map(() => new Animated.Value(0))).current;
   const finished = useRef(false);
 
   const finish = () => {
@@ -28,95 +36,71 @@ export default function Splash({ onDone }) {
   };
 
   useEffect(() => {
-    let doneTimer = null;
-    let started = false;
-    const show = () => {
-      if (started) return;
-      started = true;
-      const lights = letters.map((v, i) => {
-        const at = LETTER_AT[Math.min(i, LETTER_AT.length - 1)] + Math.max(0, i - LETTER_AT.length + 1) * 150;
-        if (i === 3) {
-          // the 4th tube flickers before it catches
-          return Animated.sequence([
-            Animated.delay(950), step(v, 1, 0), Animated.delay(60), step(v, 0, 0), Animated.delay(40),
-            step(v, 1, 0), Animated.delay(70), step(v, 0, 0), Animated.delay(at - 1120), step(v, 1, 40),
-          ]);
-        }
-        return Animated.sequence([Animated.delay(at), step(v, 1, 40)]);
-      });
-      Animated.parallel([
-        ...lights,
-        Animated.sequence([Animated.delay(FRAME_AT), step(frame, 1, 0), Animated.delay(60), step(frame, 0, 0), Animated.delay(50), step(frame, 1, 60)]),
-        Animated.sequence([Animated.delay(FRAME_AT + 200), step(tag, 1, 500)]),
-      ]).start();
-      doneTimer = setTimeout(finish, DONE_AT);
-    };
-    show();
-
-    Animated.loop(Animated.timing(smoke, { toValue: 1, duration: 6000, easing: Easing.inOut(Easing.sin), useNativeDriver: true })).start();
-
-    return () => clearTimeout(doneTimer);
+    Animated.parallel([
+      t(logo, 1, 800),
+      t(shine, 1, 900, 650, Easing.inOut(Easing.quad)),
+      ...sparks.map((v, i) => Animated.sequence([Animated.delay(SPARKS[i].at), t(v, 1, 220), t(v, 0, 380, 0, Easing.in(Easing.quad))])),
+      t(tag, 1, 500, 1500),
+    ]).start();
+    const done = setTimeout(finish, DONE_AT);
+    return () => clearTimeout(done);
   }, []);
 
-  const size = Math.min(54, (width - 90) / (word.length * 0.74));
-  const drift = smoke.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, 24, 0] });
-
-  const sign = (mirror) => (
-    <View style={mirror && styles.mirror}>
-      {/* lit frame fades over the dark one */}
-      <Animated.View style={[StyleSheet.absoluteFill, styles.haloLit, { opacity: frame }]} />
-      <View style={styles.halo}>
-        <View style={[styles.frame, { borderColor: 'rgba(77,107,255,0.22)' }]}>
-          <Animated.View style={[StyleSheet.absoluteFill, styles.frameLit, { opacity: frame }]} />
-          <View style={styles.row}>
-            {word.split('').map((ch, i) => (
-              <View key={i}>
-                <Text style={[styles.letter, styles.off, { fontSize: size }]}>{ch}</Text>
-                <Animated.View style={[StyleSheet.absoluteFill, { opacity: letters[i] }]}>
-                  <Text style={[styles.letter, styles.glowWide, { fontSize: size }]}>{ch}</Text>
-                  <Text style={[styles.letter, styles.glowMid, { fontSize: size }]}>{ch}</Text>
-                  <Text style={[styles.letter, styles.on, { fontSize: size }]}>{ch}</Text>
-                </Animated.View>
-              </View>
-            ))}
-          </View>
-        </View>
-      </View>
-    </View>
-  );
+  const sweep = shine.interpolate({ inputRange: [0, 1], outputRange: [-size * 0.9, size * 1.1] });
 
   return (
-    <Pressable style={styles.page} onPress={finish}>
-      <Animated.View style={[styles.smoke, { left: -60, transform: [{ translateX: drift }] }]} />
-      <Animated.View style={[styles.smoke, { right: -80, bottom: '30%', transform: [{ translateX: Animated.multiply(drift, -1) }] }]} />
+    <Pressable style={styles.page} onPress={finish} accessibilityLabel={`${BRAND.name}. Tap to skip`}>
+      <Animated.View
+        style={{
+          width: size,
+          height: h,
+          opacity: logo,
+          transform: [{ scale: logo.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) }],
+        }}
+      >
+        <Image source={LOGO} style={{ width: size, height: h }} resizeMode="contain" accessibilityIgnoresInvertColors testID="crystal-logo" />
+        {/* ✨ one light sweep across the glass */}
+        <View pointerEvents="none" style={[StyleSheet.absoluteFill, { overflow: 'hidden' }]}>
+          <Animated.View style={[styles.shine, { height: h * 1.6, top: -h * 0.3, transform: [{ translateX: sweep }, { rotate: '18deg' }] }]}>
+            <LinearGradient
+              colors={['rgba(255,255,255,0)', 'rgba(255,255,255,0.22)', 'rgba(255,255,255,0)']}
+              start={{ x: 0, y: 0.5 }}
+              end={{ x: 1, y: 0.5 }}
+              style={StyleSheet.absoluteFill}
+            />
+          </Animated.View>
+        </View>
+        {SPARKS.map((s, i) => (
+          <Animated.Text
+            key={i}
+            pointerEvents="none"
+            style={[
+              styles.spark,
+              {
+                left: s.x * size - 11,
+                top: s.y * h - 14,
+                opacity: sparks[i],
+                transform: [{ scale: sparks[i].interpolate({ inputRange: [0, 1], outputRange: [0.3, 1.25] }) }, { rotate: '45deg' }],
+              },
+            ]}
+          >
+            ✦
+          </Animated.Text>
+        ))}
+      </Animated.View>
 
-      {sign(false)}
-      {/* floor reflection */}
-      <View style={styles.reflection} pointerEvents="none">
-        {sign(true)}
-      </View>
-
-      <Animated.Text style={[styles.tagline, { opacity: tag }]}>{BRAND.tagline}</Animated.Text>
+      <Animated.Text style={[styles.tagline, { opacity: tag, transform: [{ translateY: tag.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }] }]}>
+        {BRAND.tagline}
+      </Animated.Text>
       <Text style={styles.skip}>tap to skip</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#05040A', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  smoke: { position: 'absolute', width: 260, height: 260, borderRadius: 130, backgroundColor: 'rgba(160,140,200,0.06)', bottom: '18%' },
-  frame: { borderWidth: 2.5, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 10 },
-  frameLit: { borderRadius: 14, borderWidth: 2.5, borderColor: '#8FA2FF', shadowColor: BLUE, shadowOpacity: 1, shadowRadius: 10, shadowOffset: { width: 0, height: 0 }, backgroundColor: 'rgba(77,107,255,0.06)' },
-  row: { flexDirection: 'row' },
-  letter: { fontWeight: '600', letterSpacing: 3, marginHorizontal: 1 },
-  glowWide: { position: 'absolute', color: PINK, opacity: 0.9, textShadowColor: PINK, textShadowRadius: 28, textShadowOffset: { width: 0, height: 0 } },
-  glowMid: { position: 'absolute', color: PINK, textShadowColor: '#FF5CE1', textShadowRadius: 12, textShadowOffset: { width: 0, height: 0 } },
-  on: { color: '#FFF0FB', textShadowColor: '#FF8BEA', textShadowRadius: 4, textShadowOffset: { width: 0, height: 0 } },
-  off: { color: 'rgba(255,120,220,0.16)' },
-  halo: { borderRadius: 18, padding: 3, borderWidth: 3, borderColor: 'transparent' },
-  haloLit: { borderRadius: 18, borderWidth: 3, borderColor: 'rgba(77,107,255,0.35)', shadowColor: BLUE, shadowOpacity: 0.9, shadowRadius: 22, shadowOffset: { width: 0, height: 0 } },
-  mirror: { transform: [{ scaleY: -1 }] },
-  reflection: { marginTop: 6, opacity: 0.18, height: 46, overflow: 'hidden', justifyContent: 'flex-start' },
-  tagline: { fontFamily: F.pixel, color: '#E8E8F0', fontSize: 12, letterSpacing: 4, lineHeight: 22, marginTop: 26, textAlign: 'center' },
+  page: { flex: 1, backgroundColor: '#000', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  shine: { position: 'absolute', left: 0, width: 90 },
+  spark: { position: 'absolute', color: '#FFFFFF', fontSize: 22, textShadowColor: '#BFD8FF', textShadowRadius: 10, textShadowOffset: { width: 0, height: 0 } },
+  tagline: { fontFamily: F.pixel, color: '#E8E8F0', fontSize: 12, letterSpacing: 4, lineHeight: 22, marginTop: 18, textAlign: 'center' },
   skip: { position: 'absolute', bottom: 60, fontFamily: F.pixel, color: 'rgba(232,232,240,0.45)', fontSize: 10, letterSpacing: 2 },
 });

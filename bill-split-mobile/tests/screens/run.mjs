@@ -79,7 +79,7 @@ for (const name of Object.keys(ENTRY)) {
   const entry = join(here, ENTRY[name]);
   await esbuild.build({
     entryPoints: [entry], bundle: true, outfile: join(out, name + '.js'), format: 'iife', jsx: 'automatic',
-    loader: { '.js': 'jsx' }, nodePaths: [join(mobile, 'node_modules'), join(mobile, '../node_modules')], plugins: [stubs],
+    loader: { '.js': 'jsx', '.jpg': 'dataurl', '.png': 'dataurl' }, nodePaths: [join(mobile, 'node_modules'), join(mobile, '../node_modules')], plugins: [stubs],
     define: { 'process.env.NODE_ENV': '"development"', __DEV__: 'true', global: 'window' }, logLevel: 'error',
   });
   writeFileSync(join(out, name + '.html'), `<!doctype html><html><head><meta name="viewport" content="width=390"><style>html,body,#root{margin:0;height:100%;background:#0E0E12}</style></head><body><div id="root"></div><script src="${name}.js"></script></body></html>`);
@@ -395,13 +395,13 @@ console.log('\n👤 Me tab: shorter, nothing lost');
   await p.close();
 }
 
-console.log('\n✨ Neon intro (OPYO)');
+console.log('\n💎 Crystal intro (OPYO)');
 {
   const p = await newPage();
   const has = async (t) => (await p.getByText(t, { exact: false }).count()) > 0;
-  await p.goto(page('splash')); await p.waitForTimeout(3200);
+  await p.goto(page('splash')); await p.waitForTimeout(2400);
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
-  check('intro spells O P Y O', (await p.getByText('O', { exact: true }).count()) >= 2 && (await has('P')) && (await has('Y')));
+  check('crystal logo is shown', (await p.locator('[data-testid="crystal-logo"]').count()) === 1);
   check('shows the tagline', (await has("DON'T SPLIT EQUALLY.")) && (await has('SPLIT FAIRLY.')));
   await p.waitForTimeout(1500);
   check('intro finishes on its own', await p.evaluate(() => window.__splashDone === true));
