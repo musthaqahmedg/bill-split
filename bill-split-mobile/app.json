@@ -16,9 +16,10 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#0E0E13"
+        "monochromeImage": "./assets/images/android-icon-monochrome.png",
+        "backgroundColor": "#000000"
       },
-      "package": "com.maginfosystems.vibeout",
+      "package": "com.maginfosystems.opyo",
       "blockedPermissions": [
         "android.permission.READ_MEDIA_IMAGES",
         "android.permission.READ_MEDIA_VIDEO",
@@ -85,7 +86,7 @@
       "url": "https://u.expo.dev/2f9b885c-d61f-4d94-8cdd-baba307c7f4a"
     },
     "ios": {
-      "bundleIdentifier": "com.maginfosystems.vibeout"
+      "bundleIdentifier": "com.maginfosystems.opyo"
     }
   }
 }

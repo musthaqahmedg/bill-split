@@ -62,7 +62,7 @@ export const STICK = { borderRightWidth: 3, borderBottomWidth: 4, borderRightCol
 
 // 🏷️ Brand words in ONE place: change the app name here when it's final
 // Rename checklist: 1) BRAND below  2) ../lib/brand.ts (website)  3) app.json "name"  4) icon + splash images.
-// Keep as they are: the store package id (com.maginfosystems.vibeout) and "vibeout.*" phone storage keys,
+// Store id is com.maginfosystems.opyo (set 12 Dec, before the first Play Store upload; never change it after). Keep the "vibeout.*" phone storage keys
 // so people don't lose their saved data. tests/brand.test.js fails if the name gets typed into a screen again.
 export const BRAND = {
   name: 'OPYO',
