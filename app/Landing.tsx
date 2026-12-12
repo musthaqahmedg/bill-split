@@ -31,11 +31,8 @@ export default function Landing() {
       <style>{css}</style>
 
       <header className="op-hero">
-        <div className="op-sign" role="img" aria-label={BRAND.name}>
-          {BRAND.upper.split('').map((ch, i) => (
-            <span key={i} style={{ animationDelay: `${0.25 + i * 0.22}s` }}>{ch}</span>
-          ))}
-        </div>
+        {/* 💎 Crystal logo (11 Dec design). The image spells the name: swap public/crystal-logo.jpg if BRAND changes */}
+        <img className="op-logo" src="/crystal-logo.jpg" alt={BRAND.name} width={1400} height={440} />
         <h1 className="op-title">Only pay for what you owe.</h1>
         <p className="op-lede">{BRAND.tagline} Scan the bill, everyone taps what they had, and each friend pays their own share on UPI.</p>
       </header>
@@ -120,11 +117,8 @@ const css = `
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:56px 20px 40px;}
 .op>*{max-width:560px;margin-left:auto;margin-right:auto}
 .op-hero{text-align:center;margin-bottom:56px}
-.op-sign{display:inline-flex;gap:.06em;padding:.18em .5em;border:3px solid #7d8bff;border-radius:22px;
-  box-shadow:0 0 12px #5865ff,0 0 38px rgba(88,101,255,.45),inset 0 0 18px rgba(88,101,255,.35);
-  font:900 clamp(64px,18vw,112px)/1 ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold",system-ui,sans-serif;letter-spacing:.04em}
-.op-sign span{color:#ffd6f0;text-shadow:0 0 6px #ff4fa0,0 0 18px #ff4fa0,0 0 42px rgba(255,79,160,.7);opacity:.12;animation:op-on .5s steps(1) forwards}
-@keyframes op-on{0%{opacity:.12}30%{opacity:1}45%{opacity:.25}60%,100%{opacity:1}}
+.op-logo{display:block;width:min(560px,92%);height:auto;margin:0 auto 18px;mix-blend-mode:screen;animation:op-logo-in 1s ease-out both}
+@keyframes op-logo-in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 .op-title{font-size:clamp(28px,7vw,40px);font-weight:850;letter-spacing:-.01em;margin:34px 0 12px;line-height:1.1;text-wrap:balance}
 .op-lede{color:#c9c7d4;font-size:17px;line-height:1.55;margin:0 auto;max-width:30em}
 .op-h2{font-size:22px;font-weight:800;margin:0 0 16px}
@@ -162,5 +156,5 @@ const css = `
 .op-foot{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;border-top:1px solid #26242e;padding-top:20px}
 .op-foot a{color:var(--mute)}
 .op-foot a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){.op-sign span{animation:none;opacity:1}.op-lines li{transition:none}}
+@media (prefers-reduced-motion:reduce){.op-logo{animation:none}.op-lines li{transition:none}}
 `;
