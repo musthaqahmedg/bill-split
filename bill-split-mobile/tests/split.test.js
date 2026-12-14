@@ -354,7 +354,7 @@ test('morning recap: night length from first status to last home', async () => {
   assert.equal(nightLength([{ live_at: t(20, 0), home_at: t(20, 40) }]), '40m');
 });
 
-test('tip: added on top of the printed bill, shared like tax, still adds up exactly', async () => {
+test('tip: added on top of the printed bill, split EQUALLY between everyone, still adds up exactly', async () => {
   const items = [{ name: 'Biryani', price: 300, qty: 1 }, { name: 'Lime soda', price: 100, qty: 1 }];
   const people = ['Me', 'Arun'];
   const claims = [['Me'], ['Arun']];
@@ -362,7 +362,12 @@ test('tip: added on top of the printed bill, shared like tax, still adds up exac
   assert.equal(r.billTotal, 462);
   assert.equal(r.tip, 42);
   assert.equal(r.finalOf.Me + r.finalOf.Arun, 462);
-  assert.equal(r.finalOf.Me, 347); // 300/400 of 462 = 346.5 → biggest remainder rounds up
+  assert.equal(r.finalOf.Me, 336); // 300/400 of 420 = 315 + half the ₹42 tip (21) = 336
+  assert.equal(r.finalOf.Arun, 126); // 105 + 21
+  assert.equal(r.shares[0].tipShare, 21);
+  const three = computeSplit({ items, people: ['Me', 'Arun', 'Bibin'], claims, bill: { total: 420, tip: 100 } });
+  assert.equal(three.finalOf.Me + three.finalOf.Arun + three.finalOf.Bibin, 520); // Bibin had nothing but still shares the tip
+  assert.ok(three.finalOf.Bibin >= 33 && three.finalOf.Bibin <= 34);
   const none = computeSplit({ items, people, claims, bill: { total: 420 } });
   assert.equal(none.billTotal, 420);
 });

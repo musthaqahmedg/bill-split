@@ -7,13 +7,14 @@ import GetApp from '../../../components/GetApp';
 
 type Claim = { participant_id: string; paid_by: string | null; units?: number };
 type Item = { id: string; name: string; price: number; quantity: number; kind: string | null; about: string | null; claims: Claim[] };
-type Person = { id: string; name: string; amount_due: number; paid_amount?: number; not_drinking: boolean; paid: boolean; says_paid?: boolean; tagged?: boolean };
+type Person = { id: string; name: string; amount_due: number; paid_amount?: number; tip_amount?: number; joined?: boolean; not_drinking: boolean; paid: boolean; says_paid?: boolean; tagged?: boolean };
 
 export type SharedBill = {
   restaurant: string | null;
   authenticity?: { verdict: string; signs?: string[] } | null;
   bill_date: string | null;
   total: number;
+  tip?: number; // 💁 tip the leader paid with the bill: split equally, already inside everyone's amount
   payee_name: string | null;
   payee_upi: string | null;
   paid_mode?: 'me' | 'friend' | 'unpaid' | 'multi';
@@ -75,6 +76,40 @@ export default function ShareView({ bill, token, start }: { bill: SharedBill; to
     if (!error) setClaimed(true);
   };
   const [copied, setCopied] = useState(false);
+  // 🙋 New friend at the table: add their own name
+  const [newName, setNewName] = useState('');
+  const [joining, setJoining] = useState(false);
+  const [joinErr, setJoinErr] = useState('');
+  const join = async () => {
+    setJoining(true);
+    setJoinErr('');
+    const { data, error } = await supabase().rpc('bill_join', { p_token: token, p_name: newName });
+    setJoining(false);
+    if (error) return setJoinErr(error.message);
+    window.location.href = `${window.location.pathname}?p=${data}`;
+  };
+  // 🙈 Everyone's share only after the leader says yes
+  const [view, setView] = useState<'none' | 'new' | 'ok' | 'no'>('none');
+  const askFull = async () => {
+    const { data, error } = await supabase().rpc('bill_request_full', { p_token: token, p_participant: me });
+    if (!error) setView((data as 'new' | 'ok') || 'new');
+  };
+  const checkView = async (who: string | null) => {
+    if (!who) return;
+    const { data } = await supabase().rpc('bill_view_status', { p_token: token, p_participant: who });
+    if (data) setView(data as 'none' | 'new' | 'ok' | 'no');
+  };
+  useEffect(() => { checkView(me); }, [me]); // eslint-disable-line react-hooks/exhaustive-deps
+  // 💁 Personal tip (only when the leader didn't tip with the bill)
+  const billTip = Number(bill.tip) || 0;
+  const [myTip, setMyTip] = useState(0);
+  const [tipAsk, setTipAsk] = useState(false);
+  const [tipOther, setTipOther] = useState('');
+  const saveTip = async (amt: number) => {
+    setTipAsk(false);
+    const { data, error } = await supabase().rpc('bill_add_tip', { p_token: token, p_participant: me, p_amount: amt });
+    if (!error) setMyTip(Number(data) || 0);
+  };
   // 🙋 Tag what I had
   const [tagging, setTagging] = useState(startOk && !startHasItems && bill.items.length > 0);
   const [picks, setPicks] = useState<Record<string, number>>({});
@@ -150,15 +185,32 @@ export default function ShareView({ bill, token, start }: { bill: SharedBill; to
   };
 
   const mine = bill.people.find((p) => p.id === me) || null;
+  useEffect(() => { setMyTip(Number(mine && mine.tip_amount) || 0); }, [me]); // eslint-disable-line react-hooks/exhaustive-deps
   const moves = transfers(bill);
   const myMoves = mine ? moves.filter((m) => m.from === mine.id) : [];
   // 📷 QR of the same UPI payment (scan it from another phone)
   const toPayee = myMoves.find((m) => nameOf[m.to] === 'Me');
-  const qrLink = toPayee && bill.payee_upi ? upiLink(bill.payee_upi, payee, toPayee.amount, `${bill.restaurant || 'Bill'} split`) : '';
+  const payAmt = (m: { to: string; amount: number }) => m.amount + (nameOf[m.to] === 'Me' ? myTip : 0); // 💁 their tip goes to the leader with their share
+  const qrLink = toPayee && bill.payee_upi ? upiLink(bill.payee_upi, payee, payAmt(toPayee), `${bill.restaurant || 'Bill'} split`) : '';
   useEffect(() => {
     if (!qrLink) return setQr('');
     QRCode.toDataURL(qrLink, { margin: 1, width: 220 }).then(setQr).catch(() => setQr(''));
   }, [qrLink]);
+  const canTip = !!(mine && toPayee && !billTip && !mine.paid && !mine.says_paid && !claimed && bill.paid_mode !== 'unpaid');
+  useEffect(() => {
+    if (!canTip || Number(mine && mine.tip_amount) > 0) return;
+    try { if (sessionStorage.getItem('tipAsked:' + me)) return; } catch {}
+    const t = setTimeout(() => setTipAsk(true), 900);
+    return () => clearTimeout(t);
+  }, [canTip, me]); // eslint-disable-line react-hooks/exhaustive-deps
+  const closeTip = (amt: number | null) => {
+    try { sessionStorage.setItem('tipAsked:' + me, '1'); } catch {}
+    if (amt === null) return setTipAsk(false);
+    saveTip(amt);
+  };
+  // 👑 Whoever paid the whole bill leads it
+  const friendPayer = bill.people.find((p) => Number(p.paid_amount) > 0 && p.name !== 'Me');
+  const leader = bill.paid_mode === 'friend' && friendPayer ? friendPayer.name : payee;
   const getsBack = mine ? moves.filter((m) => m.to === mine.id).reduce((a, m) => a + m.amount, 0) : 0;
   const nameFor = (id: string) => (nameOf[id] === 'Me' ? payee : nameOf[id]);
 
@@ -175,6 +227,7 @@ export default function ShareView({ bill, token, start }: { bill: SharedBill; to
       <div style={s.wrap}>
         <p style={s.kicker}>🌙 THE NIGHT, SORTED</p>
         <h1 style={s.title}>{bill.restaurant || 'Night out'}</h1>
+        {bill.paid_mode !== 'unpaid' ? <p style={s.leader} data-testid="leader">👑 {leader} paid the bill · leader</p> : null}
         {bill.authenticity ? (
           bill.authenticity.verdict === 'looks_real' ? (
             <p style={{ color: '#34D399', fontSize: 13, fontWeight: 700, margin: '4px 0 0' }}>✅ Checked: looks like a genuine bill</p>
@@ -209,6 +262,17 @@ export default function ShareView({ bill, token, start }: { bill: SharedBill; to
               </button>
             ))}
           </div>
+          {!me ? (
+            <div style={s.joinBox}>
+              <p style={s.joinTitle}>🙋 Not on the list? Add your name</p>
+              <div style={{ display: 'flex', gap: 8 }}>
+                <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Your name" maxLength={30} style={s.joinInput} aria-label="Your name" />
+                <button onClick={join} disabled={joining || !newName.trim()} style={s.joinBtn}>{joining ? '…' : 'Join'}</button>
+              </div>
+              {joinErr ? <p style={{ ...s.youNote, color: '#F87171' }}>{joinErr}</p> : null}
+              <p style={s.youNote}>{leader} sees that you joined, then you tick what you had.</p>
+            </div>
+          ) : null}
           </>
           )}
 
@@ -218,7 +282,7 @@ export default function ShareView({ bill, token, start }: { bill: SharedBill; to
                 <>
                   <p style={s.youLabel}>⏳ Not paid yet. Your share</p>
                   <p style={s.youBig}>{inr(mine.amount_due)}</p>
-                  <p style={s.youNote}>Includes your share of tax & service.</p>
+                  <p style={s.youNote}>Includes your share of tax & service{billTip ? ` + ${inr(billTip / Math.max(1, bill.people.length))} tip (the ₹${Math.round(billTip)} tip is split equally)` : ''}.</p>
                 </>
               ) : mine.paid ? (
                 <p style={s.youBig}>Paid ✅</p>
@@ -239,10 +303,12 @@ export default function ShareView({ bill, token, start }: { bill: SharedBill; to
                   {myMoves.map((m) => (
                     <div key={m.to}>
                       <p style={s.youLabel}>You owe {nameFor(m.to)}</p>
-                      <p style={s.youBig}>{inr(m.amount)}</p>
+                      <p style={s.youBig}>{inr(payAmt(m))}</p>
+                      {nameOf[m.to] === 'Me' && myTip > 0 ? <p style={s.youNote}>💁 Includes your {inr(myTip)} tip <button onClick={() => setTipAsk(true)} style={s.linkBtn}>change</button></p> : null}
+                      {nameOf[m.to] === 'Me' && canTip && myTip === 0 ? <button onClick={() => setTipAsk(true)} style={s.linkBtn}>💁 Add a tip for the staff</button> : null}
                     </div>
                   ))}
-                  <p style={s.youNote}>Includes your share of tax & service.</p>
+                  <p style={s.youNote}>Includes your share of tax & service{billTip ? ` + ${inr(billTip / Math.max(1, bill.people.length))} tip (the ₹${Math.round(billTip)} tip is split equally)` : ''}.</p>
                 </>
               )}
 
@@ -252,8 +318,8 @@ export default function ShareView({ bill, token, start }: { bill: SharedBill; to
               {!mine.paid && !mine.says_paid && !claimed && bill.paid_mode !== 'unpaid' && myMoves.map((m) =>
                 nameOf[m.to] === 'Me' && bill.payee_upi ? (
                   <div key={'pay' + m.to}>
-                    <a href={upiLink(bill.payee_upi, payee, m.amount, `${bill.restaurant || 'Bill'} split`)} style={s.payBtn}>
-                      Pay {payee} {inr(m.amount)} with UPI
+                    <a href={upiLink(bill.payee_upi, payee, payAmt(m), `${bill.restaurant || 'Bill'} split`)} style={s.payBtn}>
+                      Pay {payee} {inr(payAmt(m))} with UPI
                     </a>
                     <button onClick={copyUpi} style={s.copyBtn}>
                       {copied ? 'Copied ✅' : `Copy UPI ID: ${bill.payee_upi}`}
@@ -261,7 +327,7 @@ export default function ShareView({ bill, token, start }: { bill: SharedBill; to
                     <p style={s.youNote}>If the Pay button doesn't open your UPI app, copy the ID and pay in GPay / PhonePe / Paytm.</p>
                     {qr ? (
                       <div style={{ textAlign: 'center', marginTop: 12 }}>
-                        <img src={qr} alt={`UPI QR to pay ${inr(m.amount)}`} data-testid="pay-qr" style={{ width: 180, height: 180, borderRadius: 12, background: '#fff', padding: 8 }} />
+                        <img src={qr} alt={`UPI QR to pay ${inr(payAmt(m))}`} data-testid="pay-qr" style={{ width: 180, height: 180, borderRadius: 12, background: '#fff', padding: 8 }} />
                         <p style={s.youNote}>Or scan this from another phone</p>
                       </div>
                     ) : null}
@@ -321,8 +387,19 @@ export default function ShareView({ bill, token, start }: { bill: SharedBill; to
           ) : null}
         </section>
 
-        <h2 style={s.h2}>{solo ? 'Your share' : "Everyone's share"}</h2>
-        {bill.people.filter((p) => !solo || p.id === me).map((p) => {
+        {me && view !== 'ok' ? (
+          <div style={s.fullBox} data-testid="full-bill">
+            {view === 'new' ? (
+              <p style={s.youNote}>⏳ Asked {leader}. Everyone's share shows here once they say yes. <button onClick={() => checkView(me)} style={s.linkBtn}>Check again</button></p>
+            ) : view === 'no' ? (
+              <p style={s.youNote}>🙈 {leader} kept the full bill private this time. Ask them in the chat if you have questions.</p>
+            ) : (
+              <button onClick={askFull} style={s.copyBtn}>👀 Request the full bill from {leader}</button>
+            )}
+          </div>
+        ) : null}
+        {view === 'ok' ? <h2 style={s.h2}>Everyone&apos;s share</h2> : null}
+        {bill.people.filter((p) => view === 'ok').map((p) => {
           const ls = lines(p.id);
           const cov = covering(p.id);
           const isMe = me === p.id;
@@ -351,6 +428,22 @@ export default function ShareView({ bill, token, start }: { bill: SharedBill; to
           );
         })}
 
+        {tipAsk ? (
+          <div style={s.overlay} role="dialog" aria-label="Add a tip" data-testid="tip-ask">
+            <div style={s.sheet}>
+              <p style={s.joinTitle}>💁 Add a tip for the staff?</p>
+              <p style={s.youNote}>Totally optional. It goes to {leader} with your share.</p>
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '12px 0' }}>
+                {[20, 50, 100].map((a) => (
+                  <button key={a} onClick={() => closeTip(a)} style={s.tipChip}>₹{a}</button>
+                ))}
+                <input value={tipOther} onChange={(e) => setTipOther(e.target.value.replace(/[^0-9]/g, ''))} placeholder="₹ other" inputMode="numeric" style={{ ...s.joinInput, width: 90, flex: 'none' }} aria-label="Other tip" />
+                {tipOther ? <button onClick={() => closeTip(Number(tipOther))} style={s.tipChip}>Add</button> : null}
+              </div>
+              <button onClick={() => closeTip(myTip ? 0 : null)} style={s.linkBtn}>{myTip ? 'Remove my tip' : 'Not this time'}</button>
+            </div>
+          </div>
+        ) : null}
         <GetApp done={!!(mine && (mine.paid || mine.says_paid || claimed))} />
         <p style={s.footer}>Split fairly by what each person had · tax & service shared in proportion</p>
       </div>
@@ -377,6 +470,16 @@ const s: Record<string, React.CSSProperties> = {
   chipOn: { background: '#E2FF3B', color: '#0E0E12' },
   you: { marginTop: 18, borderTop: '1px solid #2A2833', paddingTop: 16, textAlign: 'center' },
   youLabel: { color: '#9A98A6', margin: 0, fontSize: 14 },
+  leader: { margin: '6px 0 0', color: '#FFD36E', fontSize: 14, fontWeight: 800 },
+  joinBox: { marginTop: 14, paddingTop: 12, borderTop: '1px solid #2A2A36' },
+  joinTitle: { margin: '0 0 8px', fontSize: 15, fontWeight: 800, color: '#F7F7F9' },
+  joinInput: { flex: 1, minWidth: 0, padding: '12px 14px', borderRadius: 14, border: '1.5px solid #3A3A48', background: '#16161D', color: '#F7F7F9', fontSize: 16 },
+  joinBtn: { padding: '12px 18px', borderRadius: 14, border: 0, background: '#E2FF3B', color: '#111', fontWeight: 800, fontSize: 16, cursor: 'pointer' },
+  linkBtn: { background: 'none', border: 0, color: '#C4B5FD', textDecoration: 'underline', cursor: 'pointer', fontSize: 14, padding: '4px 0' },
+  fullBox: { marginTop: 14 },
+  overlay: { position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', zIndex: 50 },
+  sheet: { width: '100%', maxWidth: 480, background: '#1A1426', borderRadius: '22px 22px 0 0', padding: '20px 20px 28px', border: '1px solid #3A2560' },
+  tipChip: { padding: '12px 18px', borderRadius: 999, border: '2px solid #E2FF3B', background: 'transparent', color: '#E2FF3B', fontWeight: 800, fontSize: 16, cursor: 'pointer' },
   claimPaidBtn: { display: 'block', width: '100%', marginTop: 10, marginBottom: 6, padding: '12px 14px', borderRadius: 16, border: '2px solid #E2FF3B', background: 'transparent', color: '#E2FF3B', fontSize: 15, fontWeight: 800, cursor: 'pointer' },
   youBig: { fontSize: 42, fontWeight: 900, margin: '4px 0', color: '#E2FF3B' },
   youNote: { color: '#6E6C7A', fontSize: 12, margin: '8px 0 0' },

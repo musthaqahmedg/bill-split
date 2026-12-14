@@ -43,7 +43,7 @@ const stubs = {
         : a.path === 'expo-haptics'
         ? 'export const selectionAsync=()=>{};export const impactAsync=()=>{};export const notificationAsync=()=>{};export const ImpactFeedbackStyle={};export const NotificationFeedbackType={};'
         : a.path.endsWith('services/bills')
-          ? 'const n=async()=>{};export const getBill=async()=>window.__bill;export const getSelfClaims=async()=>[];export const getBillPhones=async()=>window.__phones||{};export const setBillsSent=async(id,s)=>{window.__sent.push(s);return s?"x":null;};export const setSentAmount=async(id,a)=>{window.__amounts.push([id,a]);};export const applySelfClaims=(f)=>f;export const billToFlow=(b)=>b;export const archiveBill=n,deleteBill=n,dismissSelfClaims=n,setNote=n,setPaid=n,setPayer=n;'
+          ? 'const n=async()=>{};export const getBill=async()=>window.__bill;export const getSelfClaims=async()=>[];export const listViewRequests=async()=>window.__viewReqs||[];export const answerViewRequest=async(id,ok)=>{(window.__viewAns=window.__viewAns||[]).push([id,ok]);};export const getBillPhones=async()=>window.__phones||{};export const setBillsSent=async(id,s)=>{window.__sent.push(s);return s?"x":null;};export const setSentAmount=async(id,a)=>{window.__amounts.push([id,a]);};export const applySelfClaims=(f)=>f;export const billToFlow=(b)=>b;export const archiveBill=n,deleteBill=n,dismissSelfClaims=n,setNote=n,setPaid=n,setPayer=n;'
         : a.path.endsWith('services/pockets')
           ? 'export const getPockets=async()=>({setup:false,pockets:[]});export const billPocketOf=async()=>null;export const alertAfterSpend=()=>{};export const suggestBillPocket=()=>null;export const tagBill=async()=>{};export const pocketFor=()=>null;'
         : a.path.endsWith('services/upi')
@@ -69,7 +69,7 @@ const stubs = {
         : a.path === 'qrcode' ? 'export default { toDataURL: async (t) => { window.__qr = t; return "data:image/png;base64,iVBORw0KGgo="; } };'
         : a.path === 'react-native-view-shot' ? 'export const captureRef=async()=>"";'
         : a.path.endsWith('supabaseBrowser')
-          ? 'export const supabase = () => ({ rpc: async (n, x) => { window.__rpc.push([n, x]); return { error: null }; } });'
+          ? 'export const supabase = () => ({ rpc: async (n, x) => { window.__rpc.push([n, x]); const r = (window.__rpcReply || {})[n]; return { data: typeof r === "function" ? r(x) : (r === undefined ? null : r), error: null }; } });'
           : 'export const getNoAlcohol = async () => false; export const getProfile = async () => window.__profile || {}; export const saveUpi = async (u) => { window.__savedUpi.push(u); }; export const isValidUpi = (v) => /^[\\w.\\-]{2,}@[a-zA-Z]{2,}$/.test((v || "").trim());',
     }));
   },
@@ -197,6 +197,38 @@ check('confirms it was sent', await has('Sent to Musthaq'));
   await p.close();
 }
 
+console.log('\n👑 Leader, new friends, private shares, tip (website, 14 Dec rules)');
+{
+  const p = await newPage();
+  const has = async (t) => (await p.getByText(t, { exact: false }).count()) > 0;
+  await p.goto(page('billpage')); await p.waitForTimeout(400);
+  check('leader shown on top: "Musthaq paid the bill · leader"', (await p.locator('[data-testid="leader"]').innerText()).includes('Musthaq paid the bill'));
+  check('new friend can add their name', await has('Not on the list? Add your name'));
+  await p.evaluate(() => { window.__rpcReply = { bill_join: (x) => (x.p_name === 'Riya' ? 'riya-id' : null) }; });
+  await p.getByLabel('Your name').fill('Riya'); await p.getByRole('button', { name: 'Join' }).click(); await p.waitForTimeout(400);
+  check('Join adds Riya and opens the bill as her', p.url().includes('?p=riya-id'));
+  await p.goto(page('billpage')); await p.reload(); await p.waitForTimeout(400);
+  await p.getByRole('button', { name: /Alina/ }).click(); await p.waitForTimeout(300);
+  check("other people's amounts hidden by default (names still show)", !(await has("Everyone's share")) && !(await has('₹1,000')) && (await has('Kanchan')));
+  check('"Request the full bill" button', await has('Request the full bill from Musthaq'));
+  await p.waitForTimeout(900);
+  check('no tip on the bill → optional tip pop-up', (await p.locator('[data-testid="tip-ask"]').count()) === 1 && (await has('Not this time')));
+  await p.evaluate(() => { window.__rpcReply = { bill_add_tip: (x) => x.p_amount, bill_request_full: 'new' }; });
+  await p.getByRole('button', { name: '₹50' }).click(); await p.waitForTimeout(200);
+  check('tip is added to what she pays the leader (175 + 50)', (await has('₹225')) && (await has('Includes your ₹50 tip')));
+  const upi = await p.getByText('with UPI').first().getAttribute('href');
+  check('UPI link carries the tip too', !!upi && /am=225\.00/.test(upi));
+  await p.getByText('Request the full bill').click(); await p.waitForTimeout(200);
+  check('request goes to the leader, page says it is waiting', (await has('Asked Musthaq')));
+  await p.evaluate(() => { window.__rpcReply = { bill_view_status: 'ok' }; });
+  await p.getByText('Check again').click(); await p.waitForTimeout(200);
+  check("after the leader says yes, everyone's share shows", (await has("Everyone's share")) && (await has('Kanchan')));
+  await p.goto(page('billpage') + '#tip=100'); await p.reload(); await p.waitForTimeout(400);
+  await p.getByRole('button', { name: /Alina/ }).click(); await p.waitForTimeout(1200);
+  check('leader tipped with the bill → no pop-up, equal tip shown', (await p.locator('[data-testid="tip-ask"]').count()) === 0 && (await has('₹100 tip is split equally')));
+  await p.close();
+}
+
 console.log('\n💸 Plan invite page once a real bill exists (website)');
 {
   const p = await newPage();
@@ -276,6 +308,9 @@ console.log('\n📤 Send each friend their bill (app)');
   const has = async (t) => (await p.getByText(t, { exact: false }).count()) > 0;
   await p.goto(page('sendbills')); await p.waitForTimeout(800);
   check('shows the Send bills card', await has('SEND EACH FRIEND THEIR BILL'));
+  check('leader sees "want to see the full bill" requests', (await has('WANT TO SEE THE FULL BILL')) && (await has('Riya')));
+  await p.getByText('Allow', { exact: true }).click(); await p.waitForTimeout(200);
+  check('Allow answers the request and the card goes away', JSON.stringify(await p.evaluate(() => window.__viewAns)) === '[["rq1",true]]' && !(await has('WANT TO SEE THE FULL BILL')));
   check('warns about unclaimed items', await has('₹90 not claimed by anyone'));
   check('Send bill button per friend who owes', (await p.getByText('Send bill', { exact: true }).count()) === 2);
   check('Send all button', await has('SEND ALL ON WHATSAPP'));

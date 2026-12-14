@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { applySelfClaims, archiveBill, billToFlow, deleteBill, dismissSelfClaims, getBill, getBillPhones, getSelfClaims, setBillsSent, setNote, setSentAmount, setPaid, setPayer } from '../services/bills';
+import { applySelfClaims, archiveBill, billToFlow, deleteBill, dismissSelfClaims, getBill, getBillPhones, getSelfClaims, setBillsSent, setNote, setSentAmount, setPaid, setPayer, listViewRequests, answerViewRequest } from '../services/bills';
 import { buildBillMessage, payLink, personLines, unclaimed, waUrl } from '../services/billMessage';
 import { savedPaidMap, transfers } from '../services/settle';
 import PayUpiSheet from './PayUpiSheet';
@@ -51,6 +51,21 @@ export default function BillDetailScreen({ billId, onBack, onDeleted, onEdit, on
   useEffect(() => {
     getSelfClaims(billId).then(setPicks).catch(() => {});
   }, [billId]);
+
+  // 👀 "Can I see the full bill?" requests from friends on the QR page. You're the leader: you decide.
+  const [viewReqs, setViewReqs] = useState([]);
+  useEffect(() => {
+    listViewRequests(billId).then(setViewReqs).catch(() => {});
+  }, [billId, loadTry]);
+  const answerView = async (r, ok) => {
+    setViewReqs((list) => list.map((x) => (x.id === r.id ? { ...x, status: ok ? 'ok' : 'no' } : x)));
+    try {
+      await answerViewRequest(r.id, ok);
+    } catch (e) {
+      Alert.alert("Couldn't save that", 'Check your connection and try again.');
+      listViewRequests(billId).then(setViewReqs).catch(() => {});
+    }
+  };
 
   useEffect(() => {
     getBill(billId)
@@ -458,6 +473,24 @@ export default function BillDetailScreen({ billId, onBack, onDeleted, onEdit, on
           </View>
         ) : null}
 
+        {viewReqs.filter((r) => r.status === 'new').length > 0 ? (
+          <View style={styles.sendCard} testID="view-requests">
+            <Text style={styles.sendTitle}>👀 WANT TO SEE THE FULL BILL</Text>
+            <Text style={styles.sendSub}>You paid, so you decide. Yes = they see everyone's share.</Text>
+            {viewReqs.filter((r) => r.status === 'new').map((r) => (
+              <View key={r.id} style={styles.reqRow}>
+                <Text style={styles.reqName}>{r.name}</Text>
+                <TouchableOpacity style={styles.reqYes} onPress={() => answerView(r, true)} activeOpacity={0.85} accessibilityRole="button">
+                  <Text style={styles.reqYesText}>Allow</Text>
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.reqNo} onPress={() => answerView(r, false)} activeOpacity={0.85} accessibilityRole="button">
+                  <Text style={styles.reqNoText}>Not now</Text>
+                </TouchableOpacity>
+              </View>
+            ))}
+          </View>
+        ) : null}
+
         {sendable.length > 0 ? (
           <View style={styles.sendCard}>
             <Text style={styles.sendTitle}>📤 SEND EACH FRIEND THEIR BILL</Text>
@@ -502,12 +535,13 @@ export default function BillDetailScreen({ billId, onBack, onDeleted, onEdit, on
           return (
             <View key={p.id} style={[styles.card, fullyCovered && styles.coveredCard]}>
               <View style={styles.cardTop}>
-                <Text style={styles.name}>{show(p.name)}</Text>
+                <Text style={styles.name}>{show(p.name)}{p.joined_by_link ? '  🙋 joined by QR' : ''}</Text>
                 {fullyCovered && Number(p.amount_due) === 0
                   ? <Text style={styles.coveredPay}>Covered 💛</Text>
                   : <Text style={styles.pay}>{inr(p.amount_due)}</Text>}
               </View>
 
+              {Number(p.tip_amount) > 0 ? <Text style={styles.gets}>💁 Adds a {inr(p.tip_amount)} tip for the staff</Text> : null}
               {inOf(p.name).length > 0 ? (
                 <Text style={styles.gets}>💳 Paid the bill · gets back {inr(inOf(p.name).reduce((a, m) => a + m.amount, 0))}</Text>
               ) : null}
@@ -602,6 +636,12 @@ export default function BillDetailScreen({ billId, onBack, onDeleted, onEdit, on
 }
 
 const styles = StyleSheet.create({
+  reqRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10 },
+  reqName: { flex: 1, color: C.text, fontSize: 16, fontWeight: '800' },
+  reqYes: { backgroundColor: C.lime, borderRadius: 999, paddingVertical: 10, paddingHorizontal: 16 },
+  reqYesText: { color: C.onLime, fontWeight: '800', fontSize: 15 },
+  reqNo: { borderWidth: 1.5, borderColor: C.border, borderRadius: 999, paddingVertical: 10, paddingHorizontal: 14 },
+  reqNoText: { color: C.sub, fontWeight: '700', fontSize: 15 },
   sendCard: { backgroundColor: C.card, borderRadius: 20, padding: 16, marginTop: 14, borderWidth: 1, borderColor: C.lime },
   sendTitle: { color: C.lime, fontFamily: F.display, fontSize: 14, letterSpacing: 1 },
   sendSub: { color: C.sub, fontSize: 13, marginTop: 4 },

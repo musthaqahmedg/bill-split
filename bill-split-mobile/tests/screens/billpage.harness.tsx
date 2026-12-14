@@ -4,6 +4,7 @@ import ShareView from '../../../app/b/[token]/ShareView';
 (window as any).__rpc = [];
 const P = (id: string, name: string, due: number) => ({ id, name, amount_due: due, not_drinking: false, paid: false });
 const bill: any = {
+  tip: /tip=(\d+)/.test(location.hash) ? Number(location.hash.match(/tip=(\d+)/)![1]) : 0,
   restaurant: 'Brik Oven', bill_date: '25 Nov', total: 1660, payee_name: 'Musthaq', payee_upi: 'musthaq@upi', paid_mode: 'me',
   people: [P('me', 'Me', 485), P('al', 'Alina', 175), P('an', 'Anuraj', 0), P('ka', 'Kanchan', 1000)],
   items: [

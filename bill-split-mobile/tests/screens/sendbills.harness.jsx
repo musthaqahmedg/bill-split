@@ -5,6 +5,7 @@ window.__sent = [];
 window.__amounts = [];
 window.__opened = [];
 window.__profile = { upi_id: 'musthaq@upi' };
+window.__viewReqs = [{ id: 'rq1', name: 'Riya', status: 'new', created_at: '2026-12-14' }];
 window.open = (u) => { window.__opened.push(u); return null; };
 navigator.share = async () => {};
 window.__phones = { alina: '98470 12345' };

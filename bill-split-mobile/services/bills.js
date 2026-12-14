@@ -181,7 +181,7 @@ export async function listBills() {
 export async function getBill(id) {
   const { data, error } = await supabase
     .from('bills')
-    .select('*, bill_items(id, name, price, quantity, kind, about, round, item_claims(participant_id, paid_by, units)), bill_participants(id, name, amount_due, paid_amount, not_drinking, paid_at, paid_claimed_at)')
+    .select('*, bill_items(id, name, price, quantity, kind, about, round, item_claims(participant_id, paid_by, units)), bill_participants(id, name, amount_due, paid_amount, not_drinking, paid_at, paid_claimed_at, tip_amount, joined_by_link)')
     .eq('id', id)
     .single();
   if (error) throw error;
@@ -330,5 +330,16 @@ export async function setBillsSent(billId, sent) {
 // 📤 Save the amount sent to a friend, so their private pay page shows exactly what the message said
 export async function setSentAmount(participantId, amount) {
   const { error } = await supabase.from('bill_participants').update({ sent_amount: amount }).eq('id', participantId);
+  if (error) throw error;
+}
+
+// 👀 Friends asking to see the full bill (from the table QR page). Only the leader (bill owner) can answer.
+export async function listViewRequests(billId) {
+  const { data, error } = await supabase.rpc('bill_view_requests_for', { p_bill: billId });
+  if (error) throw error;
+  return data || [];
+}
+export async function answerViewRequest(requestId, ok) {
+  const { error } = await supabase.rpc('bill_answer_view', { p_request: requestId, p_ok: !!ok });
   if (error) throw error;
 }

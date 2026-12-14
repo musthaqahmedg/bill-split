@@ -224,11 +224,11 @@ export default function SplitScreen({
           </View>
         ) : null}
 
-        {/* 💁 Optional tip, shared like tax & service */}
+        {/* 💁 Did you tip with the bill? It's split equally and everyone sees it from the start */}
         <View style={styles.tipBox}>
           <View style={styles.tipTop}>
-            <Text style={styles.tipTitle}>💁 ADD A TIP?</Text>
-            <Text style={styles.tipNote}>{tip ? `+ ${inr(tip)} shared fairly` : 'Optional'}</Text>
+            <Text style={styles.tipTitle}>💁 TIPPED WITH THE BILL?</Text>
+            <Text style={styles.tipNote}>{tip ? `${inr(tip)} split equally · ${inr(tip / Math.max(1, people.length))} each` : 'Optional'}</Text>
           </View>
           <View style={styles.tipRow}>
             {[0, 5, 10].map((pct) => {
