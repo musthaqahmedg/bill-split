@@ -245,6 +245,7 @@ console.log('\n📤 Friend opens their own WhatsApp bill link (website)');
   await p.getByRole('button', { name: "✅ I've paid" }).click(); await p.waitForTimeout(200);
   const rpc = await p.evaluate(() => window.__rpc);
   check("I've paid tells the payer", rpc.some((x) => x[0] === 'bill_claim_paid' && x[1].p_participant === 'al'));
+  check('get-the-app card shows, switches to "You\'re settled" after paying', (await p.locator('[data-testid="get-app"]').count()) === 1 && (await has("You're settled")) && (await has('coming soon')));
   await p.close();
 }
 
@@ -264,6 +265,7 @@ console.log('\n🔒 Private pay page from the WhatsApp bill (website)');
   await p.getByRole('button', { name: "✅ I've paid" }).click(); await p.waitForTimeout(200);
   const rpc = await p.evaluate(() => window.__rpc);
   check("I've paid tells the payer", rpc.some((x) => x[0] === 'member_claim_paid' && x[1].p_member === 'al'));
+  check('pay page also invites them to the app', (await has("You're settled")));
   check('then shows Sent', await has('💸 Sent'));
   await p.close();
 }

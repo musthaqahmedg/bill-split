@@ -1,5 +1,6 @@
 'use client';
 
+import GetApp from '../../../components/GetApp';
 import { CSSProperties, useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { supabase } from '../../../lib/supabaseBrowser';
@@ -105,6 +106,7 @@ export default function PayView({ bill, member }: { bill: MemberBill; member: st
           </section>
         ) : null}
 
+        <GetApp done={!!(bill.paid || claimed)} />
         <p style={s.foot}>Something wrong? Reply to {payee} on WhatsApp.</p>
         <p style={s.foot}>Made with {BRAND.name} 🌙 · <a href="/privacy" style={{ color: '#6E6C7A' }}>Privacy</a></p>
       </div>

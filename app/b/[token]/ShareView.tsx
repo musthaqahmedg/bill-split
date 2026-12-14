@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import { supabase } from '../../../lib/supabaseBrowser';
+import GetApp from '../../../components/GetApp';
 
 type Claim = { participant_id: string; paid_by: string | null; units?: number };
 type Item = { id: string; name: string; price: number; quantity: number; kind: string | null; about: string | null; claims: Claim[] };
@@ -350,6 +351,7 @@ export default function ShareView({ bill, token, start }: { bill: SharedBill; to
           );
         })}
 
+        <GetApp done={!!(mine && (mine.paid || mine.says_paid || claimed))} />
         <p style={s.footer}>Split fairly by what each person had · tax & service shared in proportion</p>
       </div>
     </main>

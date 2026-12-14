@@ -70,5 +70,5 @@ export const BRAND = {
   tagline: "DON'T SPLIT EQUALLY.\nSPLIT FAIRLY.", // W8UP = "wait up / what's up?" (chosen 12 Dec from Gautham's list; OPYO dropped over the OPPO look-alike risk)
   footer: 'PLAN IT. PULL UP. GET HOME SAFE.',
   chant: 'PULL UP ✦ LINK UP ✦ SPLIT FAIR ✦ ', // scrolling strips on Home and the intro story
-  site: 'https://bill-split-flax.vercel.app', // the website: bill pages, invites, privacy
+  site: 'https://w8up.vercel.app', // the website (free; old bill-split-flax.vercel.app links still work): bill pages, invites, privacy
 };

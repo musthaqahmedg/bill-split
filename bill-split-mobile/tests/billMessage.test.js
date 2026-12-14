@@ -20,12 +20,12 @@ test('lines: shared items split only among who had them, counted items by units'
 test('message matches the brief: items, tax & service, total, link, UPI', () => {
   const msg = buildBillMessage({
     title: 'Neon Rooftop', date: '27 Nov', name: 'Vijay', lines: personLines(items, 'v'), total: 538,
-    link: 'https://bill-split-flax.vercel.app/b/T?p=v', upi: 'payer@upi',
+    link: 'https://w8up.vercel.app/b/T?p=v', upi: 'payer@upi',
   });
   assert.equal(msg, [
     '🧾 Neon Rooftop · 27 Nov', '', 'Hi Vijay! Your share:',
     '• Chicken Wings (shared by 3) ₹120', '• Mojito ₹350', '• Tax & service ₹68', '─────────', 'Total: ₹538',
-    '', 'Pay here 👇', 'https://bill-split-flax.vercel.app/b/T?p=v', 'Or send to UPI ID: payer@upi',
+    '', 'Pay here 👇', 'https://w8up.vercel.app/b/T?p=v', 'Or send to UPI ID: payer@upi',
   ].join('\n'));
 });
 
@@ -74,5 +74,5 @@ test('WhatsApp link: +91 for 10-digit numbers, and everything URL-encoded', () =
 });
 
 test("pay link is the friend's own private page", () => {
-  assert.equal(payLink('p1'), 'https://bill-split-flax.vercel.app/pay/p1');
+  assert.equal(payLink('p1'), 'https://w8up.vercel.app/pay/p1');
 });
