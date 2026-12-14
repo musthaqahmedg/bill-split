@@ -32,7 +32,7 @@ export default function Landing() {
 
       <header className="op-hero">
         {/* 💎 Crystal logo (11 Dec design). The image spells the name: swap public/crystal-logo.jpg if BRAND changes */}
-        <img className="op-logo" src="/crystal-logo.jpg" alt={BRAND.name} width={1400} height={440} />
+        <img className="op-logo" src="/crystal-logo.jpg" alt={BRAND.name} width={1140} height={580} />
         <h1 className="op-title">Only pay for what you owe.</h1>
         <p className="op-lede">{BRAND.tagline} Scan the bill, everyone taps what they had, and each friend pays their own share on UPI.</p>
       </header>

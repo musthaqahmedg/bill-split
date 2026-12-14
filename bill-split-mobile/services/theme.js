@@ -62,12 +62,12 @@ export const STICK = { borderRightWidth: 3, borderBottomWidth: 4, borderRightCol
 
 // 🏷️ Brand words in ONE place: change the app name here when it's final
 // Rename checklist: 1) BRAND below  2) ../lib/brand.ts (website)  3) app.json "name"  4) icon + splash images.
-// Store id is com.maginfosystems.opyo (set 12 Dec, before the first Play Store upload; never change it after). Keep the "vibeout.*" phone storage keys
+// Store id is com.maginfosystems.w8up (set 12 Dec, before the first Play Store upload; never change it after). Keep the "vibeout.*" phone storage keys
 // so people don't lose their saved data. tests/brand.test.js fails if the name gets typed into a screen again.
 export const BRAND = {
-  name: 'OPYO',
-  upper: 'OPYO',
-  tagline: "DON'T SPLIT EQUALLY.\nSPLIT FAIRLY.", // OPYO = Only Pay for what You Owe
+  name: 'W8UP',
+  upper: 'W8UP',
+  tagline: "DON'T SPLIT EQUALLY.\nSPLIT FAIRLY.", // W8UP = "wait up / what's up?" (chosen 12 Dec from Gautham's list; OPYO dropped over the OPPO look-alike risk)
   footer: 'PLAN IT. PULL UP. GET HOME SAFE.',
   chant: 'PULL UP ✦ LINK UP ✦ SPLIT FAIR ✦ ', // scrolling strips on Home and the intro story
   site: 'https://bill-split-flax.vercel.app', // the website: bill pages, invites, privacy

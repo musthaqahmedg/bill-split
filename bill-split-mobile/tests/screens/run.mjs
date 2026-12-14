@@ -395,7 +395,7 @@ console.log('\n👤 Me tab: shorter, nothing lost');
   await p.close();
 }
 
-console.log('\n💎 Crystal intro (OPYO)');
+console.log('\n💎 Crystal intro');
 {
   const p = await newPage();
   const has = async (t) => (await p.getByText(t, { exact: false }).count()) > 0;
