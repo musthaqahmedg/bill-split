@@ -3,17 +3,17 @@ import { Animated, Easing, Image, Pressable, StyleSheet, Text, useWindowDimensio
 import { LinearGradient } from '../components/SafeGradient';
 import { BRAND, F } from '../services/theme';
 
-// 💎 Opening moment (Gautham's 11 Dec crystal logo): the glass logo fades in, a shine sweeps across it,
+// 💎 Opening moment (Gautham's crystal W8UP logo, 14 Dec): the glass logo fades in, a shine sweeps across it,
 // a few sparkles twinkle, then the tagline. ~3 s, tap anywhere to skip. All motion on the native driver.
 // The logo image spells the name: if BRAND changes, swap assets/images/crystal-logo.jpg too.
 const LOGO = require('../assets/images/crystal-logo.jpg');
-const RATIO = 860 / 900; // image height / width
+const RATIO = 950 / 1254; // image height / width
 const DONE_AT = 3000;
 const SPARKS = [
-  { x: 0.19, y: 0.29, at: 700 },  // top-left of the O
-  { x: 0.79, y: 0.41, at: 950 },  // right of the P
-  { x: 0.30, y: 0.86, at: 1200 }, // under the Y
-  { x: 0.84, y: 0.80, at: 1450 }, // bottom-right O
+  { x: 0.12, y: 0.13, at: 700 },  // tip of the W
+  { x: 0.74, y: 0.17, at: 950 },  // top of the 8
+  { x: 0.90, y: 0.47, at: 1200 }, // end of the ring
+  { x: 0.34, y: 0.88, at: 1450 }, // bottom of the UP
 ];
 
 const t = (v, to, ms, delay = 0, easing = Easing.out(Easing.cubic)) =>
