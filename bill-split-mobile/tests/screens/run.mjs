@@ -402,7 +402,7 @@ console.log('\n💎 Crystal intro');
   await p.goto(page('splash')); await p.waitForTimeout(2400);
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
   check('crystal logo is shown', (await p.locator('[data-testid="crystal-logo"]').count()) === 1);
-  check('shows the tagline', (await has("DON'T SPLIT EQUALLY.")) && (await has('SPLIT FAIRLY.')));
+  check('says the name + tagline for screen readers', (await p.locator('[aria-label*="Plan. Book. Party. Split."]').count()) === 1);
   await p.waitForTimeout(1500);
   check('intro finishes on its own', await p.evaluate(() => window.__splashDone === true));
   await p.close();

@@ -32,7 +32,7 @@ export default function Landing() {
 
       <header className="op-hero">
         {/* 💎 Crystal logo (11 Dec design). The image spells the name: swap public/crystal-logo.jpg if BRAND changes */}
-        <img className="op-logo" src="/crystal-logo.jpg" alt={BRAND.name} width={1140} height={580} />
+        <img className="op-logo" src="/crystal-logo.jpg" alt={BRAND.name} width={870} height={650} />
         <h1 className="op-title">Only pay for what you owe.</h1>
         <p className="op-lede">{BRAND.tagline} Scan the bill, everyone taps what they had, and each friend pays their own share on UPI.</p>
       </header>
@@ -117,7 +117,7 @@ const css = `
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:56px 20px 40px;}
 .op>*{max-width:560px;margin-left:auto;margin-right:auto}
 .op-hero{text-align:center;margin-bottom:56px}
-.op-logo{display:block;width:min(560px,92%);height:auto;margin:0 auto 18px;mix-blend-mode:screen;animation:op-logo-in 1s ease-out both}
+.op-logo{display:block;width:min(400px,80%);height:auto;margin:0 auto 18px;mix-blend-mode:screen;animation:op-logo-in 1s ease-out both}
 @keyframes op-logo-in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 .op-title{font-size:clamp(28px,7vw,40px);font-weight:850;letter-spacing:-.01em;margin:34px 0 12px;line-height:1.1;text-wrap:balance}
 .op-lede{color:#c9c7d4;font-size:17px;line-height:1.55;margin:0 auto;max-width:30em}
