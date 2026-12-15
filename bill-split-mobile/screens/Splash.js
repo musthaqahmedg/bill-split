@@ -1,31 +1,35 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, Image, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { LinearGradient } from '../components/SafeGradient';
 import { BRAND, F } from '../services/theme';
 
-// 💎 Opening moment (Gautham's final crystal W8UP logo, 14 Dec; the image carries his tagline "PLAN. BOOK. PARTY. SPLIT."): the glass logo fades in, a shine sweeps across it,
-// a few sparkles twinkle. ~3 s, tap anywhere to skip. All motion on the native driver.
-// The logo image spells the name: if BRAND changes, swap assets/images/crystal-logo.jpg too.
-const LOGO = require('../assets/images/crystal-logo.jpg');
-const RATIO = 715 / 870; // image height / width
+// 🤝 Opening moment (final W8UP brand, 15 Dec): two hands reaching for each other with the W8UP logo between them.
+// The picture fades in with a slow push-in, a sparkle lands on the glowing 8, then "Your social life, sorted."
+// and "PLAN · PARTY · SPLIT · REPEAT". ~3 s, tap anywhere to skip. All motion on the native driver.
+// The image spells the name: if BRAND changes, swap assets/images/splash-hands.jpg too.
+const HANDS = require('../assets/images/splash-hands.jpg');
+const IMG_W = 900;
+const IMG_H = 1600;
+const LOGO_Y = 0.506; // where the logo sits in the picture (0 = top, 1 = bottom)
+const EIGHT = { x: 0.52, y: 0.445 }; // top of the glowing 8
 const DONE_AT = 3000;
-const SPARKS = [
-  { x: 0.22, y: 0.24, at: 700 },  // top of the W
-  { x: 0.80, y: 0.26, at: 950 },  // top of the 8
-  { x: 0.95, y: 0.20, at: 1200 }, // end of the ring
-  { x: 0.30, y: 0.80, at: 1450 }, // bottom of the UP
-];
 
 const t = (v, to, ms, delay = 0, easing = Easing.out(Easing.cubic)) =>
   Animated.timing(v, { toValue: to, duration: ms, delay, easing, useNativeDriver: true });
 
 export default function Splash({ onDone }) {
-  const { width } = useWindowDimensions();
-  const size = Math.min(width - 24, 420);
-  const h = size * RATIO;
-  const logo = useRef(new Animated.Value(0)).current;
-  const shine = useRef(new Animated.Value(0)).current;
-  const sparks = useRef(SPARKS.map(() => new Animated.Value(0))).current;
+  const { width: W, height: H } = useWindowDimensions();
+  // The picture covers the screen; work out where its logo lands so the words sit right under it
+  const scale = Math.max(W / IMG_W, H / IMG_H);
+  const imgW = IMG_W * scale;
+  const imgH = IMG_H * scale;
+  const left = (W - imgW) / 2;
+  const top = (H - imgH) / 2;
+  const textTop = top + (LOGO_Y + 0.055) * imgH;
+
+  const show = useRef(new Animated.Value(0)).current;
+  const push = useRef(new Animated.Value(0)).current;
+  const spark = useRef(new Animated.Value(0)).current;
+  const words = useRef(new Animated.Value(0)).current;
   const finished = useRef(false);
 
   const finish = () => {
@@ -36,65 +40,63 @@ export default function Splash({ onDone }) {
 
   useEffect(() => {
     Animated.parallel([
-      t(logo, 1, 800),
-      t(shine, 1, 900, 650, Easing.inOut(Easing.quad)),
-      ...sparks.map((v, i) => Animated.sequence([Animated.delay(SPARKS[i].at), t(v, 1, 220), t(v, 0, 380, 0, Easing.in(Easing.quad))])),
+      t(show, 1, 700),
+      t(push, 1, 2600, 0, Easing.out(Easing.quad)),
+      Animated.sequence([Animated.delay(900), t(spark, 1, 240), t(spark, 0, 420, 0, Easing.in(Easing.quad))]),
+      t(words, 1, 550, 1300),
     ]).start();
     const done = setTimeout(finish, DONE_AT);
     return () => clearTimeout(done);
   }, []);
 
-  const sweep = shine.interpolate({ inputRange: [0, 1], outputRange: [-size * 0.9, size * 1.1] });
-
   return (
-    <Pressable style={styles.page} onPress={finish} accessibilityLabel={`${BRAND.name}. Plan. Book. Party. Split. Tap to skip`}>
+    <Pressable style={styles.page} onPress={finish} accessibilityLabel={`${BRAND.name}. ${BRAND.tagline} ${BRAND.line}. Tap to skip`}>
       <Animated.View
-        style={{
-          width: size,
-          height: h,
-          opacity: logo,
-          transform: [{ scale: logo.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) }],
-        }}
+        style={[
+          StyleSheet.absoluteFill,
+          { opacity: show, transform: [{ scale: push.interpolate({ inputRange: [0, 1], outputRange: [1.07, 1] }) }] },
+        ]}
       >
-        <Image source={LOGO} style={{ width: size, height: h }} resizeMode="contain" accessibilityIgnoresInvertColors testID="crystal-logo" />
-        {/* ✨ one light sweep across the glass */}
-        <View pointerEvents="none" style={[StyleSheet.absoluteFill, { overflow: 'hidden' }]}>
-          <Animated.View style={[styles.shine, { height: h * 1.6, top: -h * 0.3, transform: [{ translateX: sweep }, { rotate: '18deg' }] }]}>
-            <LinearGradient
-              colors={['rgba(255,255,255,0)', 'rgba(255,255,255,0.22)', 'rgba(255,255,255,0)']}
-              start={{ x: 0, y: 0.5 }}
-              end={{ x: 1, y: 0.5 }}
-              style={StyleSheet.absoluteFill}
-            />
-          </Animated.View>
-        </View>
-        {SPARKS.map((s, i) => (
-          <Animated.Text
-            key={i}
-            pointerEvents="none"
-            style={[
-              styles.spark,
-              {
-                left: s.x * size - 11,
-                top: s.y * h - 14,
-                opacity: sparks[i],
-                transform: [{ scale: sparks[i].interpolate({ inputRange: [0, 1], outputRange: [0.3, 1.25] }) }, { rotate: '45deg' }],
-              },
-            ]}
-          >
-            ✦
-          </Animated.Text>
-        ))}
+        <Image source={HANDS} style={{ position: 'absolute', left, top, width: imgW, height: imgH }} resizeMode="cover" testID="splash-logo" />
+        <Animated.Text
+          pointerEvents="none"
+          style={[
+            styles.spark,
+            {
+              left: left + EIGHT.x * imgW - 13,
+              top: top + EIGHT.y * imgH - 16,
+              opacity: spark,
+              transform: [{ scale: spark.interpolate({ inputRange: [0, 1], outputRange: [0.3, 1.3] }) }, { rotate: '45deg' }],
+            },
+          ]}
+        >
+          ✦
+        </Animated.Text>
       </Animated.View>
 
+      <Animated.View
+        pointerEvents="none"
+        style={[styles.words, { top: textTop, opacity: words, transform: [{ translateY: words.interpolate({ inputRange: [0, 1], outputRange: [8, 0] }) }] }]}
+      >
+        <Text style={styles.tagline}>{BRAND.tagline}</Text>
+        <View style={styles.lineRow}>
+          <View style={styles.rule} />
+          <Text style={styles.line}>{BRAND.line}</Text>
+          <View style={styles.rule} />
+        </View>
+      </Animated.View>
       <Text style={styles.skip}>tap to skip</Text>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#000', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  shine: { position: 'absolute', left: 0, width: 90 },
-  spark: { position: 'absolute', color: '#FFFFFF', fontSize: 22, textShadowColor: '#BFD8FF', textShadowRadius: 10, textShadowOffset: { width: 0, height: 0 } },
-  skip: { position: 'absolute', bottom: 60, fontFamily: F.pixel, color: 'rgba(232,232,240,0.45)', fontSize: 10, letterSpacing: 2 },
+  page: { flex: 1, backgroundColor: '#12052A', overflow: 'hidden' },
+  spark: { position: 'absolute', color: '#FFFFFF', fontSize: 26, textShadowColor: '#E9B8FF', textShadowRadius: 12, textShadowOffset: { width: 0, height: 0 } },
+  words: { position: 'absolute', left: 0, right: 0, alignItems: 'center', paddingHorizontal: 24 },
+  tagline: { color: '#FFFFFF', fontFamily: F.display, fontSize: 20, textAlign: 'center' },
+  lineRow: { flexDirection: 'row', alignItems: 'center', marginTop: 12, gap: 10 },
+  rule: { width: 28, height: 1.5, backgroundColor: '#A855F7' },
+  line: { color: '#E6DBFF', fontSize: 11, fontWeight: '700', letterSpacing: 2.4 },
+  skip: { position: 'absolute', bottom: 46, alignSelf: 'center', fontFamily: F.pixel, color: 'rgba(232,232,240,0.45)', fontSize: 10, letterSpacing: 2 },
 });

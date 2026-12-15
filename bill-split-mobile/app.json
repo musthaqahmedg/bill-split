@@ -18,7 +18,7 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png",
-        "backgroundColor": "#000000"
+        "backgroundColor": "#0E0422"
       },
       "package": "com.maginfosystems.w8up",
       "blockedPermissions": [
@@ -35,9 +35,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#000000",
+          "backgroundColor": "#12052A",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200
+          "imageWidth": 240
         }
       ],
       "expo-sharing",

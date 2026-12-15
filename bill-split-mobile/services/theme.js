@@ -67,7 +67,9 @@ export const STICK = { borderRightWidth: 3, borderBottomWidth: 4, borderRightCol
 export const BRAND = {
   name: 'W8UP',
   upper: 'W8UP',
-  tagline: "DON'T SPLIT EQUALLY.\nSPLIT FAIRLY.", // W8UP = "wait up / what's up?" (chosen 12 Dec from Gautham's list; OPYO dropped over the OPPO look-alike risk)
+  tagline: 'Your social life, sorted.', // final brand line (15 Dec)
+  line: 'PLAN · PARTY · SPLIT · REPEAT',
+  pitch: "DON'T SPLIT EQUALLY.\nSPLIT FAIRLY.", // W8UP = "wait up / what's up?" (chosen 12 Dec from Gautham's list; OPYO dropped over the OPPO look-alike risk)
   footer: 'PLAN IT. PULL UP. GET HOME SAFE.',
   chant: 'PULL UP ✦ LINK UP ✦ SPLIT FAIR ✦ ', // scrolling strips on Home and the intro story
   site: 'https://w8up.vercel.app', // the website (free; old bill-split-flax.vercel.app links still work): bill pages, invites, privacy
