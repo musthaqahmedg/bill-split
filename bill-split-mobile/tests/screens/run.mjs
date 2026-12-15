@@ -423,6 +423,7 @@ console.log('\n👤 Me tab: shorter, nothing lost');
   const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));
   await p.goto(page('me')); await p.waitForTimeout(1200);
+  if (process.env.SHOT_ME) await p.screenshot({ path: process.env.SHOT_ME });
   check('Me opens without errors', errs.length === 0);
   check('shows this month, where it went and Quick add', (await has('Spent this month')) && (await has('Quick add')));
   check('extra charts are folded behind one row', (await has('More about your spending')) && !(await has('Last 6 months')) && !(await has('This week')));

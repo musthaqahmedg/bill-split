@@ -32,7 +32,7 @@ export default function PartyGames({ visible, onClose, party }) {
   };
 
   const GAMES = [
-    { key: 'reveal', emoji: '🃏', name: 'Reveal together', sub: 'Answer in secret, reveal at once', color: '#E2FF3B' },
+    { key: 'reveal', emoji: '🃏', name: 'Reveal together', sub: 'Answer in secret, reveal at once', color: '#E879F9' },
     { key: 'hot', emoji: '🔥', name: 'Hot seat', sub: '60 seconds of questions', color: '#FF4FA0' },
     { key: 'wheel', emoji: '🎡', name: 'Spin the wheel', sub: 'Who picks the song? Let fate decide', color: '#A98BFF' },
     { key: 'never', emoji: '🙋', name: 'Never have I ever', sub: 'Clean, funny confessions', color: '#55E0F0' },
@@ -119,7 +119,7 @@ function Reveal({ players, onPost }) {
   return (
     <ScrollView contentContainerStyle={styles.center} keyboardShouldPersistTaps="handled">
       <Text style={styles.gameTitle}>🃏 Reveal together</Text>
-      <View style={[styles.bigCard, { backgroundColor: '#E2FF3B', minHeight: 150 }]}>
+      <View style={[styles.bigCard, { backgroundColor: '#E879F9', minHeight: 150 }]}>
         <Text style={[styles.bigCardText, { color: '#0E0E12' }]}>{prompt}</Text>
       </View>
 

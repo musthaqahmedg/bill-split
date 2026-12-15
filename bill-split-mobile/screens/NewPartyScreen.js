@@ -33,7 +33,7 @@ const IDEAS = [
 // Quick budget picks, and a fun line about what the money means
 // 🎟️ Pick the vibe as a ticket: price is PER PERSON, total = price × people (Gautham's ticket idea)
 const TICKETS = [
-  { key: 'early', name: 'EARLY BIRD', per: 500, note: 'Chill & cheap', color: '#E2FF3B' },
+  { key: 'early', name: 'EARLY BIRD', per: 500, note: 'Chill & cheap', color: '#E879F9' },
   { key: 'regular', name: 'REGULAR', per: 1000, note: 'The usual', color: '#55E0F0' },
   { key: 'owl', name: 'NIGHT OWL', per: 2000, note: 'Going big', color: '#FFB3D9' },
   { key: 'vip', name: 'VIP TABLE', per: 5000, note: 'All out, seats for the squad', color: '#FFD84D' },

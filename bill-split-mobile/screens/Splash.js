@@ -10,7 +10,7 @@ const HANDS = require('../assets/images/splash-hands.jpg');
 const IMG_W = 900;
 const IMG_H = 1600;
 const LOGO_Y = 0.506; // where the logo sits in the picture (0 = top, 1 = bottom)
-const EIGHT = { x: 0.52, y: 0.445 }; // top of the glowing 8
+const EIGHT = { x: 0.512, y: 0.445 }; // top of the glowing 8
 const DONE_AT = 3000;
 
 const t = (v, to, ms, delay = 0, easing = Easing.out(Easing.cubic)) =>

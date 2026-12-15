@@ -1,19 +1,20 @@
-// VibeOut look = Gautham's "Final UX" (25 Oct): black canvas, neon lime-yellow, hot pink and violet,
-// chunky wide headlines and poster-style cards. Rule: text on lime is always dark (C.onLime).
+// W8UP look (15 Dec): deep purple-black canvas, glowing fuchsia from the logo's 8, violet buttons,
+// chunky wide headlines and poster-style cards. Rule: text on the fuchsia highlight is always dark (C.onLime).
+// (Keys are still called lime/onLime so 400+ screen styles didn't have to change.)
 export const C = {
-  bg: '#0E0E12',        // screen background (black)
-  card: '#1A1A21',      // cards and boxes
-  cardHi: '#24242D',    // highlighted card / inner box
-  border: '#2E2E39',    // card borders
+  bg: '#0C0814',        // screen background (purple-black)
+  card: '#1A1424',      // cards and boxes
+  cardHi: '#251C31',    // highlighted card / inner box
+  border: '#33283F',    // card borders
   text: '#F7F7F9',      // main text
   sub: '#ABABBC',       // secondary text
   faint: '#76768A',     // hints, small notes
   accent: '#8B5CF6',    // solid buttons (violet, white text)
-  accentSoft: '#E2FF3B',// neon lime-yellow: links, highlights, kickers
-  lime: '#E2FF3B',
-  onLime: '#0E0E12',    // text on lime
+  accentSoft: '#E879F9',// glowing fuchsia (the logo's 8): links, highlights, kickers
+  lime: '#E879F9',      // brand highlight (was lime until 15 Dec)
+  onLime: '#0C0814',    // text on the highlight colour
   violet: '#A98BFF',    // soft violet poster cards
-  gold: '#E2FF3B',      // money amounts
+  gold: '#E879F9',      // money amounts
   cyan: '#55E0F0',
   pink: '#FF4FA0',      // covering / pairs 💛💑 and gradients
   pinkBg: '#2C1424',
@@ -42,10 +43,10 @@ export const S = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24 };
 export const G = {
   hot: ['#FF4FA0', '#8B5CF6'],      // pink → violet: main actions
   night: ['#8B5CF6', '#55E0F0'],    // violet → cyan
-  lime: ['#E2FF3B', '#B8FF5C'],     // lime (dark text)
+  lime: ['#F08BFF', '#C77DFF'],     // fuchsia → violet (dark text)
   sunset: ['#FF7A1A', '#FF4FA0'],   // orange → pink: get me home safe
   card: ['#22172E', '#1A1A21'],     // subtle glow card
-  sky: ['#1E1430', '#0E0E12'],      // soft glow behind headers
+  sky: ['#1E1430', '#0C0814'],      // soft glow behind headers
 };
 
 // 🔤 Fonts (loaded in App.tsx): chunky wide display font for headlines and big numbers

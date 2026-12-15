@@ -13,12 +13,12 @@
       "billsplitmobile"
     ],
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#0E0E13",
+    "backgroundColor": "#0C0814",
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png",
-        "backgroundColor": "#0E0422"
+        "backgroundColor": "#010008"
       },
       "package": "com.maginfosystems.w8up",
       "blockedPermissions": [
