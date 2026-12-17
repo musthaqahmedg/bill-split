@@ -1,6 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef } from 'react';
-import { Animated, Dimensions, Easing, Modal, StyleSheet, Text, View } from 'react-native';
+import { Animated, Dimensions, Easing, Modal, StyleSheet, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { C, F } from '../services/theme';
 
 // 🎉 Party burst: emojis fly up + a big "GO!" when a plan is locked in (Gautham's idea). Respects quick tap-away.

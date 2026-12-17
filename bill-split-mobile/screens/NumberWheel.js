@@ -1,6 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { C } from '../services/theme';
 
 // 🎡 Swipe-to-pick number wheel (like the iPhone timer), with a little tick on every number

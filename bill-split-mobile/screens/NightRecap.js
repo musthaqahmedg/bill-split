@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Dimensions, Easing, Image, Modal, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, Dimensions, Easing, Image, Modal, Share, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { show } from '../services/names';
 import { kindOf } from '../services/partyKinds';
 import { supabase } from '../services/supabaseClient';

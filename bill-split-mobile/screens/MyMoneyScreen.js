@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Animated, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Animated, Modal, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import { listBills, listBillsDetailed } from '../services/bills';
 import { listExpenses, removeExpense } from '../services/expenses';
 import { myGroupMoney } from '../services/groupExpenses';

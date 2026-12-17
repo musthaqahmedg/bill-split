@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { getVenueMenu, placeName, scanMenu } from '../services/menus';
 import { C, BRAND } from '../services/theme';
 

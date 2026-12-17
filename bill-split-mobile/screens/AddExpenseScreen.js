@@ -1,6 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import KeyboardDone from './KeyboardDone';
 import { fmt, paidBy, splitShares } from '../services/manualSplit';

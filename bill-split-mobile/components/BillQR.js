@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Modal, Platform, Pressable, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Modal, Platform, Pressable, Share, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import { getProfile, isValidUpi, saveUpi } from '../services/profile';
 import QRCode from './QRCode';
 import { C, F, BRAND } from '../services/theme';

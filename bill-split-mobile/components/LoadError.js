@@ -1,4 +1,5 @@
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { C, F } from '../services/theme';
 
 // 📡 Shown instead of an endless spinner when a screen can't load (offline, server hiccup)

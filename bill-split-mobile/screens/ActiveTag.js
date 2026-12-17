@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { C } from '../services/theme';
 
 // 🟢 "Active now" / "Active 5m ago" under a friend's name

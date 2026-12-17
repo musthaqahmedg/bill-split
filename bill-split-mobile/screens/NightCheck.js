@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Alert, Modal, ScrollView, StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Modal, ScrollView, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { show } from '../services/names';
 import { CHEERS, EXTRAS, HABITS, getNight, isSafe, saveNight, setDriver } from '../services/safety';
 import { C, F } from '../services/theme';

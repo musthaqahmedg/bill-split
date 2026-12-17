@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Share, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import PayUpiSheet from './PayUpiSheet';
 import { fmt, groupBalances, SETTLEMENT } from '../services/manualSplit';
 import { asBalanceRow, deleteGroupExpense, groupPeople, listGroupExpenses, recordSettlement } from '../services/groupExpenses';

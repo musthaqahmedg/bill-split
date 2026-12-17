@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Dimensions, FlatList, Image, Linking, Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, Dimensions, FlatList, Image, Linking, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { eventKm, eventWhen, goingInfo, goingText, setGoing } from '../services/events';
 import { C, F } from '../services/theme';
 import AffordChip from '../components/AffordChip';

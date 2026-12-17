@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { Animated, StyleSheet, TouchableOpacity } from 'react-native';
+import { Text } from '../services/SoraText';
 import { ICON, onNotification, openNotification } from '../services/notifications';
 import { C } from '../services/theme';
 

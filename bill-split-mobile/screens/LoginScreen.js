@@ -1,9 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import React, { useEffect, useState } from 'react';
-import {
-  ActivityIndicator, Alert, Keyboard, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput,
-  TouchableOpacity, TouchableWithoutFeedback, View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Image, Keyboard, KeyboardAvoidingView, Platform, StyleSheet, TouchableOpacity, TouchableWithoutFeedback, View, useWindowDimensions } from 'react-native';
+import * as WebBrowser from 'expo-web-browser';
+import { LinearGradient } from '../components/SafeGradient';
+import * as Linking from 'expo-linking';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from '../services/publicConfig';
+import { Text, TextInput } from '../services/SoraText';
 import { supabase } from '../services/supabaseClient';
 import KeyboardDone, { DONE_ID } from './KeyboardDone';
 import { C, F, G, BRAND } from '../services/theme';
@@ -16,6 +18,35 @@ const toE164 = (raw) => {
   if (/^91\d{10}$/.test(s)) return '+' + s;
   return s;
 };
+
+const ART = require('../assets/images/intro-art.jpg'); // the brand art (hands + logo + tagline), same as the intro
+
+// 🔑 Google sign-in (free). Works once Google is switched on in Supabase → Auth → Providers.
+// Until then it says so and opens the email login, so nobody gets stuck.
+async function googleOn() {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_ANON_KEY } });
+    const j = await r.json();
+    return !!(j && j.external && j.external.google);
+  } catch (e) {
+    return false;
+  }
+}
+
+async function signInWithGoogle() {
+  const redirectTo = Linking.createURL('auth');
+  const { data, error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo, skipBrowserRedirect: true } });
+  if (error) throw error;
+  const res = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+  if (res.type !== 'success') return false;
+  const hash = new URLSearchParams((res.url.split('#')[1] || res.url.split('?')[1] || ''));
+  const access_token = hash.get('access_token');
+  const refresh_token = hash.get('refresh_token');
+  if (!access_token || !refresh_token) throw new Error('Google sign-in did not finish. Try again.');
+  const { error: e2 } = await supabase.auth.setSession({ access_token, refresh_token });
+  if (e2) throw e2;
+  return true;
+}
 
 const isEmail = (s) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim());
 
@@ -31,6 +62,9 @@ export default function LoginScreen({ onLoginSuccess, onBack, onGuest, linking: 
   const [loading, setLoading] = useState(false);
 
   const [lastEmail, setLastEmail] = useState(''); // the email used last time on this phone
+  const [pick, setPick] = useState(!linkingProp); // first: the two big buttons from the design (page 2)
+  const [gBusy, setGBusy] = useState(false);
+  const { width: W, height: H } = useWindowDimensions();
 
   // Remember the last email, so next time it's one tap instead of typing
   useEffect(() => {
@@ -114,12 +148,52 @@ export default function LoginScreen({ onLoginSuccess, onBack, onGuest, linking: 
     setOtp('');
   };
 
+  const google = async () => {
+    setGBusy(true);
+    try {
+      if (!(await googleOn())) {
+        Alert.alert('Google sign-in is coming soon', 'Use your email for now. It takes 10 seconds.', [{ text: 'OK', onPress: () => setPick(false) }]);
+        return;
+      }
+      if (await signInWithGoogle()) onLoginSuccess();
+    } catch (e) {
+      Alert.alert("Couldn't sign in with Google", e.message);
+    } finally {
+      setGBusy(false);
+    }
+  };
+
+  // 🎨 Page 2 of the final designs: the brand art, then "Continue with…" buttons at the bottom
+  if (pick) {
+    const scale = Math.max(W / 900, H / 1600);
+    return (
+      <View style={styles.pickPage} testID="login-pick">
+        <Image source={ART} style={{ position: 'absolute', width: 900 * scale, height: 1600 * scale, left: (W - 900 * scale) / 2, top: (H - 1600 * scale) / 2 }} accessibilityLabel={`${BRAND.name}. ${BRAND.tagline}`} />
+        <LinearGradient colors={['rgba(14,3,33,0)', 'rgba(14,3,33,0.82)']} style={styles.shade} pointerEvents="none" />
+        {onBack ? (
+          <TouchableOpacity onPress={onBack} style={styles.backBtn} hitSlop={12}>
+            <Text style={styles.back}>‹ Back</Text>
+          </TouchableOpacity>
+        ) : null}
+        <View style={styles.pickBox}>
+          <TouchableOpacity style={styles.pickMain} activeOpacity={0.85} onPress={() => { setMethod('email'); setPick(false); }} testID="login-email">
+            <Text style={styles.pickMainText}>Continue with email</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.pickAlt} activeOpacity={0.85} onPress={google} disabled={gBusy} testID="login-google">
+            {gBusy ? <ActivityIndicator color={C.text} /> : <Text style={styles.pickAltText}>Continue with Google</Text>}
+          </TouchableOpacity>
+          <Text style={styles.terms}>By continuing you agree to the Terms and Privacy Policy</Text>
+        </View>
+      </View>
+    );
+  }
+
   // Tap anywhere outside a box to hide the keypad; the screen also moves up above the keypad
   return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss} accessible={false}>
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      {onBack ? (
-        <TouchableOpacity onPress={onBack} style={styles.backBtn} hitSlop={10}>
+      {onBack || !linking ? (
+        <TouchableOpacity onPress={linking ? onBack : () => { setPick(true); setShowOtp(false); }} style={styles.backBtn} hitSlop={10}>
           <Text style={styles.back}>‹ Back</Text>
         </TouchableOpacity>
       ) : null}
@@ -259,6 +333,15 @@ export default function LoginScreen({ onLoginSuccess, onBack, onGuest, linking: 
 }
 
 const styles = StyleSheet.create({
+  // page 2 (measured from the design at 390x844): buttons 54 tall, 18 from the sides, radius 27
+  pickPage: { flex: 1, backgroundColor: '#12022A', overflow: 'hidden' },
+  shade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '42%' },
+  pickBox: { position: 'absolute', left: 24, right: 24, bottom: 32 },
+  pickMain: { height: 54, borderRadius: 27, backgroundColor: C.lime, alignItems: 'center', justifyContent: 'center' },
+  pickMainText: { color: C.onLime, fontSize: 15, fontWeight: '700' },
+  pickAlt: { height: 54, borderRadius: 27, marginTop: 12, backgroundColor: 'rgba(30,14,52,0.85)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)', alignItems: 'center', justifyContent: 'center' },
+  pickAltText: { color: C.text, fontSize: 15, fontWeight: '700' },
+  terms: { color: C.sub, fontSize: 10, textAlign: 'center', marginTop: 16 },
   container: { flex: 1, padding: 24, justifyContent: 'center', backgroundColor: C.bg },
   backBtn: { position: 'absolute', top: 60, left: 24 },
   back: { color: C.accentSoft, fontSize: 17 },

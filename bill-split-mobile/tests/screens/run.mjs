@@ -30,7 +30,7 @@ const stubs = {
     // 🌙 nightly check: fake phone notifications, only for push.js / spendCheck.js
     b.onResolve({ filter: /^expo-notifications$|^expo-device$|^expo-constants$|\/notifications$|\/track$|\/supabaseClient$/ }, (a) => (/(push|spendCheck)\.js$/.test(a.importer) ? { path: 'n:' + a.path, namespace: 'stub' } : undefined));
     b.onResolve({ filter: /^expo-image-picker$|\/photos$|\/supabaseClient$/ }, (a) => (/(QuickAdd|paymentShot)\.js$/.test(a.importer) ? { path: a.path, namespace: 'stub' } : undefined));
-    b.onResolve({ filter: /^expo-haptics$|services\/profile$|supabaseBrowser$|services\/bills$|services\/pockets$|services\/upi$|^expo-sharing$|^react-native-view-shot$|^qrcode$|services\/expenses$|services\/budgetWarn$|\/SafeGradient$|^expo-linking$|^react-native-safe-area-context$/ }, (a) => ({ path: a.path, namespace: 'stub' }));
+    b.onResolve({ filter: /^expo-haptics$|services\/profile$|supabaseBrowser$|services\/bills$|services\/pockets$|services\/upi$|^expo-sharing$|^react-native-view-shot$|^qrcode$|services\/expenses$|services\/budgetWarn$|\/SafeGradient$|^expo-linking$|^expo-web-browser$|^react-native-safe-area-context$/ }, (a) => ({ path: a.path, namespace: 'stub' }));
     b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({
       loader: 'js',
       contents: a.path.startsWith('me:') && a.path.endsWith('/bills') ? 'export const listBills=async()=>[];export const listBillsDetailed=async()=>[];'
@@ -50,9 +50,10 @@ const stubs = {
           ? 'export const knownUpi=async()=>null;export const openUpi=async()=>{};export const rememberUpi=async()=>{};export const UPI_APPS=[];export const validUpi=()=>true;'
         : a.path === 'expo-sharing' ? 'export const shareAsync=async()=>{};export const isAvailableAsync=async()=>false;'
         : a.path.endsWith('services/expenses') ? 'export const addExpense=async(e)=>{window.__expenses.push(e);};export const listExpenses=async()=>[];export const removeExpense=async()=>{};'
-        : a.path.endsWith('/SafeGradient') ? 'import { View } from "react-native";export const LinearGradient=View;export default View;'
+        : a.path.endsWith('/SafeGradient') ? 'import { createElement as h } from "react";import { View } from "react-native";export function LinearGradient({ colors = [], start, end, style, ...r }) { const s = start || { x: 0.5, y: 0 }, e = end || { x: 0.5, y: 1 }; const deg = Math.round((Math.atan2(e.x - s.x, -(e.y - s.y)) * 180) / Math.PI); return h(View, { ...r, style: [style, { backgroundImage: "linear-gradient(" + deg + "deg," + colors.join(",") + ")" }] }); }export default LinearGradient;'
         : a.path === 'react-native-safe-area-context' ? 'import { View } from "react-native";export const initialWindowMetrics=null;export const SafeAreaProvider=({children})=>children;export const SafeAreaView=View;export const useSafeAreaInsets=()=>({top:0,bottom:0,left:0,right:0});'
         : a.path === 'expo-linking' ? 'export const createURL=(p,o)=>"vaybee://"+p+(o&&o.queryParams?"?"+new URLSearchParams(o.queryParams).toString():"");export const getInitialURL=async()=>null;export const addEventListener=()=>({remove(){}});'
+        : a.path === 'expo-web-browser' ? 'export const openAuthSessionAsync=async()=>({type:"cancel"});export const openBrowserAsync=async()=>{};export const maybeCompleteAuthSession=()=>{};'
         : a.path.endsWith('services/budgetWarn') ? 'export const checkBudgetWarning=()=>{};'
         : a.path === 'ae:@react-native-community/datetimepicker' ? 'export default function D(){return null;}'
         : a.path.startsWith('ae:') ? 'export const saveGroupExpense=async(e)=>{window.__saved=e;return "b1";};export const deleteGroupExpense=async()=>{};'
@@ -74,15 +75,33 @@ const stubs = {
     }));
   },
 };
-const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', welcome: 'welcome.harness.jsx', landing: 'landing.harness.tsx' };
+// 🔤 Sora (the app font) for the browser checks
+const soraDir = join(mobile, 'node_modules/@expo-google-fonts/sora');
+const SORA_CSS = ['300Light', '400Regular', '500Medium', '600SemiBold', '700Bold', '800ExtraBold']
+  .map((w) => `@font-face{font-family:'Sora_${w}';src:url('${pathToFileURL(join(soraDir, w, 'Sora_' + w + '.ttf')).href}');}`).join('');
+const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', welcome: 'welcome.harness.jsx', landing: 'landing.harness.tsx', login: 'login.harness.jsx' };
 for (const name of Object.keys(ENTRY)) {
   const entry = join(here, ENTRY[name]);
   await esbuild.build({
     entryPoints: [entry], bundle: true, outfile: join(out, name + '.js'), format: 'iife', jsx: 'automatic',
     loader: { '.js': 'jsx', '.jpg': 'dataurl', '.png': 'dataurl' }, nodePaths: [join(mobile, 'node_modules'), join(mobile, '../node_modules')], plugins: [stubs],
-    define: { 'process.env.NODE_ENV': '"development"', __DEV__: 'true', global: 'window' }, logLevel: 'error',
+    define: { 'process.env.NODE_ENV': '"development"', 'process.env.EXPO_PUBLIC_SUPABASE_URL': 'undefined', 'process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY': 'undefined', __DEV__: 'true', global: 'window' }, logLevel: 'error',
   });
-  writeFileSync(join(out, name + '.html'), `<!doctype html><html><head><meta name="viewport" content="width=390"><style>html,body,#root{margin:0;height:100%;background:#0E0E12}</style></head><body><div id="root"></div><script src="${name}.js"></script></body></html>`);
+  writeFileSync(join(out, name + '.html'), `<!doctype html><html><head><meta name="viewport" content="width=390"><style>${SORA_CSS}html,body,#root{margin:0;height:100%;background:#0E0E12}#root{display:flex;flex-direction:column}</style></head><body><div id="root"></div><script src="${name}.js"></script></body></html>`);
+}
+// 📸 SHOTS=login,splash npm run test:screens → just save phone-size pictures of those screens (for checking against the designs)
+if (process.env.SHOTS) {
+  const br = await chromium.launch({ channel: 'chrome', executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] });
+  for (const n of process.env.SHOTS.split(',')) {
+    const p = await br.newPage({ viewport: { width: 390, height: 844 } });
+    p.on('pageerror', (e) => console.log('  ⚠️ ' + n + ': ' + String(e).slice(0, 300)));
+    await p.goto(pathToFileURL(join(out, n + '.html')).href + (process.env.HASH || ''));
+    await p.waitForTimeout(Number(process.env.WAIT || 1500));
+    await p.screenshot({ path: join(process.env.SHOT_DIR || '/tmp', n + '.png') });
+    await p.close();
+  }
+  await br.close();
+  process.exit(0);
 }
 const page = (name) => pathToFileURL(join(out, name + '.html')).href;
 
@@ -96,24 +115,37 @@ async function newPage() {
   return p;
 }
 
-console.log('\n👋 Welcome slides (app)');
+console.log('\n👋 Welcome slides (app, pages 3–5 design)');
 {
   const p = await newPage();
   const has = async (t) => (await p.getByText(t, { exact: false }).count()) > 0;
   await p.goto(page('welcome'));
   await p.waitForTimeout(600);
-  await check('slide 1: fair split pitch with the real demo numbers', (await has('Split fairly.')) && (await has('₹346.50')) && (await has('saves ₹152')));
-  for (const t of ['Snap it.', 'Squad chat', 'Night Budget', 'No contact']) {
-    await p.getByText('Next', { exact: true }).click();
+  await check('slide 1: WHERE THE NIGHT COMES ALIVE + its 3 chips', (await has('WHERE THE NIGHT')) && (await has('no group chat chaos')) && (await has('get home safe')));
+  for (const t of ['SNAP IT.', 'YOUR NIGHT.']) {
+    await p.getByText('NEXT →', { exact: true }).click();
     await p.waitForTimeout(500);
     await check(`next slide shows "${t}"`, await has(t));
   }
-  await check('last slide button says Get in', await has('Get in'));
-  await p.getByText('Get in', { exact: true }).click();
+  await check('last slide: GET IN → and "no sign-up needed"', (await has('GET IN →')) && (await has('NO SIGN-UP NEEDED')));
+  await p.getByText('GET IN →', { exact: true }).click();
   await p.waitForTimeout(200);
-  await check('Get in starts as a guest', await p.evaluate(() => !!window.__guest));
-  await p.getByText('I HAVE AN ACCOUNT').click();
+  await check('GET IN starts as a guest', await p.evaluate(() => !!window.__guest));
+  await p.getByText('I have an account').first().click();
   await check('"I have an account" goes to sign in', await p.evaluate(() => !!window.__signin));
+  await p.close();
+}
+
+console.log('\n🔑 Login (page 2 design)');
+{
+  const p = await newPage();
+  const has = async (t) => (await p.getByText(t, { exact: false }).count()) > 0;
+  await p.goto(page('login'));
+  await p.waitForTimeout(600);
+  await check('brand art + Continue with email + Continue with Google', (await has('Continue with email')) && (await has('Continue with Google')) && (await has('Terms and Privacy Policy')));
+  await p.getByText('Continue with email').click();
+  await p.waitForTimeout(300);
+  await check('email opens the code login', await has('Send code'));
   await p.close();
 }
 
@@ -433,14 +465,15 @@ console.log('\n👤 Me tab: shorter, nothing lost');
   await p.close();
 }
 
-console.log('\n🤝 W8UP intro (hands + logo)');
+console.log('\n🤝 W8UP intro (page 1 design)');
 {
   const p = await newPage();
   const has = async (t) => (await p.getByText(t, { exact: false }).count()) > 0;
   await p.goto(page('splash')); await p.waitForTimeout(2400);
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT });
   check('hands + W8UP logo picture is shown', (await p.locator('[data-testid="splash-logo"]').count()) === 1);
-  check('shows "Your social life, sorted." + PLAN · PARTY · SPLIT · REPEAT', (await has('Your social life, sorted.')) && (await has('PLAN · PARTY · SPLIT · REPEAT')));
+  check('brand art says "Your social life, sorted." + PLAN · PARTY · SPLIT · REPEAT', (await p.locator('[aria-label*="Your social life, sorted."][aria-label*="PLAN · PARTY · SPLIT · REPEAT"]').count()) > 0);
+  check('lime loading bar at the bottom', (await p.locator('[data-testid="splash-bar"]').count()) === 1);
   await p.waitForTimeout(1500);
   check('intro finishes on its own', await p.evaluate(() => window.__splashDone === true));
   await p.close();

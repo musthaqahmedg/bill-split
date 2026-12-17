@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import Pulse from './Pulse';
 import { activeLabel } from '../services/active';
 import { friendsAtParties, myFriends } from '../services/friends';

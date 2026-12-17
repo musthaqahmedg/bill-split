@@ -1,6 +1,7 @@
 import * as Location from 'expo-location';
 import { useEffect, useState } from 'react';
-import { Alert, Linking, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Linking, Modal, Pressable, ScrollView, Share, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import { billsForParty } from '../services/bills';
 import { saveNight } from '../services/safety';
 import { crewLocations, distText, km, sharingFor, startLive, stopLive } from '../services/liveLocation';

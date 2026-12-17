@@ -1,10 +1,8 @@
 import * as Contacts from 'expo-contacts/legacy';
 import { contactHash } from '../services/hash';
 import { useCallback, useEffect, useState } from 'react';
-import {
-  ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput,
-  TouchableOpacity, View,
-} from 'react-native';
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, RefreshControl, ScrollView, Share, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import FriendButton from './FriendButton';
 import BirthdayPicker from './BirthdayPicker';
 import FriendCard from './FriendCard';

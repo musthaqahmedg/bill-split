@@ -1,14 +1,6 @@
 import { useState } from 'react';
-import {
-  Alert,
-  InputAccessoryView,
-  Keyboard, KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text, TextInput, TouchableOpacity,
-  View,
-} from 'react-native';
+import { Alert, InputAccessoryView, Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import { guessKind, KINDS, nextKind } from '../services/kinds';
 import KeyboardDone, { DONE_ID } from './KeyboardDone';
 import { C, F } from '../services/theme';

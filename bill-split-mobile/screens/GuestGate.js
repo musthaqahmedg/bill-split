@@ -1,4 +1,5 @@
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { C, F } from '../services/theme';
 
 // 👤 Guests: a friendly "save your account" card (full page, or a small banner with `small`)

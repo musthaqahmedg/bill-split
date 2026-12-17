@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import PocketPicker from '../components/PocketPicker';
 import { alertAfterSpend, getPartyPot, getPockets, potPayIn, setPartyPot, spendFromPocket } from '../services/pockets';
 import { C, F } from '../services/theme';

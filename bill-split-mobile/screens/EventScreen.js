@@ -1,4 +1,5 @@
-import { Alert, Dimensions, Image, Linking, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Dimensions, Image, Linking, ScrollView, Share, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { Going } from './EventPopup';
 import AffordChip from '../components/AffordChip';
 import { goingOutGuard } from '../services/pockets';

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import {
-  ActivityIndicator, Alert, Linking, Modal, StyleSheet, Text, TextInput, TouchableOpacity, View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Linking, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import { waNumber } from '../services/parties';
 import { baseName, canPlan, planFor } from '../services/planner';
 import { supabase } from '../services/supabaseClient';

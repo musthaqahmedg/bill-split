@@ -1,7 +1,8 @@
 import { registerRootComponent } from 'expo';
 import * as LocalAuthentication from 'expo-local-authentication';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Animated, Dimensions, Easing, PanResponder, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Animated, Dimensions, Easing, PanResponder, TouchableOpacity, View } from 'react-native';
+import { Text } from './services/SoraText';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import BillDetailScreen from './screens/BillDetailScreen';
 import GroupScreen from './screens/GroupScreen';
@@ -60,9 +61,8 @@ import PocketsScreen from './screens/PocketsScreen';
 import { goingOutGuard } from './services/pockets';
 import Celebrate from './screens/Celebrate';
 import Splash from './screens/Splash';
-import { Silkscreen_400Regular } from '@expo-google-fonts/silkscreen';
 import { useFonts } from 'expo-font';
-import { Unbounded_700Bold, Unbounded_800ExtraBold } from '@expo-google-fonts/unbounded';
+import { Sora_300Light, Sora_400Regular, Sora_500Medium, Sora_600SemiBold, Sora_700Bold, Sora_800ExtraBold } from '@expo-google-fonts/sora';
 import ConsentScreen, { CONSENT_VERSION } from './screens/ConsentScreen';
 import NewPartyScreen from './screens/NewPartyScreen';
 import PartiesScreen from './screens/PartiesScreen';
@@ -1187,7 +1187,7 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
 
 // Whole app + the notification banner that slides over any screen
 function Root() {
-  const [fontsOk, fontErr] = useFonts({ Unbounded_700Bold, Unbounded_800ExtraBold, Silkscreen_400Regular }); // 🔤 chunky display font
+  const [fontsOk, fontErr] = useFonts({ Sora_300Light, Sora_400Regular, Sora_500Medium, Sora_600SemiBold, Sora_700Bold, Sora_800ExtraBold }); // 🔤 Sora (final designs)
   const [uid, setUid] = useState<string | null>(null);
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => setUid(data.session ? data.session.user.id : null));

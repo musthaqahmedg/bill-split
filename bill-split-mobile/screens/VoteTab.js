@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { createPoll, getPolls, votePoll } from '../services/chat';
 import { C, F } from '../services/theme';
 import NewPollSheet from './NewPollSheet';

@@ -1,7 +1,8 @@
 import { LinearGradient } from '../components/SafeGradient';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useState } from 'react';
-import { Alert, AppState, Modal, Platform, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, AppState, Modal, Platform, Pressable, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { initialWindowMetrics } from 'react-native-safe-area-context';
 import { C, F, G } from '../services/theme';
 import QuickAdd from './QuickAdd';
@@ -17,7 +18,7 @@ import { planBucket } from '../services/when';
 const TABS = [
   { key: 'home', icon: '🌙', label: 'Tonight' },
   { key: 'discover', icon: '🧭', label: 'Discover' },
-  { key: 'squad', icon: '👥', label: 'Squad', also: ['parties'] },
+  { key: 'squad', icon: '👯', label: 'Squad', also: ['parties'] },
   { key: 'night', icon: '🪩', label: 'Night Mode' },
   { key: 'money', icon: '👤', label: 'Me', also: ['memories'] },
 ];
@@ -98,10 +99,9 @@ export default function TabBar({ current, onTab, onPlan, onBill }) {
               onTab(t.key);
             }}
           >
-            <Text style={[styles.icon, !on(t) && styles.iconOff]}>{t.icon}</Text>
+            <Text style={styles.icon}>{t.icon}</Text>
             {t.key === 'night' && liveNight ? <View style={styles.liveDot} testID="night-live" accessibilityLabel="A night is live" /> : null}
             <Text style={[styles.label, on(t) && styles.labelOn]}>{t.label}</Text>
-            {on(t) ? <View style={styles.dot} /> : null}
           </TouchableOpacity>
         )
       )}
@@ -166,11 +166,11 @@ export default function TabBar({ current, onTab, onPlan, onBill }) {
 }
 
 const styles = StyleSheet.create({
-  bar: { flexDirection: 'row', backgroundColor: C.card, borderTopWidth: 1, borderTopColor: C.border, paddingTop: 8 },
+  bar: { flexDirection: 'row', backgroundColor: '#120624', borderTopWidth: 1, borderTopColor: '#4B1E8A', paddingTop: 10 }, // as in the final designs
   slot: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  icon: { fontSize: 21 },
+  icon: { fontSize: 21, lineHeight: 26 },
   iconOff: { opacity: 0.45 },
-  label: { color: 'rgba(255,255,255,0.7)', fontSize: 11, fontWeight: '700', marginTop: 2 },
+  label: { color: C.sub, fontSize: 11, fontWeight: '700', marginTop: 4 },
   liveDot: { position: 'absolute', top: 6, right: '30%', width: 9, height: 9, borderRadius: 5, backgroundColor: C.lime, shadowColor: C.lime, shadowOpacity: 0.9, shadowRadius: 6, shadowOffset: { width: 0, height: 0 }, elevation: 4 },
   labelOn: { color: C.lime },
   dot: { width: 4, height: 4, borderRadius: 2, backgroundColor: C.lime, marginTop: 3 },

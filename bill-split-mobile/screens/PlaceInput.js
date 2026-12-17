@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import { DONE_ID } from './KeyboardDone';
 import { CATEGORIES, currentAddress, findPlaces, getMyLocation, knownPlaces, openPhoneSettings, showKm } from '../services/places';
 import { getProfile, saveHome } from '../services/profile';

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { billsForParty } from '../services/bills';
 import { billBalance, spaceNet } from '../services/settle';
 import { show } from '../services/names';

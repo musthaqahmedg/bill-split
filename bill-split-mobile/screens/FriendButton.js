@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Alert, StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { Alert, StyleSheet, TouchableOpacity } from 'react-native';
+import { Text } from '../services/SoraText';
 import { respond, sendRequest } from '../services/friends';
 import { C } from '../services/theme';
 

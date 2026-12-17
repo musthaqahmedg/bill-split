@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { Animated, Easing, Image, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Image, StyleSheet, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { C } from '../services/theme';
 
 // Avatar with a softly pulsing green ring when the friend is active now

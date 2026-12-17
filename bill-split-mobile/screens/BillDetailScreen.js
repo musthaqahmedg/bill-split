@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, ScrollView, Share, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import { applySelfClaims, archiveBill, billToFlow, deleteBill, dismissSelfClaims, getBill, getBillPhones, getSelfClaims, setBillsSent, setNote, setSentAmount, setPaid, setPayer, listViewRequests, answerViewRequest } from '../services/bills';
 import { buildBillMessage, payLink, personLines, unclaimed, waUrl } from '../services/billMessage';
 import { savedPaidMap, transfers } from '../services/settle';

@@ -1,20 +1,20 @@
-// W8UP look (15 Dec): deep purple-black canvas, glowing fuchsia from the logo's 8, violet buttons,
-// chunky wide headlines and poster-style cards. Rule: text on the fuchsia highlight is always dark (C.onLime).
-// (Keys are still called lime/onLime so 400+ screen styles didn't have to change.)
+// W8UP look = the final app screens (17 Dec, "follow exactly"): deep purple night canvas with glows,
+// neon lime actions, pink / violet / cyan tiles, rounded purple-edged cards, Sora font everywhere.
+// Rule: text on lime (and on the pink/violet/cyan tiles) is always dark (C.onLime).
 export const C = {
-  bg: '#0C0814',        // screen background (purple-black)
-  card: '#1A1424',      // cards and boxes
-  cardHi: '#251C31',    // highlighted card / inner box
-  border: '#33283F',    // card borders
+  bg: '#14042E',        // screen background (deep night purple; GlowBg adds the glows)
+  card: '#1F0F36',      // cards and boxes
+  cardHi: '#2A1946',    // highlighted card / inner box
+  border: '#3D2266',    // card borders
   text: '#F7F7F9',      // main text
-  sub: '#ABABBC',       // secondary text
-  faint: '#76768A',     // hints, small notes
+  sub: '#CBC0E0',       // secondary text
+  faint: '#9384B3',     // hints, small notes
   accent: '#8B5CF6',    // solid buttons (violet, white text)
-  accentSoft: '#E879F9',// glowing fuchsia (the logo's 8): links, highlights, kickers
-  lime: '#E879F9',      // brand highlight (was lime until 15 Dec)
-  onLime: '#0C0814',    // text on the highlight colour
+  accentSoft: '#E2FF3B',// neon lime: links, highlights, kickers
+  lime: '#E2FF3B',
+  onLime: '#0E0321',    // text on lime / tiles
   violet: '#A98BFF',    // soft violet poster cards
-  gold: '#E879F9',      // money amounts
+  gold: '#E2FF3B',      // money amounts
   cyan: '#55E0F0',
   pink: '#FF4FA0',      // covering / pairs 💛💑 and gradients
   pinkBg: '#2C1424',
@@ -43,19 +43,21 @@ export const S = { xs: 4, sm: 8, md: 12, lg: 16, xl: 20, xxl: 24 };
 export const G = {
   hot: ['#FF4FA0', '#8B5CF6'],      // pink → violet: main actions
   night: ['#8B5CF6', '#55E0F0'],    // violet → cyan
-  lime: ['#F08BFF', '#C77DFF'],     // fuchsia → violet (dark text)
+  lime: ['#E2FF3B', '#D4FF3B'],     // lime (dark text)
   sunset: ['#FF7A1A', '#FF4FA0'],   // orange → pink: get me home safe
-  card: ['#22172E', '#1A1A21'],     // subtle glow card
-  sky: ['#1E1430', '#0C0814'],      // soft glow behind headers
+  card: ['#2A1446', '#1F0F36'],     // subtle glow card
+  sky: ['#25023C', '#14042E'],      // soft glow behind headers
 };
 
-// 🔤 Fonts (loaded in App.tsx): chunky wide display font for headlines and big numbers
+// 🔤 Fonts (loaded in App.tsx): Sora, as in the final designs. services/SoraText.js maps fontWeight → Sora file
 export const F = {
-  display: 'Unbounded_800ExtraBold',
-  italic: 'Unbounded_800ExtraBold',
-  bold: 'Unbounded_700Bold',
-  logo: 'Unbounded_800ExtraBold',
-  pixel: 'Silkscreen_400Regular', // 🕹️ small pixel labels (v14 sticker pop)
+  display: 'Sora_800ExtraBold',
+  italic: 'Sora_800ExtraBold',
+  bold: 'Sora_700Bold',
+  semi: 'Sora_600SemiBold',
+  body: 'Sora_400Regular',
+  logo: 'Sora_800ExtraBold',
+  pixel: 'Sora_700Bold', // was a pixel font; the final designs use Sora only
 };
 
 // 🏷️ Sticker shadow (v14): a hard light edge under the right + bottom of a card or button, like a sticker

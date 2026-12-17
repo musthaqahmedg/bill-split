@@ -1,9 +1,8 @@
 // The new expo-contacts moved these functions to 'expo-contacts/legacy' (the old import now throws)
 import * as Contacts from 'expo-contacts/legacy';
 import { useEffect, useMemo, useState } from 'react';
-import {
-  ActivityIndicator, FlatList, Linking, Modal, StyleSheet, Text, TextInput, TouchableOpacity, View,
-} from 'react-native';
+import { ActivityIndicator, FlatList, Linking, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import { C } from '../services/theme';
 
 // Pick friends from the phone's contacts. Returns [{ name, phone }].

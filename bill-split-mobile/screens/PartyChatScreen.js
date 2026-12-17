@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  ActivityIndicator, Alert, FlatList, Image, KeyboardAvoidingView, Modal, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View,
-} from 'react-native';
+import { ActivityIndicator, Alert, FlatList, Image, KeyboardAvoidingView, Modal, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import { REACTIONS, createPoll, getPolls, getReactions, listMessages, markChatSeen, onNewMessage, react, sendMessage, votePoll, postPayRequest } from '../services/chat';
 import FloatUp from './FloatUp';
 import NewPollSheet from './NewPollSheet';

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import NumberWheel from './NumberWheel';
-import { Alert, Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Modal, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { KINDS, kindOf } from '../services/kinds';
 import { show } from '../services/names';
 import { C, F } from '../services/theme';

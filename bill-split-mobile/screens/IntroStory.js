@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Animated, Easing, Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import Svg, { Ellipse, Path, Polygon } from 'react-native-svg';
 import { BRAND, C, F } from '../services/theme';
 

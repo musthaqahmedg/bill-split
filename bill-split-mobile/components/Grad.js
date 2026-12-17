@@ -1,5 +1,6 @@
 import { LinearGradient } from './SafeGradient';
-import { ActivityIndicator, StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { ActivityIndicator, StyleSheet, TouchableOpacity } from 'react-native';
+import { Text } from '../services/SoraText';
 import { C, F, G } from '../services/theme';
 
 // 🌈 Gradient button (Gautham's glossy CTAs). Lime gradient gets dark text automatically.

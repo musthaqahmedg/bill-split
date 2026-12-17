@@ -1,5 +1,6 @@
 import * as ExpoLinking from 'expo-linking';
-import { Modal, Platform, Pressable, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, Platform, Pressable, ScrollView, Share, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { BRAND, C, F } from '../services/theme';
 
 // ⚡ How to add a spend without opening the app: iPhone Back Tap → Shortcut → our spend link.

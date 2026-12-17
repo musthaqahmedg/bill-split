@@ -1,4 +1,5 @@
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { C, F, BRAND } from '../services/theme';
 
 // Shown when the app opens and you're already logged in: unlock with Face ID

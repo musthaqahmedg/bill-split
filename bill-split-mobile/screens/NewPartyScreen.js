@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import Slider from '@react-native-community/slider';
-import { ActivityIndicator, Alert, Animated, Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, Animated, Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import { recentFriends } from '../services/bills';
 import { show } from '../services/names';
 import ContactPicker from './ContactPicker';
@@ -33,7 +34,7 @@ const IDEAS = [
 // Quick budget picks, and a fun line about what the money means
 // 🎟️ Pick the vibe as a ticket: price is PER PERSON, total = price × people (Gautham's ticket idea)
 const TICKETS = [
-  { key: 'early', name: 'EARLY BIRD', per: 500, note: 'Chill & cheap', color: '#E879F9' },
+  { key: 'early', name: 'EARLY BIRD', per: 500, note: 'Chill & cheap', color: '#E2FF3B' },
   { key: 'regular', name: 'REGULAR', per: 1000, note: 'The usual', color: '#55E0F0' },
   { key: 'owl', name: 'NIGHT OWL', per: 2000, note: 'Going big', color: '#FFB3D9' },
   { key: 'vip', name: 'VIP TABLE', per: 5000, note: 'All out, seats for the squad', color: '#FFD84D' },

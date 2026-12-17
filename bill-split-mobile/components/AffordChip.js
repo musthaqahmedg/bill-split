@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { getBudgets } from '../services/budget';
 import { canAfford, cycleFor, cycleSpends, getPockets, pocketBalances, tonightPocket } from '../services/pockets';
 import { C } from '../services/theme';

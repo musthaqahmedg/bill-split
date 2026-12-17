@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Alert, Linking, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Linking, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import BookTable from './BookTable';
 import { STATUS, cabUrl, mapsUrl, partyBooking, setBookingStatus } from '../services/bookings';
 import { C } from '../services/theme';

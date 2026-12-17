@@ -1,13 +1,6 @@
 import { useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Modal,
-  ScrollView,
-  StyleSheet,
-  Text, TextInput, TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Modal, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import { findOrCreateSpace } from '../services/spaces';
 import { saveBill, updateBill } from '../services/bills';
 import { paidMap, transfers } from '../services/settle';

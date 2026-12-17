@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
-import {
-  ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, ScrollView,
-  StyleSheet, Switch, Text, TextInput, TouchableOpacity, View,
-} from 'react-native';
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
+import { Text, TextInput } from '../services/SoraText';
 import { avatarUrl, deleteAccount, getNoAlcohol, getProfile, isValidUpi, pickAvatar, saveProfile, setNoAlcohol } from '../services/profile';
 import Pulse from './Pulse';
 import GuestGate from './GuestGate';

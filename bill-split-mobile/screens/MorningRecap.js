@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Image, Modal, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, Modal, ScrollView, Share, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { billsForParty } from '../services/bills';
 import { show } from '../services/names';
 import { badgeOf } from '../services/parties';

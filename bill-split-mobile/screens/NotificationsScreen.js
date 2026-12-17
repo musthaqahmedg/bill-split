@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { FlatList, RefreshControl, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { FlatList, RefreshControl, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { clearBadge } from '../services/push';
 import { ICON, listNotifications, markAllRead, onNotification, openNotification } from '../services/notifications';
 import { C, F } from '../services/theme';

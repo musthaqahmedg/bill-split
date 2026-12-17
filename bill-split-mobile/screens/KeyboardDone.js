@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Keyboard, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Keyboard, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { C } from '../services/theme';
 
 // A "Done" bar that sits right on top of the keypad whenever it's open,

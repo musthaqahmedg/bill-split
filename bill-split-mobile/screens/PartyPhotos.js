@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import {
-  ActivityIndicator, Alert, Dimensions, FlatList, Image, Modal, StyleSheet, Text, TouchableOpacity, View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Dimensions, FlatList, Image, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import NightRecap from './NightRecap';
 import { addPhotos, deletePhoto, listPhotos } from '../services/photos';
 import { C } from '../services/theme';

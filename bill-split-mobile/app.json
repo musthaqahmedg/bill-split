@@ -13,7 +13,7 @@
       "billsplitmobile"
     ],
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#0C0814",
+    "backgroundColor": "#14042E",
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",

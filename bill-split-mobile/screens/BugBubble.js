@@ -1,7 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef } from 'react';
-import { Animated, Dimensions, PanResponder, StyleSheet, Text } from 'react-native';
+import { Animated, Dimensions, PanResponder, StyleSheet } from 'react-native';
+import { Text } from '../services/SoraText';
 
 // 🐞 Testers only: a floating bug bubble (like a chat head). Drag it anywhere, it snaps to the nearest side.
 // Tap to report. Its spot is remembered.

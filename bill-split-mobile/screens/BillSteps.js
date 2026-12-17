@@ -1,4 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '../services/SoraText';
 import { C } from '../services/theme';
 
 // 🧾 Where you are in "Split a bill": Scan · Check · People · Who had what · Split
