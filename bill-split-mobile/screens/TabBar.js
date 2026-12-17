@@ -20,7 +20,7 @@ const TABS = [
   { key: 'discover', icon: '🧭', label: 'Discover' },
   { key: 'squad', icon: '👯', label: 'Squad', also: ['parties'] },
   { key: 'night', icon: '🪩', label: 'Night Mode' },
-  { key: 'money', icon: '👤', label: 'Me', also: ['memories'] },
+  { key: 'me', icon: '👤', label: 'Me', also: ['money', 'memories'] },
 ];
 
 const tap = () => {

@@ -72,6 +72,8 @@ import PeopleScreen from './screens/PeopleScreen';
 import ProfileScreen from './screens/ProfileScreen';
 import RecheckScreen from './screens/RecheckScreen';
 import NearbyScreen from './screens/NearbyScreen';
+import DiscoverScreen from './screens/DiscoverScreen';
+import MeScreen from './screens/MeScreen';
 import SplitScreen from './screens/SplitScreen';
 import UploadScreen from './screens/UploadScreen';
 import { kindOf } from './services/kinds';
@@ -255,7 +257,7 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
   const [openGroupId, setOpenGroupId] = useState<any>(null);
   const [fromMe, setFromMe] = useState(false); // 👤 opened from a Me shortcut → Back returns to Me
   useEffect(() => {
-    if (['home', 'money', 'discover', 'squad', 'night'].includes(screen)) setFromMe(false);
+    if (['home', 'me', 'money', 'discover', 'squad', 'night'].includes(screen)) setFromMe(false);
   }, [screen]);
   const [eventOpen, setEventOpen] = useState<any>(null); // 🎟️ the event page open from Plan a Night
   const [expenseEdit, setExpenseEdit] = useState<any>(null); // ✍️ { groupId, groupName, people, expense? } for Add / Edit expense
@@ -489,7 +491,7 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
   }
 
   // 📱 Main pages get the bottom tabs; everything else (bill flow, chats, details) stays full screen
-  const TAB_PAGES = ['home', 'discover', 'squad', 'parties', 'night', 'money', 'memories'];
+  const TAB_PAGES = ['home', 'discover', 'squad', 'parties', 'night', 'me', 'money', 'memories'];
   const page = renderPage();
   if (!TAB_PAGES.includes(screen)) return (
     <>
@@ -661,6 +663,20 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
     return <ProfileScreen onBack={() => setScreen('home')} onMoney={() => setScreen('money')} onYourData={() => setScreen('yourData')} guest={guest} onSaveAccount={() => setScreen('saveAccount')} onBug={onBug} onLogout={logout} onHelp={() => setScreen('help')} />;
   }
 
+  if (screen === 'me') {
+    // 👤 Me hub (page 12 of the final designs)
+    return (
+      <MeScreen
+        onGo={(k: string) => {
+          if (k === 'privacy') return setScreen('profile');
+          if (k === 'money') return setScreen('money');
+          setFromMe(true);
+          setScreen(k);
+        }}
+      />
+    );
+  }
+
   if (screen === 'money') {
     const fromMeTo = (s: string) => () => {
       setFromMe(true);
@@ -720,7 +736,7 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
     return (
       <HelpScreen
         onBack={() => {
-          setScreen(fromMe ? 'money' : 'profile');
+          setScreen(fromMe ? 'me' : 'profile');
           setFromMe(false);
         }}
         onChat={() => {
@@ -784,7 +800,7 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
       <GroupsScreen
         mode={groupsMode}
         onBack={() => {
-          setScreen(groupsMode === 'split' ? 'bills' : fromMe ? 'money' : 'parties');
+          setScreen(groupsMode === 'split' ? 'bills' : fromMe ? 'me' : 'parties');
           setFromMe(false);
         }}
         onOpenGroup={(id: any) => {
@@ -799,7 +815,7 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
     return (
       <PocketsScreen
         onBack={() => {
-          setScreen(fromMe ? 'money' : 'home');
+          setScreen(fromMe ? 'me' : 'home');
           setFromMe(false);
         }}
       />
@@ -810,7 +826,7 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
     return (
       <InviteScreen
         onBack={() => {
-          setScreen(fromMe ? 'money' : 'home');
+          setScreen(fromMe ? 'me' : 'home');
           setFromMe(false);
         }}
       />
@@ -988,6 +1004,7 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
         onRooms={() => setScreen('parties')}
         onMemories={() => setScreen('memories')}
         onPlan={() => setScreen('pullUp')}
+        onProfile={() => setScreen('profile')}
       />
     );
   }
@@ -1004,15 +1021,22 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
           setScreen('party');
         }}
         onPlan={() => setScreen('pullUp')}
+        onProfile={() => setScreen('profile')}
       />
     );
   }
   if (screen === 'discover') {
     return (
-      <NearbyScreen
-        discover
-        onBack={() => setScreen('parties')}
-        initialCategory="cafes"
+      <DiscoverScreen
+        onProfile={() => setScreen('profile')}
+        onPlanEvent={(e: any) => {
+          setPlanEvent(e);
+          setPlanPlace(e.venue_name + (e.city ? `, ${e.city}` : ''));
+          setPlanKind('party');
+          setPlanGroup(null);
+          setEditPlan(null);
+          setScreen('newParty');
+        }}
         onPlanHere={(place: any) => {
           setPlanPlace(place);
           setPlanKind('nightout');
@@ -1058,7 +1082,7 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
     return (
       <NotificationsScreen
         onBack={() => {
-          setScreen(fromMe ? 'money' : 'home');
+          setScreen(fromMe ? 'me' : 'home');
           setFromMe(false);
         }}
       />
@@ -1066,11 +1090,11 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
   }
 
   if (screen === 'friends') {
-    if (guest) return <GuestGate emoji="👥" title="Add your friends" body="Save your account so friends can find you, see who's out tonight and get birthday reminders." onSave={() => setScreen('saveAccount')} onBack={() => { setScreen(fromMe ? 'money' : 'home'); setFromMe(false); }} />;
+    if (guest) return <GuestGate emoji="👥" title="Add your friends" body="Save your account so friends can find you, see who's out tonight and get birthday reminders." onSave={() => setScreen('saveAccount')} onBack={() => { setScreen(fromMe ? 'me' : 'home'); setFromMe(false); }} />;
     return (
       <FriendsScreen
         onBack={() => {
-          setScreen(fromMe ? 'money' : 'home');
+          setScreen(fromMe ? 'me' : 'home');
           setFromMe(false);
         }}
         startAdding={friendsAdd}

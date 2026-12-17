@@ -31,7 +31,7 @@ const stubs = {
     b.onResolve({ filter: /^expo-notifications$|^expo-device$|^expo-constants$|\/notifications$|\/track$|\/supabaseClient$/ }, (a) => (/(push|spendCheck)\.js$/.test(a.importer) ? { path: 'n:' + a.path, namespace: 'stub' } : undefined));
     b.onResolve({ filter: /^expo-image-picker$|\/photos$|\/supabaseClient$/ }, (a) => (/(QuickAdd|paymentShot)\.js$/.test(a.importer) ? { path: a.path, namespace: 'stub' } : undefined));
     // 🌙 Home (Tonight): fake data from window.__home
-    b.onResolve({ filter: /services\/(expenses|safety|friends|active|supabaseClient|events|budget|bills|parties|chat|profile|notifications)$|components\/Tour$|\/(EventPopup|PullUpScreen|FriendsRow|GuestGate|TonightCard)$/ }, (a) => (/HomeScreen\.js$/.test(a.importer) ? { path: 'home:' + a.path, namespace: 'stub' } : undefined));
+    b.onResolve({ filter: /services\/(expenses|safety|friends|active|supabaseClient|events|budget|bills|parties|chat|profile|notifications|settle|money)$|components\/Tour$|\/(EventPopup|PullUpScreen|FriendsRow|GuestGate|TonightCard)$/ }, (a) => (/(HomeScreen|MeScreen|SquadScreen|NightTabScreen)\.js$/.test(a.importer) ? { path: 'home:' + a.path, namespace: 'stub' } : undefined));
     b.onResolve({ filter: /^expo-haptics$|services\/profile$|supabaseBrowser$|services\/bills$|services\/pockets$|services\/upi$|^expo-sharing$|^react-native-view-shot$|^qrcode$|services\/expenses$|services\/budgetWarn$|\/SafeGradient$|^expo-linking$|^expo-web-browser$|^react-native-safe-area-context$/ }, (a) => ({ path: a.path, namespace: 'stub' }));
     b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({
       loader: 'js',
@@ -44,8 +44,10 @@ const stubs = {
         events: 'export const eventKm=()=>0;export const eventsNear=async()=>[];export const eventsToPop=async()=>[];export const eventWhen=()=>"";export const getEvent=async()=>null;export const markSeen=()=>{};export const remindLater=()=>{};',
         budget: 'export const getBudgets=async()=>((window.__home||{}).budgets||{});',
         bills: 'export const listBills=async()=>((window.__home||{}).bills||[]);',
-        parties: 'export const listParties=async()=>((window.__home||{}).parties||[]);',
-        chat: 'export const unreadPerSpace=async()=>((window.__home||{}).unread||{});',
+        parties: 'export const listParties=async()=>((window.__home||{}).parties||[]);export const liveOf=(m)=>m.live_status||null;export const partyLink=()=>"x";export const setRsvp=async()=>{};',
+        settle: 'export const billBalance=()=>({owe:0,owed:0,open:false});export const homeBalance=()=>({owed:0,owe:0});',
+        money: 'export const todaySummary=()=>({left:1753,today:0,allowance:1753});export const monthKey=()=>"";export const monthLabel=()=>"";export const moneySummary=()=>({});',
+        chat: 'export const unreadPerSpace=async()=>((window.__home||{}).unread||{});export const latestPerSpace=async()=>({});',
         profile: 'export const getProfile=async()=>({name:(window.__home||{}).name||""});',
         notifications: 'export const useUnread=()=>[0];',
         Tour: 'export const tourDone=async()=>true;',
@@ -97,7 +99,7 @@ const stubs = {
 const soraDir = join(mobile, 'node_modules/@expo-google-fonts/sora');
 const SORA_CSS = ['300Light', '400Regular', '500Medium', '600SemiBold', '700Bold', '800ExtraBold']
   .map((w) => `@font-face{font-family:'Sora_${w}';src:url('${pathToFileURL(join(soraDir, w, 'Sora_' + w + '.ttf')).href}');}`).join('');
-const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', welcome: 'welcome.harness.jsx', landing: 'landing.harness.tsx', login: 'login.harness.jsx', home: 'home.harness.jsx' };
+const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', welcome: 'welcome.harness.jsx', landing: 'landing.harness.tsx', login: 'login.harness.jsx', home: 'home.harness.jsx', tabs: 'tabs.harness.jsx' };
 for (const name of Object.keys(ENTRY)) {
   const entry = join(here, ENTRY[name]);
   await esbuild.build({

@@ -206,3 +206,13 @@ export async function setCleanup(memberId, on) {
   const { error } = await supabase.from('party_members').update({ cleanup: !!on }).eq('id', memberId);
   if (error) throw error;
 }
+
+// 🙋 I'm in / Maybe / Can't (Squad tab, 17 Dec design)
+export async function setRsvp(party, memberId, answer) {
+  const m = (party.party_members || []).find((x) => x.id === memberId);
+  // the host's own row ("Me") is theirs to edit; friends answer through the shared-link function
+  const { error } = m && m.name === 'Me'
+    ? await supabase.from('party_members').update({ rsvp: answer, rsvp_at: new Date().toISOString() }).eq('id', memberId)
+    : await supabase.rpc('rsvp_party', { p_token: party.share_token, p_member: memberId, p_answer: answer });
+  if (error) throw error;
+}
