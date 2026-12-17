@@ -22,7 +22,8 @@ import { getProfile } from '../services/profile';
 import { billBalance, homeBalance } from '../services/settle';
 import { monthKey, monthLabel, moneySummary, todaySummary } from '../services/money';
 import { C, F, BRAND } from '../services/theme';
-import NightSky from '../components/NightSky';
+const BG = require('../assets/images/welcome-bg.jpg'); // the night + crowd background from the designs
+const EIGHT = require('../assets/images/eight.png');
 import FriendsRow from './FriendsRow';
 import GuestGate from './GuestGate';
 import TonightCard from './TonightCard';
@@ -34,7 +35,7 @@ const hello = () => {
   return h < 5 ? 'Up late' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
 };
 // 📣 v14: lime strip that scrolls forever at the top of Home
-const STRIP = BRAND.chant;
+const STRIP = 'PLAN ✦ PARTY ✦ SPLIT ✦ REPEAT ✦ '; // as in the final designs
 function Marquee() {
   const x = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -229,11 +230,15 @@ export default function HomeScreen({ onNewBill, onOpenBill, onFriends, onNotific
     ? `${new Date().toLocaleDateString('en-IN', { weekday: 'short' }).toUpperCase()} · NIGHT STARTS IN ${Math.max(1, Math.round((soon - new Date()) / 36e5))}H`
     : clock;
 
+  const day = new Date().toLocaleDateString('en-IN', { weekday: 'short' });
+  const greetWhen = soon ? `${day}, night starts in ${Math.max(1, Math.round((soon - new Date()) / 36e5))}h` : `${day}, ${clock.split(' ').slice(1).join(' ').toLowerCase()}`;
+  const spaceHue = (p) => (p.kind === 'house' ? C.lime : /cafe|coffee|brunch|dinner/i.test(`${p.kind} ${p.title}`) ? C.cyan : p.kind === 'night' || p.kind === 'club' ? C.violet : C.pink);
+
   const TILES = [
-    { key: 'house', emoji: '🏠', title: 'House\nParty', sub: 'Host parties, movie nights & private hangouts', bg: C.lime, badge: nextHouse ? `${goingOf(nextHouse)} going` : null, go: () => onPlan && onPlan('house') },
-    { key: 'night', emoji: '🌙', title: 'Plan a\nNight', sub: 'Events, DJ nights & things to do', bg: C.violet, badge: nextNight ? `${goingOf(nextNight)} in` : null, go: () => onPullUp && onPullUp(null) },
-    { key: 'split', emoji: '🧾', title: 'Split\nBills', sub: 'Scan bills and pay only your share', bg: C.pink, badge: openCount ? `${openCount} due` : null, go: onBills || onNewBill },
-    { key: 'table', emoji: '🍽️', title: 'Book\nTable', sub: 'Discover spots and reserve your table', bg: C.cyan, badge: null, go: onBookTable },
+    { key: 'house', emoji: '🏠', title: 'House\nParty', sub: 'Host at home', bg: C.lime, badge: nextHouse ? `${goingOf(nextHouse)} going` : null, go: () => onPlan && onPlan('house') },
+    { key: 'night', emoji: '🌙', title: 'Plan a\nNight', sub: 'Go out with squad', bg: C.violet, badge: nextNight ? `${goingOf(nextNight)} in` : null, go: () => onPullUp && onPullUp(null) },
+    { key: 'split', emoji: '🧾', title: 'Split\nBills', sub: 'Pay only what you had', bg: C.pink, badge: openCount ? `${openCount} due` : null, go: onBills || onNewBill },
+    { key: 'table', emoji: '🍽️', title: 'Book\nTable', sub: 'Reserve a spot', bg: C.cyan, badge: null, go: onBookTable },
   ];
 
   const header = billsMode ? (
@@ -306,8 +311,14 @@ export default function HomeScreen({ onNewBill, onOpenBill, onFriends, onNotific
   ) : (
     <View>
       <Marquee />
+      {/* 🎨 Page 6 of the final designs: logo · streak · bell · avatar, then the big question */}
       <View style={styles.header}>
-        <Text style={[styles.clock, { flex: 1, fontSize: 11, lineHeight: 15, marginRight: 8 }]} numberOfLines={2}>{topLine}</Text>
+        <View style={styles.logoRow} accessibilityLabel={BRAND.name}>
+          <Text style={styles.logoText}>W</Text>
+          <Image source={EIGHT} style={styles.logoEight} />
+          <Text style={styles.logoText}>UP</Text>
+        </View>
+        <View style={{ flex: 1 }} />
         {streak > 0 ? (
           <View style={styles.streak}>
             <Text style={styles.streakText}>🔥 {streak}</Text>
@@ -330,39 +341,12 @@ export default function HomeScreen({ onNewBill, onOpenBill, onFriends, onNotific
         ) : null}
       </View>
 
-      {name ? <Text style={styles.hello}>{hello()}, {name} 👋</Text> : null}
       <Text style={styles.title}>What's the vibe 🔥{'\n'}tonight?</Text>
+      <Text style={styles.hello} numberOfLines={1}>
+        {hello()}{name ? `, ${name}` : ''} 👋 · {greetWhen}
+      </Text>
 
-      {/* 🗂️ Your Spaces */}
-      {spaces.length ? (
-        <View style={{ marginTop: 18 }}>
-          <View style={styles.sectionRow}>
-            <Text style={styles.kicker}>YOUR SPACES</Text>
-            {onRooms ? (
-              <TouchableOpacity onPress={onRooms} hitSlop={8}>
-                <Text style={styles.seeAll}>SEE ALL</Text>
-              </TouchableOpacity>
-            ) : null}
-          </View>
-          {spaces.map((p) => (
-            <TouchableOpacity key={p.id} style={styles.space} onPress={() => onOpenPlan && onOpenPlan(p.id)} activeOpacity={0.85}>
-              <View style={[styles.spaceIcon, { backgroundColor: (kindOf(p.kind).color || C.violet) + '33' }]}>
-                <Text style={styles.spaceEmoji}>{kindOf(p.kind).emoji}</Text>
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.spaceName} numberOfLines={1}>{p.title}</Text>
-                <Text style={styles.spaceLine} numberOfLines={1}>{nextLine(p)}</Text>
-              </View>
-              {chatNew[p.id] ? (
-                <View style={styles.unread}><Text style={styles.unreadText}>💬 {chatNew[p.id] > 9 ? '9+' : chatNew[p.id]} new</Text></View>
-              ) : planBucket(p) === 'live' ? <View style={styles.liveDot} /> : <Text style={styles.spaceGo}>›</Text>}
-            </TouchableOpacity>
-          ))}
-        </View>
-      ) : null}
-
-      {/* 🟨 The four things you do here (new people get one clear "start here") */}
-      {!spaces.length ? <Text style={[styles.kicker, { marginTop: 18 }]}>👇 START HERE · PICK ONE</Text> : null}
+      {/* 🟨 The four things you do here */}
       <View style={styles.tiles}>
         {TILES.map((x) => (
           <TouchableOpacity key={x.key} style={[styles.tile, { backgroundColor: x.bg }]} onPress={x.go} activeOpacity={0.85}>
@@ -376,19 +360,15 @@ export default function HomeScreen({ onNewBill, onOpenBill, onFriends, onNotific
             </View>
             <View>
               <Text style={styles.tileTitle}>{x.title}</Text>
-              <Text style={styles.tileSub}>{x.sub}</Text>
+              <Text style={styles.tileSub} numberOfLines={1}>{x.sub}</Text>
             </View>
           </TouchableOpacity>
         ))}
       </View>
 
-      {/* 👛 Tonight's budget → money tracker (hidden for brand-new people: nothing to show yet) */}
-      {hasBudget || t.today > 0 || spaces.length ? (
+      {/* 👛 Tonight's budget → money tracker */}
       <TouchableOpacity style={styles.budget} onPress={onMoney} activeOpacity={0.85} disabled={!onMoney}>
-        <View style={styles.budgetTop}>
-          <Text style={styles.budgetKicker}>💳 TONIGHT'S BUDGET</Text>
-          <Text style={styles.budgetDay}>DAY {new Date().getDate()}</Text>
-        </View>
+        <Text style={styles.budgetKicker}>Tonight's budget · Day {new Date().getDate()}</Text>
         {hasBudget ? (
           <>
             <View style={styles.budgetRow}>
@@ -396,7 +376,7 @@ export default function HomeScreen({ onNewBill, onOpenBill, onFriends, onNotific
               <Text style={styles.budgetLeft}>{t.left < 0 ? 'over' : 'left'} · {inr(t.today)} spent</Text>
             </View>
             <View style={styles.budgetTrack}>
-              <View style={[styles.budgetFill, { width: `${t.allowance ? Math.max(3, Math.min(100, Math.round((t.today / t.allowance) * 100))) : 3}%` }, t.left < 0 && { backgroundColor: C.red }]} />
+              <View style={[styles.budgetFill, { width: `${t.allowance ? Math.max(6, Math.min(100, Math.round((t.today / t.allowance) * 100))) : 6}%` }, t.left < 0 && { backgroundColor: C.red }]} />
             </View>
           </>
         ) : (
@@ -406,6 +386,33 @@ export default function HomeScreen({ onNewBill, onOpenBill, onFriends, onNotific
           </View>
         )}
       </TouchableOpacity>
+
+      {/* 🗂️ Your Spaces */}
+      {spaces.length ? (
+        <View>
+          <View style={styles.homeSection}>
+            <Text style={styles.homeSectionText}>Your spaces</Text>
+            {onRooms ? (
+              <TouchableOpacity onPress={onRooms} hitSlop={8}>
+                <Text style={styles.seeAll}>See all</Text>
+              </TouchableOpacity>
+            ) : null}
+          </View>
+          {spaces.map((p) => (
+            <TouchableOpacity key={p.id} style={styles.space} onPress={() => onOpenPlan && onOpenPlan(p.id)} activeOpacity={0.85}>
+              <View style={[styles.spaceIcon, { backgroundColor: spaceHue(p) }]}>
+                <Text style={styles.spaceEmoji}>{kindOf(p.kind).emoji}</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.spaceName} numberOfLines={1}>{p.title}</Text>
+                <Text style={styles.spaceLine} numberOfLines={1}>{nextLine(p)}</Text>
+              </View>
+              {chatNew[p.id] ? (
+                <View style={styles.unread}><Text style={styles.unreadText}>{chatNew[p.id] > 9 ? '9+' : chatNew[p.id]}</Text></View>
+              ) : planBucket(p) === 'live' ? <View style={styles.liveDot} /> : <Text style={styles.spaceGo}>›</Text>}
+            </TouchableOpacity>
+          ))}
+        </View>
       ) : null}
 
       {guest ? <GuestGate small onSave={onSaveAccount} /> : null}
@@ -428,7 +435,7 @@ export default function HomeScreen({ onNewBill, onOpenBill, onFriends, onNotific
 
   return (
     <View style={styles.container}>
-      <NightSky height={300} />
+      <Image source={BG} style={styles.bgImg} resizeMode="cover" />
       {pop ? (
         <EventPopup
           visible
@@ -463,31 +470,38 @@ export default function HomeScreen({ onNewBill, onOpenBill, onFriends, onNotific
 
 const styles = StyleSheet.create({
   // 🌙 Home (Spaces pipeline)
-  streak: { backgroundColor: C.violet, borderRadius: 16, paddingVertical: 6, paddingHorizontal: 12, marginRight: 8, borderRightWidth: 2, borderBottomWidth: 3, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
-  streakText: { color: C.onLime, fontSize: 14, fontWeight: '900' },
-  avatar: { backgroundColor: C.lime, marginLeft: 8 },
-  avatarText: { fontFamily: F.display, color: C.onLime, fontSize: 16 },
+  // sizes measured from the final design (page 6) at 390 x 844
+  bgImg: { position: 'absolute', top: 0, left: 0, right: 0, height: 844 },
+  logoRow: { flexDirection: 'row', alignItems: 'center' },
+  logoText: { color: C.text, fontSize: 30, fontWeight: '800', fontStyle: 'italic', transform: [{ skewX: '-10deg' }] },
+  logoEight: { width: 30, height: 36, marginHorizontal: -1 },
+  streak: { height: 38, minWidth: 52, borderRadius: 19, backgroundColor: C.violet, paddingHorizontal: 12, alignItems: 'center', justifyContent: 'center', marginRight: 10 },
+  streakText: { color: C.onLime, fontSize: 14, fontWeight: '800' },
+  avatar: { backgroundColor: C.lime, borderWidth: 0, marginLeft: 10 },
+  avatarText: { color: C.onLime, fontSize: 15, fontWeight: '800' },
+  homeSection: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 4, marginBottom: 10 },
+  homeSectionText: { color: C.text, fontSize: 13, fontWeight: '700' },
   kicker: { fontFamily: F.pixel, color: C.sub, fontSize: 11 },
-  seeAll: { fontFamily: F.pixel, color: C.lime, fontSize: 11 },
-  space: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderRadius: 20, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: C.border },
-  spaceIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
-  spaceEmoji: { fontSize: 22 },
-  spaceName: { color: C.text, fontSize: 16, fontWeight: '800' },
-  spaceLine: { color: C.sub, fontSize: 13, marginTop: 2 },
+  seeAll: { color: C.lime, fontSize: 12.5, fontWeight: '700' },
+  space: { flexDirection: 'row', alignItems: 'center', height: 53, backgroundColor: 'rgba(31,15,54,0.92)', borderRadius: 27, paddingHorizontal: 10, marginBottom: 10, borderWidth: 1, borderColor: C.border },
+  spaceIcon: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  spaceEmoji: { fontSize: 17 },
+  spaceName: { color: C.text, fontSize: 13, fontWeight: '700' },
+  spaceLine: { color: C.sub, fontSize: 11, marginTop: 1 },
   spaceGo: { color: C.faint, fontSize: 24, marginLeft: 8 },
-  unread: { backgroundColor: C.lime, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 },
-  unreadText: { color: C.onLime, fontSize: 11, fontWeight: '900' },
+  unread: { backgroundColor: C.pink, minWidth: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 6, marginRight: 4 },
+  unreadText: { color: C.onLime, fontSize: 11, fontWeight: '800' },
   liveDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: C.lime, marginLeft: 8 },
-  tiles: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginTop: 14 },
-  tile: { width: '48.5%', minHeight: 150, borderRadius: 28, padding: 16, marginBottom: 10, justifyContent: 'space-between', borderRightWidth: 3, borderBottomWidth: 5, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginTop: 12 },
+  tile: { width: '48.2%', height: 131, borderRadius: 22, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 13, marginBottom: 13, justifyContent: 'space-between' },
   tileTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
-  tileEmoji: { fontSize: 36 },
-  tileBadge: { backgroundColor: C.onLime, borderRadius: 10, paddingVertical: 3, paddingHorizontal: 8 },
-  tileBadgeText: { fontFamily: F.pixel, color: '#fff', fontSize: 11 },
-  tileTitle: { fontFamily: F.display, color: C.onLime, fontSize: 21, lineHeight: 24, marginTop: 10 },
-  tileSub: { color: C.onLime, fontSize: 12, fontWeight: '700', opacity: 0.7, marginTop: 4 },
+  tileEmoji: { fontSize: 28, lineHeight: 34 },
+  tileBadge: { backgroundColor: C.onLime, borderRadius: 11, height: 22, justifyContent: 'center', paddingHorizontal: 9 },
+  tileBadgeText: { color: '#fff', fontSize: 11, fontWeight: '700' },
+  tileTitle: { color: C.onLime, fontSize: 19.5, lineHeight: 21, fontWeight: '800' },
+  tileSub: { color: C.onLime, fontSize: 11, fontWeight: '600', marginTop: 6 },
   budgetDay: { fontFamily: F.pixel, color: C.sub, fontSize: 11 },
-  budgetLeft: { color: C.sub, fontSize: 14, fontWeight: '700' },
+  budgetLeft: { color: C.sub, fontSize: 11.5, marginBottom: 6 },
   setLimit: { color: C.lime, fontSize: 15, fontWeight: '800' },
   backLink: { color: C.lime, fontSize: 16, fontWeight: '600', marginBottom: 10 },
   pageTitle: { fontFamily: F.display, color: C.text, fontSize: 36 },
@@ -497,18 +511,18 @@ const styles = StyleSheet.create({
   scanSub: { color: C.onLime, fontSize: 13, fontWeight: '700', opacity: 0.75, marginTop: 2 },
   scanGo: { fontFamily: F.display, color: C.onLime, fontSize: 28, marginLeft: 8 },
   container: { flex: 1, backgroundColor: C.bg },
-  list: { paddingTop: 60, paddingHorizontal: 20, paddingBottom: 24 },
-  header: { flexDirection: 'row', alignItems: 'center', marginBottom: 18 },
-  hello: { color: C.sub, fontSize: 15, fontWeight: '600', marginTop: 2, marginBottom: 4 },
+  list: { paddingTop: 60, paddingHorizontal: 22, paddingBottom: 24 },
+  header: { flexDirection: 'row', alignItems: 'center', marginBottom: 14 },
+  hello: { color: C.sub, fontSize: 11.5, marginTop: 10, marginBottom: 6 },
   vibe: { borderRadius: 16, paddingVertical: 12, paddingHorizontal: 14, marginRight: 8, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   vibeText: { color: C.onLime, fontSize: 14, fontWeight: '900' },
   quick: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginTop: 14, marginBottom: 6 },
   qBtn: { width: '48.5%', minHeight: 118, borderRadius: 20, padding: 16, marginBottom: 10, justifyContent: 'space-between', borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   qEmoji: { fontSize: 34 },
   qLabel: { fontFamily: F.display, color: C.onLime, fontSize: 19, lineHeight: 22, marginTop: 8 },
-  title: { fontFamily: F.display, fontSize: 30, lineHeight: 36, color: C.text, marginTop: 2 },
-  strip: { marginHorizontal: -20, marginTop: -14, marginBottom: 16, backgroundColor: C.lime, paddingVertical: 7, overflow: 'hidden', transform: [{ rotate: '-2deg' }] },
-  stripText: { fontFamily: F.display, color: C.onLime, fontSize: 13, letterSpacing: 0.5, width: 2400, flexWrap: 'nowrap' },
+  title: { fontSize: 29, lineHeight: 33, color: C.text, fontWeight: '800', marginTop: 2 },
+  strip: { marginHorizontal: -30, marginTop: -40, marginBottom: 24, backgroundColor: C.lime, paddingVertical: 7, overflow: 'hidden', transform: [{ rotate: '-2.5deg' }] },
+  stripText: { fontFamily: F.display, color: C.onLime, fontSize: 13, width: 2400, flexWrap: 'nowrap' },
   clock: { fontFamily: F.pixel, color: C.sub, fontSize: 13 },
   outPill: { alignSelf: 'flex-start', backgroundColor: C.lime, borderRadius: 14, paddingVertical: 5, paddingHorizontal: 12, marginTop: 6, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   outText: { color: C.onLime, fontSize: 13, fontWeight: '900' },
@@ -519,20 +533,20 @@ const styles = StyleSheet.create({
   evSoldText: { fontFamily: F.pixel, color: C.pink, fontSize: 11 },
   evTitle: { color: C.text, fontSize: 15, fontWeight: '800', marginTop: 6 },
   evMeta: { color: C.faint, fontSize: 11, marginTop: 1 },
-  budget: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 20, padding: 18, marginTop: 4, marginBottom: 14 },
+  budget: { backgroundColor: 'rgba(31,15,54,0.92)', borderWidth: 1, borderColor: C.border, borderRadius: 20, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 14, marginTop: 0, marginBottom: 14 },
   budgetTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  budgetKicker: { fontFamily: F.pixel, color: C.sub, fontSize: 11 },
+  budgetKicker: { color: C.sub, fontSize: 11.5 },
   dayPill: { backgroundColor: C.cardHi, borderRadius: 10, paddingVertical: 3, paddingHorizontal: 8 },
   dayText: { fontFamily: F.pixel, color: C.text, fontSize: 11 },
-  budgetRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: 8 },
-  budgetBig: { fontFamily: F.display, color: C.lime, fontSize: 34 },
+  budgetRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: 4 },
+  budgetBig: { color: C.lime, fontSize: 28, fontWeight: '800' },
   spentLabel: { fontFamily: F.pixel, color: C.faint, fontSize: 11 },
   spent: { fontFamily: F.bold, color: C.pink, fontSize: 17, marginTop: 2 },
   setBudget: { color: C.lime, fontSize: 14, fontWeight: '800', marginBottom: 6 },
-  budgetTrack: { height: 8, borderRadius: 4, backgroundColor: C.cardHi, overflow: 'hidden', marginTop: 12 },
+  budgetTrack: { height: 7, borderRadius: 4, backgroundColor: C.cardHi, overflow: 'hidden', marginTop: 8 },
   budgetFill: { height: '100%', borderRadius: 4, backgroundColor: C.lime },
-  bell: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.card, borderWidth: 1, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
-  bellIcon: { fontSize: 20 },
+  bell: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#2A1946', alignItems: 'center', justifyContent: 'center' },
+  bellIcon: { fontSize: 18 },
   menuBtn: { marginRight: 8, backgroundColor: C.lime, borderColor: C.lime },
   bar: { width: 20, height: 3, borderRadius: 2, backgroundColor: C.onLime },
   bellBadge: { position: 'absolute', top: -3, right: -3, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: C.red, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4, borderWidth: 2, borderColor: C.bg },

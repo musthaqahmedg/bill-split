@@ -30,10 +30,28 @@ const stubs = {
     // 🌙 nightly check: fake phone notifications, only for push.js / spendCheck.js
     b.onResolve({ filter: /^expo-notifications$|^expo-device$|^expo-constants$|\/notifications$|\/track$|\/supabaseClient$/ }, (a) => (/(push|spendCheck)\.js$/.test(a.importer) ? { path: 'n:' + a.path, namespace: 'stub' } : undefined));
     b.onResolve({ filter: /^expo-image-picker$|\/photos$|\/supabaseClient$/ }, (a) => (/(QuickAdd|paymentShot)\.js$/.test(a.importer) ? { path: a.path, namespace: 'stub' } : undefined));
+    // 🌙 Home (Tonight): fake data from window.__home
+    b.onResolve({ filter: /services\/(expenses|safety|friends|active|supabaseClient|events|budget|bills|parties|chat|profile|notifications)$|components\/Tour$|\/(EventPopup|PullUpScreen|FriendsRow|GuestGate|TonightCard)$/ }, (a) => (/HomeScreen\.js$/.test(a.importer) ? { path: 'home:' + a.path, namespace: 'stub' } : undefined));
     b.onResolve({ filter: /^expo-haptics$|services\/profile$|supabaseBrowser$|services\/bills$|services\/pockets$|services\/upi$|^expo-sharing$|^react-native-view-shot$|^qrcode$|services\/expenses$|services\/budgetWarn$|\/SafeGradient$|^expo-linking$|^expo-web-browser$|^react-native-safe-area-context$/ }, (a) => ({ path: a.path, namespace: 'stub' }));
     b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({
       loader: 'js',
-      contents: a.path.startsWith('me:') && a.path.endsWith('/bills') ? 'export const listBills=async()=>[];export const listBillsDetailed=async()=>[];'
+      contents: a.path.startsWith('home:') ? ({
+        expenses: 'export const listExpenses=async()=>[];',
+        safety: 'export const getNights=async()=>[];export const stats=()=>({current:(window.__home||{}).streak||0});',
+        friends: 'export const myFriends=async()=>[];',
+        active: 'export const activeLabel=()=>null;',
+        supabaseClient: 'export const supabase={auth:{getUser:async()=>({data:{user:{id:"u1"}}})}};',
+        events: 'export const eventKm=()=>0;export const eventsNear=async()=>[];export const eventsToPop=async()=>[];export const eventWhen=()=>"";export const getEvent=async()=>null;export const markSeen=()=>{};export const remindLater=()=>{};',
+        budget: 'export const getBudgets=async()=>((window.__home||{}).budgets||{});',
+        bills: 'export const listBills=async()=>((window.__home||{}).bills||[]);',
+        parties: 'export const listParties=async()=>((window.__home||{}).parties||[]);',
+        chat: 'export const unreadPerSpace=async()=>((window.__home||{}).unread||{});',
+        profile: 'export const getProfile=async()=>({name:(window.__home||{}).name||""});',
+        notifications: 'export const useUnread=()=>[0];',
+        Tour: 'export const tourDone=async()=>true;',
+        PullUpScreen: 'export const VIBES=[];',
+      }[a.path.split('/').pop()] || 'export default function X(){return null;}')
+      : a.path.startsWith('me:') && a.path.endsWith('/bills') ? 'export const listBills=async()=>[];export const listBillsDetailed=async()=>[];'
       : a.path.startsWith('me:') && a.path.endsWith('/expenses') ? 'export const listExpenses=async()=>window.__meExpenses||[];export const removeExpense=async()=>{};export const addExpense=async(e)=>{window.__expenses.push(e);};'
       : a.path.startsWith('me:') && a.path.endsWith('/groupExpenses') ? 'export const myGroupMoney=async()=>({spends:[],groups:[]});'
       : a.path.startsWith('me:') && a.path.endsWith('/budget') ? 'export const getBudgets=async()=>({});export const saveBudget=async()=>{};export const setBudgetWarn=async()=>{};'
@@ -79,7 +97,7 @@ const stubs = {
 const soraDir = join(mobile, 'node_modules/@expo-google-fonts/sora');
 const SORA_CSS = ['300Light', '400Regular', '500Medium', '600SemiBold', '700Bold', '800ExtraBold']
   .map((w) => `@font-face{font-family:'Sora_${w}';src:url('${pathToFileURL(join(soraDir, w, 'Sora_' + w + '.ttf')).href}');}`).join('');
-const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', welcome: 'welcome.harness.jsx', landing: 'landing.harness.tsx', login: 'login.harness.jsx' };
+const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', welcome: 'welcome.harness.jsx', landing: 'landing.harness.tsx', login: 'login.harness.jsx', home: 'home.harness.jsx' };
 for (const name of Object.keys(ENTRY)) {
   const entry = join(here, ENTRY[name]);
   await esbuild.build({
