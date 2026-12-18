@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   inputGap: { marginTop: 8 },
   addBtn: { backgroundColor: C.lime, borderRadius: 14, paddingVertical: 12, alignItems: 'center', marginTop: 10 },
   off: { backgroundColor: C.disabled },
-  addText: { fontFamily: F.display, color: C.onLime, fontSize: 14 },
+  addText: { fontFamily: F.display, color: C.onLime, fontSize: 15 },
   box: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 18, paddingHorizontal: 12 },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 11 },
   line: { borderTopWidth: 1, borderTopColor: C.border },
@@ -120,6 +120,6 @@ const styles = StyleSheet.create({
   vote: { borderWidth: 1, borderColor: C.lime, borderRadius: 14, paddingVertical: 7, paddingHorizontal: 10, marginLeft: 8 },
   voteOn: { backgroundColor: C.lime },
   voteText: { color: C.lime, fontSize: 13, fontWeight: '900' },
-  empty: { color: C.sub, fontSize: 14, lineHeight: 20 },
+  empty: { color: C.sub, fontSize: 15, lineHeight: 20 },
   hint: { color: C.faint, fontSize: 13, marginTop: 8 },
 });

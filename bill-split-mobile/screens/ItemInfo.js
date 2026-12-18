@@ -43,9 +43,9 @@ const styles = StyleSheet.create({
   tagAlcohol: { backgroundColor: C.amberBg },
   tagSoft: { backgroundColor: C.greenBg },
   tagFood: { backgroundColor: C.cardHi },
-  tagText: { fontSize: 14, fontWeight: '700', color: C.text },
+  tagText: { fontSize: 15, fontWeight: '700', color: C.text },
   about: { fontSize: 16, color: C.sub, lineHeight: 22 },
-  note: { fontSize: 12, color: C.faint, marginTop: 14 },
+  note: { fontSize: 13, color: C.faint, marginTop: 14 },
   btn: { backgroundColor: C.accent, padding: 14, borderRadius: 14, alignItems: 'center', marginTop: 18 },
   btnText: { color: '#fff', fontSize: 16, fontWeight: '800' },
 });

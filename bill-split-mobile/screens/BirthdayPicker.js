@@ -83,9 +83,9 @@ export default function BirthdayPicker({ visible, onClose, onSaved, initial, req
 const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: C.bg, padding: 20 },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  title: { fontFamily: F.display, color: C.text, fontSize: 19 },
+  title: { fontFamily: F.display, color: C.text, fontSize: 18 },
   link: { color: C.accentSoft, fontSize: 16, fontWeight: '600' },
-  sub: { color: C.sub, fontSize: 14, marginTop: 8, lineHeight: 20 },
+  sub: { color: C.sub, fontSize: 15, marginTop: 8, lineHeight: 20 },
   label: { color: C.faint, fontSize: 11, fontWeight: '700', letterSpacing: 0.8, marginTop: 20, marginBottom: 8 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   month: { width: '22%', paddingVertical: 11, borderRadius: 12, alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.06)' },

@@ -168,7 +168,7 @@ export default function TabBar({ current, onTab, onPlan, onBill }) {
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', backgroundColor: '#120624', borderTopWidth: 1, borderTopColor: '#4B1E8A', paddingTop: 10 }, // as in the final designs
   slot: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  icon: { fontSize: 21, lineHeight: 26 },
+  icon: { fontSize: 22, lineHeight: 26 },
   iconOff: { opacity: 0.45 },
   label: { color: C.sub, fontSize: 11, fontWeight: '700', marginTop: 4 },
   liveDot: { position: 'absolute', top: 6, right: '30%', width: 9, height: 9, borderRadius: 5, backgroundColor: C.lime, shadowColor: C.lime, shadowOpacity: 0.9, shadowRadius: 6, shadowOffset: { width: 0, height: 0 }, elevation: 4 },
@@ -181,8 +181,8 @@ const styles = StyleSheet.create({
   handle: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: C.border, marginBottom: 14 },
   sheetTitle: { fontFamily: F.bold, color: C.text, fontSize: 18, marginBottom: 12 },
   option: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.cardHi, borderRadius: 16, padding: 14, marginBottom: 10 },
-  optEmoji: { fontSize: 26, marginRight: 12 },
+  optEmoji: { fontSize: 28, marginRight: 12 },
   optTitle: { color: C.text, fontSize: 16, fontWeight: '700' },
   optSub: { color: C.sub, fontSize: 13, marginTop: 2 },
-  chev: { color: C.faint, fontSize: 24, marginLeft: 8 },
+  chev: { color: C.faint, fontSize: 22, marginLeft: 8 },
 });

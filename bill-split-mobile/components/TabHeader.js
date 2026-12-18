@@ -27,5 +27,5 @@ const styles = StyleSheet.create({
   title: { color: C.text, fontSize: 22, fontWeight: '800' },
   sub: { color: C.sub, fontSize: 11, marginTop: 1 },
   avatar: { width: 36, height: 36, borderRadius: 18, backgroundColor: C.lime, alignItems: 'center', justifyContent: 'center' },
-  avatarText: { color: C.onLime, fontSize: 14, fontWeight: '800' },
+  avatarText: { color: C.onLime, fontSize: 15, fontWeight: '800' },
 });

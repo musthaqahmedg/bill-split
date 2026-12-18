@@ -22,9 +22,9 @@ export default function LockScreen({ onUnlock, onUseAnother }) {
 const styles = StyleSheet.create({
   container: { flex: 1, padding: 24, justifyContent: 'center', backgroundColor: C.bg },
   logo: { fontSize: 56, textAlign: 'center' },
-  title: { fontFamily: F.display, fontSize: 30, textAlign: 'center', color: C.text, marginTop: 8 },
+  title: { fontFamily: F.display, fontSize: 28, textAlign: 'center', color: C.text, marginTop: 8 },
   subtitle: { fontSize: 16, color: C.accentSoft, marginTop: 6, marginBottom: 40, textAlign: 'center' },
   button: { backgroundColor: C.accent, padding: 16, borderRadius: 14, alignItems: 'center' },
-  buttonText: { color: '#fff', fontSize: 17, fontWeight: '800' },
+  buttonText: { color: '#fff', fontSize: 18, fontWeight: '800' },
   link: { color: C.accentSoft, textAlign: 'center', marginTop: 18, fontSize: 15 },
 });

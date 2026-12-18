@@ -86,7 +86,7 @@ const styles = StyleSheet.create({
   sheet: { backgroundColor: C.card, borderTopLeftRadius: 28, borderTopRightRadius: 28, padding: 22, paddingBottom: 40, alignItems: 'center' },
   handle: { width: 40, height: 4, borderRadius: 2, backgroundColor: C.border, marginBottom: 14 },
   kicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11, letterSpacing: 2 },
-  title: { fontFamily: F.display, color: C.text, fontSize: 24, textAlign: 'center', marginTop: 6 },
+  title: { fontFamily: F.display, color: C.text, fontSize: 22, textAlign: 'center', marginTop: 6 },
   qrBox: { backgroundColor: '#FFFFFF', borderRadius: 24, padding: 16, marginTop: 16, borderWidth: 4, borderColor: C.lime },
   steps: { color: C.text, fontSize: 15, fontWeight: '800', textAlign: 'center', marginTop: 16 },
   sub: { color: C.sub, fontSize: 13, textAlign: 'center', marginTop: 6 },

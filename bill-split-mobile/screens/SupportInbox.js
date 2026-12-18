@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1, marginLeft: 12 },
   line1: { flexDirection: 'row', justifyContent: 'space-between' },
   name: { color: C.text, fontSize: 15, fontWeight: '600', flex: 1 },
-  ago: { color: C.faint, fontSize: 12, marginLeft: 8 },
+  ago: { color: C.faint, fontSize: 13, marginLeft: 8 },
   last: { color: C.faint, fontSize: 13, marginTop: 2 },
   lastNew: { color: C.text, fontWeight: '500' },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: C.accentSoft, marginLeft: 8 },

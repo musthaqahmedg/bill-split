@@ -88,9 +88,9 @@ const styles = StyleSheet.create({
   chip: { flex: 1, borderWidth: 1, borderColor: C.border, borderRadius: 14, paddingVertical: 10, alignItems: 'center', marginRight: 8 },
   yes: { backgroundColor: C.lime, borderColor: C.lime },
   no: { backgroundColor: C.pink, borderColor: C.pink },
-  chipText: { color: C.text, fontSize: 14, fontWeight: '800' },
+  chipText: { color: C.text, fontSize: 15, fontWeight: '800' },
   note: { backgroundColor: C.bg, borderWidth: 1, borderColor: C.border, borderRadius: 14, padding: 12, color: C.text, fontSize: 15, marginTop: 14, minHeight: 60 },
   send: { backgroundColor: C.lime, borderRadius: 18, paddingVertical: 15, alignItems: 'center', marginTop: 14, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   sendText: { color: C.onLime, fontSize: 15, fontWeight: '900' },
-  skip: { color: C.sub, fontSize: 14, textAlign: 'center', marginTop: 12 },
+  skip: { color: C.sub, fontSize: 15, textAlign: 'center', marginTop: 12 },
 });

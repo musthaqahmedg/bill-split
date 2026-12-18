@@ -53,8 +53,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
   rowEmoji: { fontSize: 22, width: 34 },
   rowText: { color: C.text, fontSize: 15, fontWeight: '700', flex: 1 },
-  note: { color: C.sub, fontSize: 12, lineHeight: 17, marginTop: 6 },
+  note: { color: C.sub, fontSize: 13, lineHeight: 17, marginTop: 6 },
   allow: { backgroundColor: C.lime, borderRadius: 18, paddingVertical: 16, alignItems: 'center', marginTop: 18, ...STICK },
   allowText: { color: C.onLime, fontSize: 16, fontWeight: '900' },
-  later: { color: C.sub, fontSize: 14, textAlign: 'center', marginTop: 14 },
+  later: { color: C.sub, fontSize: 15, textAlign: 'center', marginTop: 14 },
 });

@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
   back: { color: C.accentSoft, fontSize: 16, width: 50 },
   head: { alignItems: 'center' },
   title: { color: C.text, fontSize: 16, fontWeight: '700' },
-  sub: { color: C.faint, fontSize: 12, marginTop: 2 },
+  sub: { color: C.faint, fontSize: 13, marginTop: 2 },
   list: { padding: 14, paddingBottom: 20 },
   bubble: { maxWidth: '82%', borderRadius: 18, paddingVertical: 9, paddingHorizontal: 13, marginBottom: 8 },
   theirs: { alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.08)', borderBottomLeftRadius: 6 },

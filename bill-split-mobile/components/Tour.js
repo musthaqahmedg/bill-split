@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 18 },
   skip: { color: C.sub, fontSize: 15, fontWeight: '700' },
   next: { backgroundColor: C.lime, borderRadius: 16, paddingVertical: 12, paddingHorizontal: 20 },
-  nextText: { color: C.onLime, fontSize: 14, fontWeight: '900' },
+  nextText: { color: C.onLime, fontSize: 15, fontWeight: '900' },
   dots: { flexDirection: 'row', justifyContent: 'center', marginTop: 14 },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: C.border, marginHorizontal: 3 },
   dotOn: { width: 18, backgroundColor: C.lime },

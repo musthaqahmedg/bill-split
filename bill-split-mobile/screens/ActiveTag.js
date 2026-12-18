@@ -24,7 +24,7 @@ const styles = StyleSheet.create({
   dot: { width: 8, height: 8, borderRadius: 4, marginRight: 5 },
   on: { backgroundColor: C.green },
   off: { backgroundColor: 'rgba(255,255,255,0.3)' },
-  text: { color: C.faint, fontSize: 12 },
+  text: { color: C.faint, fontSize: 13 },
   textOn: { color: C.green, fontWeight: '600' },
   badge: { position: 'absolute', right: -1, bottom: -1, width: 11, height: 11, borderRadius: 6, backgroundColor: C.green, borderWidth: 2, borderColor: C.bg },
 });

@@ -145,7 +145,7 @@ export default function IntroStory({ onDone }) {
 const styles = StyleSheet.create({
   page: { flex: 1, justifyContent: 'center', alignItems: 'center', overflow: 'hidden' },
   letsGo: { fontFamily: F.display, color: '#FFFFFF', fontSize: 72, lineHeight: 80 },
-  skip: { position: 'absolute', bottom: 46, width: '100%', textAlign: 'center', fontFamily: F.pixel, color: 'rgba(255,255,255,0.5)', fontSize: 10, letterSpacing: 2 },
+  skip: { position: 'absolute', bottom: 46, width: '100%', textAlign: 'center', fontFamily: F.pixel, color: 'rgba(255,255,255,0.5)', fontSize: 11, letterSpacing: 2 },
   strip: { position: 'absolute', top: 90, left: -40, backgroundColor: LIME, paddingVertical: 8, transform: [{ rotate: '-4deg' }], overflow: 'hidden' },
   stripText: { fontFamily: F.display, color: '#08070B', fontSize: 22, letterSpacing: 1 },
   big: { fontFamily: F.display, lineHeight: undefined, letterSpacing: -2 },

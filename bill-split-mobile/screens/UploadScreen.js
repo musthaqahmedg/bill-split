@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
   itemPrice: { fontSize: 16, fontWeight: '700', color: C.sub },
   totalRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 14 },
   totalLabel: { fontSize: 16, fontWeight: '800', color: C.text },
-  totalValue: { fontFamily: F.bold, fontSize: 17, color: C.lime },
+  totalValue: { fontFamily: F.bold, fontSize: 18, color: C.lime },
   button: { backgroundColor: C.lime, padding: 16, borderRadius: 18, alignItems: 'center', marginBottom: 10, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   buttonText: { color: C.onLime, fontSize: 15, fontWeight: '900', letterSpacing: 0.5 },
   wait: { color: C.faint, fontSize: 13, textAlign: 'center', marginBottom: 10 },

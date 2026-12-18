@@ -106,7 +106,7 @@ export default function VenueMenu({ place }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  place: { color: C.sub, fontSize: 14, fontWeight: '600', marginTop: 12 },
+  place: { color: C.sub, fontSize: 15, fontWeight: '600', marginTop: 12 },
   chips: { flexDirection: 'row', marginTop: 10 },
   chip: { borderRadius: 14, paddingVertical: 7, paddingHorizontal: 12, marginRight: 8, backgroundColor: 'rgba(255,255,255,0.07)' },
   chipOn: { backgroundColor: C.accent },
@@ -115,11 +115,11 @@ const styles = StyleSheet.create({
   pad: { paddingBottom: 110 },
   mv: { marginVertical: 30 },
   empty: { alignItems: 'center', paddingVertical: 40, paddingHorizontal: 20 },
-  emptyEmoji: { fontSize: 42 },
-  emptyTitle: { color: C.text, fontSize: 17, fontWeight: '700', marginTop: 8 },
+  emptyEmoji: { fontSize: 40 },
+  emptyTitle: { color: C.text, fontSize: 18, fontWeight: '700', marginTop: 8 },
   faint: { color: C.faint, fontSize: 13, marginTop: 4, textAlign: 'center' },
   online: { marginTop: 16, backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 14, paddingVertical: 10, paddingHorizontal: 16 },
-  onlineText: { color: C.text, fontSize: 14, fontWeight: '700' },
+  onlineText: { color: C.text, fontSize: 15, fontWeight: '700' },
   section: { color: C.faint, fontSize: 11, fontWeight: '700', letterSpacing: 0.8, marginTop: 18, marginBottom: 4 },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: 'rgba(255,255,255,0.1)' },
   icon: { fontSize: 18, width: 30 },

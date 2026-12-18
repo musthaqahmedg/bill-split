@@ -175,7 +175,7 @@ export default function MemoriesScreen({ onOpenPlan, onBack }) {
           ) : tab === 'events' ? (
             <View style={styles.ticket}>
               <View style={styles.ticketPoster}>
-                {item.poster_url ? <Image source={{ uri: item.poster_url }} style={StyleSheet.absoluteFill} resizeMode="cover" /> : <Text style={{ fontSize: 30 }}>🎉</Text>}
+                {item.poster_url ? <Image source={{ uri: item.poster_url }} style={StyleSheet.absoluteFill} resizeMode="cover" /> : <Text style={{ fontSize: 28 }}>🎉</Text>}
               </View>
               <View style={{ flex: 1, padding: 12 }}>
                 <Text style={styles.ticketKicker}>{new Date(item.start_at) < new Date() ? 'WENT' : "I'M GOING"}</Text>
@@ -200,13 +200,13 @@ const styles = StyleSheet.create({
   tabs: { flexDirection: 'row', backgroundColor: C.card, borderRadius: 16, padding: 4, borderWidth: 1, borderColor: C.border, marginTop: 12, marginBottom: 12 },
   tab: { flex: 1, borderRadius: 12, paddingVertical: 9, alignItems: 'center' },
   tabOn: { backgroundColor: C.lime },
-  tabText: { color: C.sub, fontSize: 14, fontWeight: '800' },
+  tabText: { color: C.sub, fontSize: 15, fontWeight: '800' },
   photo: { width: '32%', aspectRatio: 1, borderRadius: 12, marginRight: '2%', marginBottom: 6, backgroundColor: C.card },
   ticket: { flexDirection: 'row', backgroundColor: C.card, borderRadius: 18, overflow: 'hidden', marginBottom: 10, borderWidth: 2, borderColor: C.lime, borderStyle: 'dashed' },
   ticketPoster: { width: 86, backgroundColor: '#2A1B5E', alignItems: 'center', justifyContent: 'center' },
   ticketKicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11 },
   ticketTitle: { fontFamily: F.bold, color: C.text, fontSize: 16, marginTop: 4 },
-  ticketMeta: { color: C.sub, fontSize: 12, marginTop: 4 },
+  ticketMeta: { color: C.sub, fontSize: 13, marginTop: 4 },
   page: { flex: 1, backgroundColor: C.bg },
   center: { alignItems: 'center', justifyContent: 'center' },
   pad: { paddingTop: 60, paddingHorizontal: 20, paddingBottom: 30 },
@@ -214,10 +214,10 @@ const styles = StyleSheet.create({
   stats: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 22, padding: 16, marginBottom: 14 },
   statsTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   statsKicker: { fontFamily: F.pixel, color: C.text, fontSize: 11, letterSpacing: 1.2 },
-  statsMeta: { color: C.faint, fontSize: 12, fontWeight: '700' },
+  statsMeta: { color: C.faint, fontSize: 13, fontWeight: '700' },
   statsRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 10 },
   statsBig: { fontFamily: F.display, color: C.text, fontSize: 28 },
-  statsLabel: { color: C.sub, fontSize: 12, fontWeight: '600' },
+  statsLabel: { color: C.sub, fontSize: 13, fontWeight: '600' },
   week: { flexDirection: 'row', height: 80, marginTop: 12 },
   weekCol: { flex: 1, alignItems: 'center' },
   weekTrack: { flex: 1, width: 18, justifyContent: 'flex-end' },
@@ -227,16 +227,16 @@ const styles = StyleSheet.create({
   squadNames: { color: C.text, fontWeight: '800' },
   logo: { color: C.lime, fontSize: 11, fontWeight: '900', letterSpacing: 2 },
   title: { marginTop: 14 },
-  titleItalic: { fontFamily: F.display, color: C.text, fontSize: 32 },
-  lead: { color: C.sub, fontSize: 14, marginTop: 4, marginBottom: 14 },
+  titleItalic: { fontFamily: F.display, color: C.text, fontSize: 28 },
+  lead: { color: C.sub, fontSize: 15, marginTop: 4, marginBottom: 14 },
   reel: { height: 220, borderRadius: 24, padding: 18, justifyContent: 'flex-end', overflow: 'hidden', marginBottom: 6 },
   reelEmoji: { position: 'absolute', right: 16, top: 12, fontSize: 70 },
   reelKicker: { fontFamily: F.pixel, color: C.onLime, fontSize: 11, letterSpacing: 1.5, opacity: 0.7 },
-  reelTitle: { fontFamily: F.display, color: C.onLime, fontSize: 26, marginTop: 4 },
-  meta: { color: C.onLime, opacity: 0.75, fontSize: 12, fontWeight: '700', marginTop: 4 },
+  reelTitle: { fontFamily: F.display, color: C.onLime, fontSize: 28, marginTop: 4 },
+  meta: { color: C.onLime, opacity: 0.75, fontSize: 13, fontWeight: '700', marginTop: 4 },
   play: { alignSelf: 'flex-start', backgroundColor: C.onLime, borderRadius: 14, paddingVertical: 8, paddingHorizontal: 14, marginTop: 10 },
   playText: { color: C.lime, fontSize: 13, fontWeight: '900' },
-  section: { fontFamily: F.display, color: C.text, fontSize: 17, marginTop: 16, marginBottom: 10 },
+  section: { fontFamily: F.display, color: C.text, fontSize: 18, marginTop: 16, marginBottom: 10 },
   tile: { width: '48.5%', height: 170, borderRadius: 20, padding: 12, justifyContent: 'flex-end', overflow: 'hidden', marginBottom: 10 },
   tileEmoji: { position: 'absolute', right: 10, top: 8, fontSize: 40 },
   tileTitle: { fontFamily: F.display, color: C.onLime, fontSize: 15 },

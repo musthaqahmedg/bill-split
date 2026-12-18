@@ -90,5 +90,5 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 3 },
     elevation: 6,
   },
-  icon: { fontSize: 19 },
+  icon: { fontSize: 18 },
 });

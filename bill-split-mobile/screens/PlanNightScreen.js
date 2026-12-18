@@ -26,7 +26,7 @@ function Poster({ e, style, big }) {
   return (
     <View style={[style, { backgroundColor: CAT_BG[e.category] || C.violet, alignItems: 'center', justifyContent: 'center', padding: 12 }]}>
       <Text style={{ fontSize: big ? 64 : 44 }}>{c ? c.emoji : '🌙'}</Text>
-      <Text style={[styles.blockTitle, big && { fontSize: 20 }]} numberOfLines={3}>{e.title}</Text>
+      <Text style={[styles.blockTitle, big && { fontSize: 22 }]} numberOfLines={3}>{e.title}</Text>
     </View>
   );
 }
@@ -176,12 +176,12 @@ const styles = StyleSheet.create({
   row: { marginBottom: 10, marginRight: -20 },
   chip: { borderRadius: 18, borderWidth: 1, borderColor: C.border, backgroundColor: C.card, paddingVertical: 9, paddingHorizontal: 14, marginRight: 8 },
   chipOn: { backgroundColor: C.lime, borderColor: C.lime },
-  chipText: { color: C.text, fontSize: 14, fontWeight: '800' },
+  chipText: { color: C.text, fontSize: 15, fontWeight: '800' },
   chipTextOn: { color: C.onLime },
   cat: { alignItems: 'center', width: 76, paddingVertical: 8, marginRight: 6, borderRadius: 16, borderWidth: 1, borderColor: 'transparent' },
   catOn: { borderColor: C.lime, backgroundColor: C.card },
-  catEmoji: { fontSize: 26 },
-  catText: { color: C.sub, fontSize: 12, fontWeight: '800', marginTop: 4 },
+  catEmoji: { fontSize: 28 },
+  catText: { color: C.sub, fontSize: 13, fontWeight: '800', marginTop: 4 },
   section: { fontFamily: F.pixel, color: C.sub, fontSize: 11, marginTop: 18, marginBottom: 10 },
   spot: { width: W * 0.78, marginRight: 12, backgroundColor: C.card, borderRadius: 20, overflow: 'hidden', borderWidth: 1, borderColor: C.border },
   spotPoster: { width: '100%', height: W * 0.78 * 1.1 },
@@ -194,17 +194,17 @@ const styles = StyleSheet.create({
   soldTag: { position: 'absolute', top: 8, right: 8, backgroundColor: C.red, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2 },
   soldText: { color: '#fff', fontSize: 11, fontWeight: '900' },
   dateChip: { alignSelf: 'flex-start', backgroundColor: C.cardHi, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4, marginTop: 8 },
-  dateText: { color: C.text, fontSize: 12, fontWeight: '700' },
+  dateText: { color: C.text, fontSize: 13, fontWeight: '700' },
   cardTitle: { color: C.text, fontSize: 15, fontWeight: '800', marginTop: 6 },
-  cardSub: { color: C.sub, fontSize: 12, marginTop: 3 },
-  cardCat: { color: C.lime, fontSize: 12, fontWeight: '800', marginTop: 3 },
+  cardSub: { color: C.sub, fontSize: 13, marginTop: 3 },
+  cardCat: { color: C.lime, fontSize: 13, fontWeight: '800', marginTop: 3 },
   blockTitle: { fontFamily: F.display, color: C.onLime, fontSize: 15, textAlign: 'center', marginTop: 8 },
   empty: { alignItems: 'center', paddingVertical: 36, paddingHorizontal: 10 },
   emptyEmoji: { fontSize: 48 },
-  emptyTitle: { fontFamily: F.display, color: C.text, fontSize: 20, marginTop: 10, textAlign: 'center' },
-  emptySub: { color: C.sub, fontSize: 14, marginTop: 6, textAlign: 'center' },
+  emptyTitle: { fontFamily: F.display, color: C.text, fontSize: 22, marginTop: 10, textAlign: 'center' },
+  emptySub: { color: C.sub, fontSize: 15, marginTop: 6, textAlign: 'center' },
   ghost: { borderWidth: 1, borderColor: C.lime, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 16, marginTop: 14 },
-  ghostText: { color: C.lime, fontSize: 14, fontWeight: '800' },
+  ghostText: { color: C.lime, fontSize: 15, fontWeight: '800' },
   own: { backgroundColor: C.violet, borderRadius: 22, padding: 18, marginTop: 18 },
   ownTitle: { fontFamily: F.display, color: C.onLime, fontSize: 18 },
   ownSub: { color: C.onLime, fontSize: 13, fontWeight: '700', marginTop: 4, opacity: 0.8 },

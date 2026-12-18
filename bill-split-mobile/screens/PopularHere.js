@@ -97,9 +97,9 @@ export default function PopularHere({ place, quietIfEmpty = false }) {
 
 const styles = StyleSheet.create({
   box: { backgroundColor: C.cardHi, borderRadius: 18, padding: 18, marginBottom: 16, alignItems: 'center', overflow: 'hidden' },
-  kicker: { color: C.pink, fontSize: 12, fontWeight: '800', letterSpacing: 1.5, marginBottom: 10 },
+  kicker: { color: C.pink, fontSize: 13, fontWeight: '800', letterSpacing: 1.5, marginBottom: 10 },
   emoji: { fontSize: 40, textAlign: 'center' },
-  name: { color: C.text, fontSize: 24, fontWeight: '800', textAlign: 'center', marginTop: 6 },
+  name: { color: C.text, fontSize: 22, fontWeight: '800', textAlign: 'center', marginTop: 6 },
   about: { color: C.sub, fontSize: 13, textAlign: 'center', marginTop: 4 },
   row: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginTop: 10 },
   price: { color: C.green, fontSize: 18, fontWeight: '800', marginRight: 12 },

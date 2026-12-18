@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
   ok: { color: C.green },
   bad: { color: C.red },
   wait: { color: C.amber },
-  place: { color: C.text, fontSize: 17, fontWeight: '600', marginTop: 8 },
+  place: { color: C.text, fontSize: 18, fontWeight: '600', marginTop: 8 },
   meta: { color: C.sub, fontSize: 13, marginTop: 3 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 12 },
   small: { borderRadius: 12, paddingVertical: 8, paddingHorizontal: 12, marginRight: 8, marginBottom: 6, backgroundColor: 'rgba(255,255,255,0.08)' },

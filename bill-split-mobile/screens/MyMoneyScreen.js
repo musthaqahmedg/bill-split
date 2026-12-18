@@ -367,11 +367,11 @@ export default function MyMoneyScreen({ onBack, onProfile, onMemories, onYourDat
               <View style={styles.bars}>
                 {bars.map((m) => (
                   <TouchableOpacity key={m.key} style={styles.barCol} onPress={() => m.key <= monthKey(new Date()) && setMonth(m.key)} activeOpacity={0.7}>
-                    <Text style={[styles.barAmt, chart === 'year' && { fontSize: 8 }]}>{m.spent ? `${Math.round(m.spent / 1000) || '<1'}k` : ''}</Text>
+                    <Text style={[styles.barAmt, chart === 'year' && { fontSize: 11 }]}>{m.spent ? `${Math.round(m.spent / 1000) || '<1'}k` : ''}</Text>
                     <View style={styles.barTrack}>
                       <View style={[styles.barFill, { height: `${Math.max(m.spent ? 6 : 0, (m.spent / maxBar) * 100)}%` }, m.key === month && styles.barOn]} />
                     </View>
-                    <Text style={[styles.barLabel, m.key === month && styles.barLabelOn, chart === 'year' && { fontSize: 9 }]}>{chart === 'year' ? m.label.slice(0, 1) : m.label}</Text>
+                    <Text style={[styles.barLabel, m.key === month && styles.barLabelOn, chart === 'year' && { fontSize: 11 }]}>{chart === 'year' ? m.label.slice(0, 1) : m.label}</Text>
                   </TouchableOpacity>
                 ))}
               </View>
@@ -538,11 +538,11 @@ function PocketsCard({ onOpen }) {
   const sticker = { borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' };
   return (
     <TouchableOpacity onPress={onOpen} activeOpacity={0.85} style={[{ backgroundColor: C.pink, borderRadius: 24, padding: 18, marginTop: 14 }, sticker]}>
-      <Text style={{ fontFamily: F.pixel, color: '#FFFFFF', fontSize: 10, opacity: 0.85 }}>💰 POCKETS</Text>
+      <Text style={{ fontFamily: F.pixel, color: '#FFFFFF', fontSize: 11, opacity: 0.85 }}>💰 POCKETS</Text>
       {info ? (
         <>
           <Text style={{ fontFamily: F.display, color: '#FFFFFF', fontSize: 28, marginTop: 6 }}>₹{Math.round(info.left).toLocaleString('en-IN')}</Text>
-          <Text style={{ color: '#FFFFFF', fontSize: 14, fontWeight: '700' }}>
+          <Text style={{ color: '#FFFFFF', fontSize: 15, fontWeight: '700' }}>
             of ₹{Math.round(info.total).toLocaleString('en-IN')} is still yours · {info.days} day{info.days === 1 ? '' : 's'} left
           </Text>
           <View style={{ height: 8, borderRadius: 4, backgroundColor: 'rgba(0,0,0,0.25)', marginTop: 10, overflow: 'hidden' }}>
@@ -553,7 +553,7 @@ function PocketsCard({ onOpen }) {
       ) : (
         <>
           <Text style={{ fontFamily: F.display, color: '#FFFFFF', fontSize: 22, marginTop: 6 }}>Give every rupee a job</Text>
-          <Text style={{ color: '#FFFFFF', fontSize: 14, fontWeight: '700', marginTop: 2 }}>Split your income into pockets and always know what's left. Set up →</Text>
+          <Text style={{ color: '#FFFFFF', fontSize: 15, fontWeight: '700', marginTop: 2 }}>Split your income into pockets and always know what's left. Set up →</Text>
         </>
       )}
     </TouchableOpacity>
@@ -562,40 +562,40 @@ function PocketsCard({ onOpen }) {
 
 const styles = StyleSheet.create({
   tonightBtn: { borderWidth: 1, borderColor: C.lime, borderRadius: 14, paddingVertical: 10, alignItems: 'center', marginTop: 12 },
-  tonightBtnText: { color: C.lime, fontSize: 14, fontWeight: '800' },
+  tonightBtnText: { color: C.lime, fontSize: 15, fontWeight: '800' },
   meRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
   meFace: { width: 52, height: 52, borderRadius: 26, backgroundColor: C.violet, alignItems: 'center', justifyContent: 'center', marginRight: 12, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   meFaceText: { fontFamily: F.display, color: C.onLime, fontSize: 22 },
-  meName: { color: C.sub, fontSize: 14, fontWeight: '700' },
+  meName: { color: C.sub, fontSize: 15, fontWeight: '700' },
   meLinks: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 8 },
   meLink: { width: '23.5%', marginBottom: 8, borderRadius: 18, paddingVertical: 12, alignItems: 'center', borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   meLinkEmoji: { fontSize: 22 },
-  meLinkText: { fontFamily: F.pixel, color: C.onLime, fontSize: 10, marginTop: 4 },
+  meLinkText: { fontFamily: F.pixel, color: C.onLime, fontSize: 11, marginTop: 4 },
   page: { flex: 1, backgroundColor: C.bg },
   center: { justifyContent: 'center', alignItems: 'center' },
   pad: { paddingTop: 60, paddingHorizontal: 20, paddingBottom: 40 },
-  back: { color: C.lime, fontSize: 17, marginBottom: 10 },
+  back: { color: C.lime, fontSize: 18, marginBottom: 10 },
   headRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   kicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11, letterSpacing: 1.5 },
   privatePill: { backgroundColor: C.violet, borderRadius: 10, paddingVertical: 3, paddingHorizontal: 9, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   privateText: { color: C.onLime, fontSize: 11, fontWeight: '900' },
-  title: { fontFamily: F.display, color: C.text, fontSize: 38, marginTop: 4 },
+  title: { fontFamily: F.display, color: C.text, fontSize: 40, marginTop: 4 },
   hero: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 24, padding: 18, marginTop: 12 },
   heroTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   heroLabel: { color: C.sub, fontSize: 13, fontWeight: '600' },
-  heroBig: { fontFamily: F.display, color: C.lime, fontSize: 36, marginTop: 6 },
+  heroBig: { fontFamily: F.display, color: C.lime, fontSize: 40, marginTop: 6 },
   heroLeft: { fontFamily: F.bold, color: C.lime, fontSize: 18 },
   track: { height: 10, borderRadius: 5, backgroundColor: C.cardHi, overflow: 'hidden', marginTop: 14, marginBottom: 12 },
   fill: { height: '100%', borderRadius: 5 },
   moodPill: { backgroundColor: C.pink, borderRadius: 14, paddingVertical: 9, paddingHorizontal: 12, marginTop: 14, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   moodText: { color: C.onLime, fontSize: 13, fontWeight: '800' },
   statsRow: { flexDirection: 'row', justifyContent: 'space-between', borderTopWidth: 1, borderTopColor: C.border, paddingTop: 12, marginTop: 14 },
-  statInline: { color: C.faint, fontSize: 12 },
+  statInline: { color: C.faint, fontSize: 13 },
   today: { backgroundColor: C.card, borderWidth: 1, borderColor: C.lime + '66', borderRadius: 24, padding: 18, marginTop: 12 },
   todayKicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11, letterSpacing: 1.5 },
-  todayDays: { color: C.faint, fontSize: 12, fontWeight: '600' },
+  todayDays: { color: C.faint, fontSize: 13, fontWeight: '600' },
   todayLabel: { color: C.sub, fontSize: 13, fontWeight: '600', marginTop: 10 },
-  todayBig: { fontFamily: F.display, color: C.text, fontSize: 30, marginTop: 2 },
+  todayBig: { fontFamily: F.display, color: C.text, fontSize: 28, marginTop: 2 },
   todaySub: { color: C.sub, fontSize: 13, marginTop: 6, lineHeight: 19 },
   quickLabel: { color: C.faint, fontSize: 11, fontWeight: '900', letterSpacing: 1.2, marginTop: 16, marginBottom: 8 },
   quick: { flexDirection: 'row', flexWrap: 'wrap' },
@@ -604,13 +604,13 @@ const styles = StyleSheet.create({
   moreRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 16, marginTop: 14 },
   moreText: { color: C.text, fontSize: 15, fontWeight: '800' },
   backTapLink: { color: C.lime, fontSize: 13, fontWeight: '800', marginTop: 6 },
-  nightlyLabel: { color: C.sub, fontSize: 12, fontWeight: '700', marginTop: 12 },
+  nightlyLabel: { color: C.sub, fontSize: 13, fontWeight: '700', marginTop: 12 },
   nightlyRow: { flexDirection: 'row', gap: 6, marginTop: 6 },
   nightlyChip: { flex: 1, borderWidth: 1, borderColor: C.border, borderRadius: 12, paddingVertical: 7, alignItems: 'center' },
   nightlyOn: { backgroundColor: C.lime, borderColor: C.lime },
-  nightlyText: { color: C.text, fontSize: 12, fontWeight: '800' },
+  nightlyText: { color: C.text, fontSize: 13, fontWeight: '800' },
   nightlyTextOn: { color: C.onLime },
-  quickText: { color: C.onLime, fontSize: 14, fontWeight: '800' },
+  quickText: { color: C.onLime, fontSize: 15, fontWeight: '800' },
   cardKicker: { fontFamily: F.pixel, color: C.text, fontSize: 11, letterSpacing: 1.5 },
   catRow: { marginTop: 14 },
   catName: { color: C.text, fontSize: 15, fontWeight: '600', flex: 1, marginRight: 8 },
@@ -618,23 +618,23 @@ const styles = StyleSheet.create({
   catTrack: { height: 6, borderRadius: 3, backgroundColor: C.cardHi, overflow: 'hidden', marginTop: 8 },
   catFill: { height: '100%', borderRadius: 3 },
   monthRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginTop: 14 },
-  arrow: { color: C.text, fontSize: 30, paddingHorizontal: 18 },
+  arrow: { color: C.text, fontSize: 28, paddingHorizontal: 18 },
   arrowOff: { color: C.border },
   month: { fontFamily: F.bold, color: C.text, fontSize: 15, minWidth: 150, textAlign: 'center' },
   ringCard: { alignItems: 'center', backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 24, paddingVertical: 20, marginTop: 12 },
   ringLabel: { color: C.sub, fontSize: 13, fontWeight: '600' },
-  ringBig: { fontFamily: F.bold, color: C.text, fontSize: 27, marginTop: 2 },
+  ringBig: { fontFamily: F.bold, color: C.text, fontSize: 28, marginTop: 2 },
   ringSub: { color: C.sub, fontSize: 13, marginTop: 2 },
-  mood: { color: C.text, fontSize: 14, fontWeight: '600', marginTop: 12 },
+  mood: { color: C.text, fontSize: 15, fontWeight: '600', marginTop: 12 },
   setBtn: { alignSelf: 'flex-start', backgroundColor: C.lime, borderRadius: 18, paddingVertical: 10, paddingHorizontal: 18, marginTop: 14, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   setText: { color: C.onLime, fontSize: 15, fontWeight: '900' },
   stats: { flexDirection: 'row', marginTop: 12 },
   stat: { flex: 1, backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 18, paddingVertical: 14, alignItems: 'center', marginHorizontal: 3 },
   statBig: { fontFamily: F.bold, color: C.text, fontSize: 16 },
-  statLabel: { color: C.faint, fontSize: 12, marginTop: 3 },
+  statLabel: { color: C.faint, fontSize: 13, marginTop: 3 },
   card: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 20, padding: 16, marginTop: 12 },
   cardTitle: { color: C.text, fontSize: 16, fontWeight: '800', marginBottom: 8 },
-  body: { color: C.sub, fontSize: 14, lineHeight: 21 },
+  body: { color: C.sub, fontSize: 15, lineHeight: 21 },
   bars: { flexDirection: 'row', height: 150, alignItems: 'flex-end' },
   barCol: { flex: 1, alignItems: 'center', height: '100%' },
   barAmt: { color: C.faint, fontSize: 11, height: 14 },
@@ -647,19 +647,19 @@ const styles = StyleSheet.create({
   chartSeg: { flexDirection: 'row', backgroundColor: C.cardHi, borderRadius: 12, padding: 3 },
   chartSegBtn: { paddingVertical: 5, paddingHorizontal: 10, borderRadius: 9 },
   chartSegOn: { backgroundColor: C.lime },
-  chartSegText: { color: C.sub, fontSize: 12, fontWeight: '800' },
+  chartSegText: { color: C.sub, fontSize: 13, fontWeight: '800' },
   chartSegTextOn: { color: C.onLime },
   yearRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 10 },
   yearArrow: { color: C.lime, fontSize: 28, fontWeight: '800', paddingHorizontal: 8 },
-  yearTotal: { fontFamily: F.display, color: C.text, fontSize: 26 },
-  yearSub: { color: C.sub, fontSize: 12, marginTop: 2, textAlign: 'center' },
+  yearTotal: { fontFamily: F.display, color: C.text, fontSize: 28 },
+  yearSub: { color: C.sub, fontSize: 13, marginTop: 2, textAlign: 'center' },
   gRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 11 },
   gLine: { borderTopWidth: 1, borderTopColor: C.border },
-  gEmoji: { fontSize: 20, marginRight: 10 },
+  gEmoji: { fontSize: 22, marginRight: 10 },
   gName: { flex: 1, color: C.text, fontSize: 15, fontWeight: '800' },
-  gNet: { fontSize: 14, fontWeight: '900' },
-  gGo: { color: C.faint, fontSize: 20, marginLeft: 8 },
-  insight: { color: C.sub, fontSize: 14, lineHeight: 22, marginTop: 2 },
+  gNet: { fontSize: 15, fontWeight: '900' },
+  gGo: { color: C.faint, fontSize: 22, marginLeft: 8 },
+  insight: { color: C.sub, fontSize: 15, lineHeight: 22, marginTop: 2 },
   b: { color: C.text, fontWeight: '700' },
   settle: { flexDirection: 'row', backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 20, paddingVertical: 14, marginTop: 12 },
   settleBox: { flex: 1, alignItems: 'center' },
@@ -669,33 +669,33 @@ const styles = StyleSheet.create({
   habitBox: { flex: 1, alignItems: 'center' },
   habitBig: { fontFamily: F.bold, color: C.text, fontSize: 16 },
   habitBar: { flexDirection: 'row', height: 10, borderRadius: 5, overflow: 'hidden', marginTop: 14, backgroundColor: C.cardHi },
-  swapTitle: { color: C.text, fontSize: 14, fontWeight: '700', marginTop: 14, marginBottom: 4 },
-  swap: { color: C.sub, fontSize: 14, lineHeight: 22 },
+  swapTitle: { color: C.text, fontSize: 15, fontWeight: '700', marginTop: 14, marginBottom: 4 },
+  swap: { color: C.sub, fontSize: 15, lineHeight: 22 },
   motivate: { color: C.accentSoft, fontSize: 13, fontWeight: '700', marginTop: 8 },
   dry: { color: C.green, fontSize: 13, fontWeight: '600', marginTop: 10 },
   private: { color: C.faint, fontSize: 11, marginTop: 10 },
   spendHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  spendAdd: { color: C.accentSoft, fontSize: 14, fontWeight: '800' },
+  spendAdd: { color: C.accentSoft, fontSize: 15, fontWeight: '800' },
   spendCats: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 6 },
   spendCat: { backgroundColor: C.cardHi, borderRadius: 12, paddingVertical: 4, paddingHorizontal: 9, marginRight: 6, marginBottom: 6 },
   spendCatText: { color: C.text, fontSize: 13, fontWeight: '600' },
   spendRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderTopWidth: 1, borderTopColor: C.border },
-  spendEmoji: { fontSize: 20, width: 32 },
-  spendName: { color: C.text, fontSize: 14, fontWeight: '600' },
+  spendEmoji: { fontSize: 22, width: 32 },
+  spendName: { color: C.text, fontSize: 15, fontWeight: '600' },
   spendWhen: { color: C.faint, fontSize: 11, marginTop: 1 },
-  spendAmt: { color: C.text, fontSize: 14, fontWeight: '800', marginLeft: 8 },
-  foot: { color: C.faint, fontSize: 12, textAlign: 'center', marginTop: 16 },
+  spendAmt: { color: C.text, fontSize: 15, fontWeight: '800', marginLeft: 8 },
+  foot: { color: C.faint, fontSize: 13, textAlign: 'center', marginTop: 16 },
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: C.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 40 },
   sheetTitle: { fontFamily: F.bold, color: C.text, fontSize: 18, marginBottom: 6 },
-  input: { backgroundColor: C.bg, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 14, color: C.text, fontSize: 20, fontWeight: '700', marginTop: 14 },
+  input: { backgroundColor: C.bg, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 14, color: C.text, fontSize: 22, fontWeight: '700', marginTop: 14 },
   picks: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 10 },
   pick: { backgroundColor: C.cardHi, borderRadius: 14, paddingVertical: 7, paddingHorizontal: 12, marginRight: 8, marginBottom: 8 },
-  pickText: { color: C.text, fontSize: 14, fontWeight: '600' },
+  pickText: { color: C.text, fontSize: 15, fontWeight: '600' },
   saveBtn: { backgroundColor: C.lime, borderRadius: 18, padding: 15, alignItems: 'center', marginTop: 10, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   saveText: { color: C.onLime, fontSize: 16, fontWeight: '800' },
   warnRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.bg, borderRadius: 14, padding: 12, marginTop: 6 },
   warnTitle: { color: C.text, fontSize: 15, fontWeight: '800' },
-  warnSub: { color: C.faint, fontSize: 12, marginTop: 2 },
-  remove: { color: C.red, fontSize: 14, textAlign: 'center', marginTop: 14 },
+  warnSub: { color: C.faint, fontSize: 13, marginTop: 2 },
+  remove: { color: C.red, fontSize: 15, textAlign: 'center', marginTop: 14 },
 });

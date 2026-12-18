@@ -51,8 +51,8 @@ const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.18)',
     shadowColor: '#000', shadowOpacity: 0.4, shadowRadius: 16, shadowOffset: { width: 0, height: 6 },
   },
-  icon: { fontSize: 24, marginRight: 12 },
+  icon: { fontSize: 22, marginRight: 12 },
   flex: { flex: 1 },
-  title: { color: C.text, fontSize: 14, fontWeight: '700' },
+  title: { color: C.text, fontSize: 15, fontWeight: '700' },
   body: { color: C.sub, fontSize: 13 },
 });
