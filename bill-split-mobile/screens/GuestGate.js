@@ -1,6 +1,7 @@
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../services/SoraText';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 // 👤 Guests: a friendly "save your account" card (full page, or a small banner with `small`)
 export default function GuestGate({ emoji = '🔒', title = 'Save your account', body, onSave, onBack, small = false }) {
@@ -18,6 +19,7 @@ export default function GuestGate({ emoji = '🔒', title = 'Save your account',
   }
   return (
     <View style={styles.page}>
+      <GlowBg />
       {onBack ? (
         <TouchableOpacity style={styles.back} onPress={onBack} hitSlop={10}>
           <Text style={styles.backText}>‹ Back</Text>

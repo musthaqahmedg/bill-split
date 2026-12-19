@@ -5,6 +5,7 @@ import { sendMessage } from '../services/chat';
 import { CHARADES, DARES, HOT_SEAT, MOST_LIKELY, NEVER, REVEAL, TRUTHS, WHEEL_REASONS, WOULD_RATHER, pick } from '../services/games';
 import { getProfile } from '../services/profile';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 const COLORS = ['#8B5CF6', '#FF4FA0', '#55E0F0', '#FBBF24', '#34D399', '#A98BFF', '#F87171', C.lime];
 
@@ -46,6 +47,7 @@ export default function PartyGames({ visible, onClose, party }) {
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <View style={styles.page}>
+        <GlowBg />
         <View style={styles.top}>
           {game ? (
             <TouchableOpacity onPress={() => setGame(null)}>

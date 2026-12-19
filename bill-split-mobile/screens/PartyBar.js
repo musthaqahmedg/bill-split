@@ -9,6 +9,7 @@ import VenueMenu from './VenueMenu';
 import { getProfile } from '../services/profile';
 import { supabase } from '../services/supabaseClient';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 const AGE_KEY = 'vibeout.ageOk';
 
@@ -88,6 +89,7 @@ export default function PartyBar({ visible, onClose, party }) {
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <View style={styles.page}>
+        <GlowBg />
         <View style={styles.top}>
           <Text style={styles.title}>{isVenue(party) ? '🍽️ Menu' : '🍹 Drinks menu'}</Text>
           <TouchableOpacity onPress={onClose}>

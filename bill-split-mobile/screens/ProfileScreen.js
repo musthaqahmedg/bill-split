@@ -11,6 +11,7 @@ import { getShowActive, setShowActive } from '../services/active';
 import { getFunNotifs, getPushPreview, setFunNotifs, setPushPreview } from '../services/push';
 import KeyboardDone, { DONE_ID } from './KeyboardDone';
 import { C, F, BRAND } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 import { CITIES, RADII, getEventAlerts, getRadius, setEventAlerts, setRadius } from '../services/events';
 
 export default function ProfileScreen({ onBack, onLogout, onHelp, onBug, guest, onSaveAccount, onYourData, onMoney }) {
@@ -166,6 +167,7 @@ export default function ProfileScreen({ onBack, onLogout, onHelp, onBug, guest, 
   if (loading) {
     return (
       <View style={[styles.container, styles.center]}>
+        <GlowBg />
         <ActivityIndicator size="large" color={C.accentSoft} />
       </View>
     );
@@ -173,6 +175,7 @@ export default function ProfileScreen({ onBack, onLogout, onHelp, onBug, guest, 
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <GlowBg />
       {onBack ? (
         <TouchableOpacity onPress={onBack}>
           <Text style={styles.back}>‹ Back</Text>

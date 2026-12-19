@@ -16,6 +16,7 @@ import { myGroupMoney } from '../services/groupExpenses';
 import { getBudgets, saveBudget } from '../services/budget';
 import PocketPicker from '../components/PocketPicker';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 // 💰 Pockets (Gautham's brief, Build 1): every rupee of income gets a pocket, spends come out live,
 // and the header always says what's still yours this cycle. Setup → Pockets screen → tap a pocket.
@@ -502,12 +503,15 @@ export default function PocketsScreen({ onBack }) {
     return { cyc, roll, ...pocketBalances(state.pockets, spends, cyc, roll, state.moves) };
   }, [state, spends]);
 
-  if (failed) return <View style={styles.container}><LoadError onRetry={load} onBack={onBack} /></View>;
-  if (!state) return <View style={[styles.container, { justifyContent: 'center' }]}><ActivityIndicator color={C.lime} /></View>;
+  if (failed) return <View style={styles.container}>
+    <GlowBg /><LoadError onRetry={load} onBack={onBack} /></View>;
+  if (!state) return <View style={[styles.container, { justifyContent: 'center' }]}>
+    <GlowBg /><ActivityIndicator color={C.lime} /></View>;
 
   if (mode === 'setup' || mode === 'edit') {
     return (
       <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <GlowBg />
         <Setup initial={mode === 'edit' ? state : null} onCancel={() => (state.setup ? setMode('view') : onBack())} onSaved={() => { setMode('view'); load(); }} />
       </KeyboardAvoidingView>
     );
@@ -541,6 +545,7 @@ export default function PocketsScreen({ onBack }) {
 
   return (
     <View style={styles.container}>
+      <GlowBg />
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.topRow}>
           <TouchableOpacity onPress={onBack} hitSlop={10}><Text style={styles.back}>‹ Back</Text></TouchableOpacity>

@@ -10,6 +10,7 @@ import {
   savePlace, showKm, unsavePlace,
 } from '../services/places';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 const AGE_KEY = 'vibeout.ageOk';
 
@@ -193,6 +194,7 @@ export default function NearbyScreen({ onBack, initialCategory = 'restobars', ti
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <GlowBg />
       {onBack ? (
         <TouchableOpacity onPress={onBack}>
           <Text style={styles.back}>‹ Back</Text>

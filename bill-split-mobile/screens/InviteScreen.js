@@ -7,6 +7,7 @@ import { Text, TextInput } from '../services/SoraText';
 import KeyboardDone from './KeyboardDone';
 import { INVITE_XP, inviteLink, myInvite, redeemInvite } from '../services/invite';
 import { BRAND, C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 // 🎁 Invite friends → become friends automatically + XP (no cash value)
 // 🎟️ Ticket printer (Gautham's ref): tap → your invite ticket prints out of the slot → share it as an image
@@ -137,6 +138,7 @@ export default function InviteScreen({ onBack }) {
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <GlowBg />
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <TouchableOpacity onPress={onBack} hitSlop={10}><Text style={styles.back}>‹ Back</Text></TouchableOpacity>
         <Text style={styles.title}>Invite friends 🎁</Text>

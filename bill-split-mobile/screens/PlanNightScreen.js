@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Dimensions, FlatList, Image, RefreshControl, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../services/SoraText';
-import NightSky from '../components/NightSky';
 import { EVENT_CATS, eventKm, eventPrice, eventsBrowse, eventWhen, onDay } from '../services/events';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 // 🌙 Plan a Night = what's ON around you: parties, live music, comedy, festivals, activities, games.
 // Events only (restaurants live in Book a Table). Events come from organisers / our admin page — never made up.
@@ -76,7 +76,7 @@ export default function PlanNightScreen({ onBack, onOpenEvent, onPlanAnyway }) {
 
   return (
     <View style={styles.container}>
-      <NightSky />
+      <GlowBg />
       <ScrollView
         contentContainerStyle={styles.body}
         showsVerticalScrollIndicator={false}

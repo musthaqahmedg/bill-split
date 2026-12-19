@@ -5,6 +5,7 @@ import AffordChip from '../components/AffordChip';
 import { goingOutGuard } from '../services/pockets';
 import { EVENT_CATS, eventKm, eventPrice } from '../services/events';
 import { C, F, BRAND } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 // 🎟️ One event: poster, when & where, price, about, who's going → Book now (organiser's link) / Plan with squad
 
@@ -48,6 +49,7 @@ export default function EventScreen({ event: e, onBack, onPlan }) {
 
   return (
     <View style={styles.container}>
+      <GlowBg />
       <ScrollView contentContainerStyle={{ paddingBottom: 140 }} showsVerticalScrollIndicator={false}>
         {/* Poster */}
         <View>

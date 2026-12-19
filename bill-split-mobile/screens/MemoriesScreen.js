@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Image, RefreshControl, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../services/SoraText';
-import NightSky from '../components/NightSky';
 import { getParty, listParties } from '../services/parties';
 import { kindOf } from '../services/partyKinds';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 import { nightsStats } from '../services/when';
 import { show } from '../services/names';
 import MorningRecap from './MorningRecap';
@@ -75,7 +75,7 @@ export default function MemoriesScreen({ onOpenPlan, onBack }) {
 
   return (
     <View style={styles.page}>
-      <NightSky height={260} />
+      <GlowBg />
       <FlatList
         key={tab}
         data={tab === 'photos' ? photos || [] : tab === 'events' ? going || [] : rest}

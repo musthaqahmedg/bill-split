@@ -3,6 +3,7 @@ import { Animated, Easing, Modal, ScrollView, StyleSheet, TouchableOpacity, View
 import { Text } from '../services/SoraText';
 import { getNights, isSafe, stats } from '../services/safety';
 import { C } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 // 🔥 Your safe-night streak + badges (top of Plans)
 export default function StreakCard({ refreshKey }) {
@@ -58,6 +59,7 @@ export default function StreakCard({ refreshKey }) {
 
       <Modal visible={open} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setOpen(false)}>
         <View style={styles.page}>
+          <GlowBg />
           <View style={styles.pageTop}>
             <Text style={styles.pageTitle}>🔥 Safe nights</Text>
             <TouchableOpacity onPress={() => setOpen(false)}>

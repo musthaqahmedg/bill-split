@@ -10,6 +10,7 @@ import { addPhotos, photoUrl } from '../services/photos';
 import { STATUS, partyBooking } from '../services/bookings';
 import { getProfile } from '../services/profile';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 import { useFriendsActive } from '../services/active';
 
 const time = (iso) => new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
@@ -237,6 +238,7 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <GlowBg />
       <View style={styles.header}>
         <TouchableOpacity onPress={onBack}>
           <Text style={styles.back}>‹ Back</Text>

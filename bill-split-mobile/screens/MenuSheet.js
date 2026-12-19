@@ -2,12 +2,14 @@ import { Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../services/SoraText';
 import VenueMenu from './VenueMenu';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 // 📋 Check a place's menu before you go
 export default function MenuSheet({ place, onClose }) {
   return (
     <Modal visible={!!place} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <View style={styles.page}>
+        <GlowBg />
         <View style={styles.top}>
           <Text style={styles.title}>📋 Menu</Text>
           <TouchableOpacity onPress={onClose}>

@@ -7,7 +7,7 @@ import { show } from '../services/names';
 import LevelCard from './LevelCard';
 import StreakCard from './StreakCard';
 import { C, F } from '../services/theme';
-import NightSky from '../components/NightSky';
+import GlowBg from '../components/GlowBg';
 import { countdown, planBucket, sortPlans } from '../services/when';
 
 const HUES = ['#8B5CF6', '#FF4FA0', '#55E0F0', '#FBBF24', '#34D399', '#FF8A3D'];
@@ -142,7 +142,7 @@ export default function PartiesScreen({ onBack, onNewParty, onOpenParty, onGroup
 
   return (
     <View style={styles.container}>
-      <NightSky height={260} />
+      <GlowBg />
       <FlatList
         data={shown}
         keyExtractor={(item) => item.id}

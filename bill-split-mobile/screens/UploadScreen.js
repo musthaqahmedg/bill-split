@@ -6,6 +6,7 @@ import { Text } from '../services/SoraText';
 import { findDuplicate } from '../services/bills';
 import { supabase } from '../services/supabaseClient';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 import BillSteps from './BillSteps';
 
 // Shrink the photo before sending: smaller = faster upload and faster reading
@@ -146,6 +147,7 @@ export default function UploadScreen({ title = 'Scan the bill', onBack, onNext }
 
   return (
     <View style={styles.container}>
+      <GlowBg />
       <TouchableOpacity onPress={onBack}>
         <Text style={styles.back}>‹ Back</Text>
       </TouchableOpacity>

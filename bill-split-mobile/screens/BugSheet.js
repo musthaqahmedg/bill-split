@@ -4,6 +4,7 @@ import { Text, TextInput } from '../services/SoraText';
 import { pickScreenshot, sendBug } from '../services/bugs';
 import { screenName } from '../services/track';
 import { C } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 const KINDS = [
   { key: 'bug', label: '🐞 Bug', hint: 'What went wrong? What did you tap just before?' },
@@ -53,6 +54,7 @@ export default function BugSheet({ visible, onClose, screen }) {
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        <GlowBg />
         <View style={styles.top}>
           <TouchableOpacity onPress={onClose}>
             <Text style={styles.cancel}>Cancel</Text>

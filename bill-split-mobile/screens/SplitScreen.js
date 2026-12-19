@@ -8,6 +8,7 @@ import { computeSplit } from '../services/splitEngine';
 import WhySheet from './WhySheet';
 import { show } from '../services/names';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 import BillSteps from './BillSteps';
 import FeedbackSheet, { shouldAskFeedback } from './FeedbackSheet';
 import { checkBudgetWarning } from '../services/budgetWarn';
@@ -185,6 +186,7 @@ export default function SplitScreen({
 
   return (
     <View style={styles.container}>
+      <GlowBg />
       <TouchableOpacity onPress={onBack}>
         <Text style={styles.back}>‹ Back</Text>
       </TouchableOpacity>

@@ -4,6 +4,7 @@ import { Text } from '../services/SoraText';
 import Pulse from './Pulse';
 import { supportThreads } from '../services/support';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 const ago = (t) => {
   const m = Math.round((Date.now() - new Date(t).getTime()) / 60000);
@@ -24,6 +25,7 @@ export default function SupportInbox({ onBack, onOpen }) {
 
   return (
     <View style={styles.page}>
+      <GlowBg />
       <TouchableOpacity onPress={onBack}>
         <Text style={styles.back}>‹ Back</Text>
       </TouchableOpacity>

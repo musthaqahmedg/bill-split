@@ -3,6 +3,7 @@ import { Alert, Modal, ScrollView, StyleSheet, TouchableOpacity, View } from 're
 import { Text } from '../services/SoraText';
 import { MONTHS, daysIn, saveBirthday } from '../services/birthday';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 // 🎂 Pick day + month (no year)
 export default function BirthdayPicker({ visible, onClose, onSaved, initial, required }) {
@@ -32,6 +33,7 @@ export default function BirthdayPicker({ visible, onClose, onSaved, initial, req
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={required ? () => {} : onClose}>
       <View style={styles.page}>
+        <GlowBg />
         <View style={styles.top}>
           <Text style={styles.title}>🎂 Your birthday</Text>
           {onClose ? (

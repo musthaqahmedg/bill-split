@@ -3,6 +3,7 @@ import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, S
 import { Text, TextInput } from '../services/SoraText';
 import { getThread, sendSupport, watchThread } from '../services/support';
 import { C } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 const QUICK = ['🧾 The scan didn’t work', '💸 Question about paying', '🐞 Something’s broken', '🍽️ I own a restaurant'];
 const time = (t) => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
@@ -48,6 +49,7 @@ export default function SupportChatScreen({ onBack, thread }) {
 
   return (
     <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <GlowBg />
       <View style={styles.top}>
         <TouchableOpacity onPress={onBack}>
           <Text style={styles.back}>‹ Back</Text>

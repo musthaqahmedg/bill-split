@@ -4,6 +4,7 @@ import { Text } from '../services/SoraText';
 import { clearBadge } from '../services/push';
 import { ICON, listNotifications, markAllRead, onNotification, openNotification } from '../services/notifications';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 const ago = (t) => {
   const s = Math.max(0, Math.round((Date.now() - new Date(t).getTime()) / 1000));
@@ -26,6 +27,7 @@ export default function NotificationsScreen({ onBack }) {
 
   return (
     <View style={styles.container}>
+      <GlowBg />
       <TouchableOpacity onPress={onBack}>
         <Text style={styles.back}>‹ Back</Text>
       </TouchableOpacity>

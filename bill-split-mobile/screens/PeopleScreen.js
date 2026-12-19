@@ -5,6 +5,7 @@ import { recentFriends } from '../services/bills';
 import { show } from '../services/names';
 import KeyboardDone, { DONE_ID } from './KeyboardDone';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 import BillSteps from './BillSteps';
 
 export default function PeopleScreen({ initialPeople, initialNonDrinkers, initialPairs, onBack, onNext }) {
@@ -82,6 +83,7 @@ export default function PeopleScreen({ initialPeople, initialNonDrinkers, initia
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <GlowBg />
       <TouchableOpacity onPress={onBack}>
         <Text style={styles.back}>‹ Back</Text>
       </TouchableOpacity>

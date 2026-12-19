@@ -10,6 +10,7 @@ import { show } from '../services/names';
 import KeyboardDone, { DONE_ID } from './KeyboardDone';
 import LoadError from '../components/LoadError';
 import { C, F, BRAND } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 import ItemInfo from './ItemInfo';
 import RecapCard from './RecapCard';
 import PocketPicker from '../components/PocketPicker';
@@ -86,6 +87,7 @@ export default function BillDetailScreen({ billId, onBack, onDeleted, onEdit, on
   if (!bill) {
     return (
       <View style={[styles.container, styles.center]}>
+        <GlowBg />
         <ActivityIndicator size="large" color={C.accentSoft} />
       </View>
     );
@@ -323,6 +325,7 @@ export default function BillDetailScreen({ billId, onBack, onDeleted, onEdit, on
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <GlowBg />
       <View style={styles.topRow}>
         <TouchableOpacity onPress={onBack}>
           <Text style={styles.back}>‹ Back</Text>

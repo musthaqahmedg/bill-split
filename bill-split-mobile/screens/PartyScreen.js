@@ -24,6 +24,7 @@ import { getProfile } from '../services/profile';
 import { kindOf } from '../services/partyKinds';
 import LoadError from '../components/LoadError';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 import { countdown, planBucket, untilStart } from '../services/when';
 import VoteTab from './VoteTab';
 import { SpaceBalances, SpaceBills, SpaceMoney } from './SpaceParts';
@@ -72,6 +73,7 @@ export default function PartyScreen({ partyId, autoNight = false, initialTab = n
   if (!party) {
     return (
       <View style={[styles.container, styles.center]}>
+        <GlowBg />
         <ActivityIndicator size="large" color={C.accentSoft} />
       </View>
     );
@@ -263,6 +265,7 @@ export default function PartyScreen({ partyId, autoNight = false, initialTab = n
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <GlowBg />
       <View style={styles.topRow}>
         <TouchableOpacity onPress={onBack}>
           <Text style={styles.back}>‹ Back</Text>

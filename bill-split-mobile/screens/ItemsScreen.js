@@ -5,6 +5,7 @@ import { Text } from '../services/SoraText';
 import { KINDS, kindOf } from '../services/kinds';
 import { show } from '../services/names';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 import BillSteps from './BillSteps';
 import { getNoAlcohol } from '../services/profile';
 
@@ -127,6 +128,7 @@ export default function ItemsScreen({ items, people, initialClaims, initialNonDr
 
   return (
     <View style={styles.container}>
+      <GlowBg />
       <TouchableOpacity onPress={onBack}>
         <Text style={styles.back}>‹ Back</Text>
       </TouchableOpacity>

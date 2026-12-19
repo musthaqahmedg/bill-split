@@ -4,6 +4,7 @@ import { Text, TextInput } from '../services/SoraText';
 import KeyboardDone from './KeyboardDone';
 import { createGroup, listGroups } from '../services/groups';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 export const EMOJIS = ['👥', '🎓', '🏘️', '💼', '⚽', '🏏', '🎮', '👨‍👩‍👧', '💃', '🍻', '✈️', '🔥', '🏖️', '🚗', '🎉', '🏠'];
 
@@ -39,6 +40,7 @@ export default function GroupsScreen({ onBack, onOpenGroup, mode = 'plan' }) {
 
   return (
     <View style={styles.container}>
+      <GlowBg />
       <TouchableOpacity onPress={onBack}>
         <Text style={styles.back}>‹ Back</Text>
       </TouchableOpacity>

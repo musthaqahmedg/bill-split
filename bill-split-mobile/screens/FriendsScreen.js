@@ -13,6 +13,7 @@ import { findUser, friendsAtParties, myFriends, removeFriend, respond } from '..
 import { avatarUrl } from '../services/profile';
 import { supabase } from '../services/supabaseClient';
 import { C, F, BRAND } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 const INVITE = `Join me on ${BRAND.name} 🎉 Plan parties, split bills, no fights → ${BRAND.site}`;
 
@@ -76,6 +77,7 @@ export default function FriendsScreen({ onBack, startAdding = false, onOpenPlan 
 
   return (
     <View style={styles.container}>
+      <GlowBg />
       {onBack ? (
         <TouchableOpacity onPress={onBack}>
           <Text style={styles.back}>‹ Back</Text>

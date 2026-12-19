@@ -8,6 +8,7 @@ import { EMOJIS } from './GroupsScreen';
 import { kindOf } from '../services/partyKinds';
 import LoadError from '../components/LoadError';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 import ActiveTag from './ActiveTag';
 import GroupMoney from './GroupMoney';
 import FriendButton from './FriendButton';
@@ -54,6 +55,7 @@ export default function GroupScreen({ groupId, onBack, onDeleted, onPlan, onOpen
   if (!group) {
     return (
       <View style={[styles.container, styles.center]}>
+        <GlowBg />
         <ActivityIndicator size="large" color={C.accentSoft} />
       </View>
     );
@@ -104,6 +106,7 @@ export default function GroupScreen({ groupId, onBack, onDeleted, onPlan, onOpen
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <GlowBg />
       <TouchableOpacity onPress={onBack}>
         <Text style={styles.back}>‹ Back</Text>
       </TouchableOpacity>

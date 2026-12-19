@@ -1,11 +1,13 @@
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../services/SoraText';
 import { C, F, BRAND } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 // Shown when the app opens and you're already logged in: unlock with Face ID
 export default function LockScreen({ onUnlock, onUseAnother }) {
   return (
     <View style={styles.container}>
+      <GlowBg />
       <Text style={styles.logo}>🌙</Text>
       <Text style={styles.title}>{BRAND.name}</Text>
       <Text style={styles.subtitle}>Welcome back ✨</Text>

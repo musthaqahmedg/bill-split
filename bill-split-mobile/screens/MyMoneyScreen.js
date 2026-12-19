@@ -15,7 +15,7 @@ import { getProfile } from '../services/profile';
 import { homeBalance } from '../services/settle';
 import { supabase } from '../services/supabaseClient';
 import { C, F } from '../services/theme';
-import NightSky from '../components/NightSky';
+import GlowBg from '../components/GlowBg';
 import { cycleFor, cycleSpends, getPockets, pocketBalances } from '../services/pockets';
 
 // 💰 My Money: your going-out spend (your share only), a monthly Night Budget, and simple insights.
@@ -132,7 +132,7 @@ export default function MyMoneyScreen({ onBack, onProfile, onMemories, onYourDat
 
   return (
     <View style={styles.page}>
-      <NightSky height={260} />
+      <GlowBg />
       <ScrollView
         contentContainerStyle={styles.pad}
         showsVerticalScrollIndicator={false}

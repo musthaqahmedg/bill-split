@@ -4,6 +4,7 @@ import { Animated, Easing, Modal, ScrollView, StyleSheet, TouchableOpacity, View
 import { Text } from '../services/SoraText';
 import { LEVELS, levelOf, myXp } from '../services/xp';
 import { C } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 const SEEN = 'vibeout.level';
 
@@ -56,6 +57,7 @@ export default function LevelCard({ refreshKey }) {
 
       <Modal visible={open} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setOpen(false)}>
         <View style={styles.page}>
+          <GlowBg />
           <View style={styles.pageTop}>
             <Text style={styles.pageTitle}>{lv.emoji} {lv.name}</Text>
             <TouchableOpacity onPress={() => setOpen(false)}>

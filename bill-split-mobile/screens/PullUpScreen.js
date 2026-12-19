@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text, TextInput } from '../services/SoraText';
-import NightSky from '../components/NightSky';
 import { recentFriends } from '../services/bills';
 import { myFriends } from '../services/friends';
 import { show } from '../services/names';
@@ -9,6 +8,7 @@ import { createParty } from '../services/parties';
 import { findPlaces, getMyLocation, openStatus, placeDetails, showKm } from '../services/places';
 import { menuSummary } from '../services/menus';
 import { C, F, STICK } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 import { eventsNear, eventWhen } from '../services/events';
 import { Image, Linking } from 'react-native';
 import BookTable from './BookTable';
@@ -183,7 +183,7 @@ export default function PullUpScreen({ initialVibe = 'restaurants', bookOnly = f
 
   return (
     <KeyboardAvoidingView style={styles.page} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <NightSky height={240} />
+      <GlowBg />
       <ScrollView contentContainerStyle={styles.pad} keyboardShouldPersistTaps="handled">
         <TouchableOpacity onPress={step > 0 ? () => setStep(step - 1) : onBack} hitSlop={10}>
           <Text style={styles.back}>‹ Back</Text>

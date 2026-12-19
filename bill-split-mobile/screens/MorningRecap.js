@@ -7,6 +7,7 @@ import { badgeOf } from '../services/parties';
 import { kindOf } from '../services/partyKinds';
 import { listPhotos } from '../services/photos';
 import { C, F, BRAND } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 import { nightLength } from '../services/when';
 import NightRecap from './NightRecap';
 
@@ -60,6 +61,7 @@ export default function MorningRecap({ visible, onClose, party }) {
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="fullScreen" onRequestClose={onClose}>
       <View style={styles.page}>
+        <GlowBg />
         <View style={styles.top}>
           <TouchableOpacity onPress={onClose} hitSlop={10}>
             <Text style={styles.close}>✕ Close</Text>

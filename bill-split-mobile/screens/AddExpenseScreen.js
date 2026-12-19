@@ -7,6 +7,7 @@ import KeyboardDone from './KeyboardDone';
 import { fmt, paidBy, splitShares } from '../services/manualSplit';
 import { deleteGroupExpense, saveGroupExpense } from '../services/groupExpenses';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 import { pickAndReadPayment } from '../services/paymentShot';
 import { groupCatFrom } from '../services/quickSpend';
 import { recallCat, rememberCat } from '../services/payeeMemory';
@@ -160,6 +161,7 @@ export default function AddExpenseScreen({ groupId, groupName, people, expense, 
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <GlowBg />
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <TouchableOpacity onPress={onBack} hitSlop={10}>
           <Text style={styles.back}>‹ Back</Text>

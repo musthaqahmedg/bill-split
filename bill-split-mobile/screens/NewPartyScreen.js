@@ -15,6 +15,7 @@ import { createParty, sharesFor, updateParty } from '../services/parties';
 import { KINDS, kindOf } from '../services/partyKinds';
 import KeyboardDone, { DONE_ID } from './KeyboardDone';
 import { C, F } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 import { Linking } from 'react-native';
 import { NEEDS, planItems, planTotal, prepTips, shopLink } from '../services/houseplan';
 import { supabase } from '../services/supabaseClient';
@@ -291,6 +292,7 @@ export default function NewPartyScreen({ onBack, onCreated, group = null, editin
 
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <GlowBg />
       <TouchableOpacity onPress={() => (step > 0 ? go(step - 1) : leave())}>
         <Text style={styles.back}>‹ Back</Text>
       </TouchableOpacity>

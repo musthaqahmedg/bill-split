@@ -4,6 +4,7 @@ import { ActivityIndicator, Alert, Linking, ScrollView, StyleSheet, TouchableOpa
 import { Text } from '../services/SoraText';
 import { supabase } from '../services/supabaseClient';
 import { C, F, BRAND } from '../services/theme';
+import GlowBg from '../components/GlowBg';
 
 // ✍️ Privacy notice + consent (India DPDP Act 2023 / Rules 2025).
 // Shown once to everyone (guests too) before we use their data, and again if the notice changes.
@@ -61,6 +62,7 @@ export default function ConsentScreen({ onDone, onDecline }) {
 
   return (
     <View style={styles.page}>
+      <GlowBg />
       <ScrollView contentContainerStyle={styles.pad} showsVerticalScrollIndicator={false}>
         <Text style={styles.kicker}>Before we start</Text>
         <Text style={styles.title}>🔒 Your privacy</Text>
