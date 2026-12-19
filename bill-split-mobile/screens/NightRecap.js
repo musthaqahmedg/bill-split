@@ -40,10 +40,10 @@ export default function NightRecap({ visible, onClose, party, photos }) {
       for (const p of (photos || []).slice(0, 6)) out.push({ bg: '#000', photo: p.url, small: `📸 ${p.uploader_name}` });
       // 🗺️ Where the night went
       const stops = (Array.isArray(party.stops) ? party.stops : []).filter((x) => x && x.name);
-      if (stops.length > 1) out.push({ bg: '#A855F7', emoji: '🗺️', big: `${stops.length} stops`, lines: stops.map((x, n) => `${n + 1}. ${x.name}${x.time ? ` · ${x.time}` : ''}`) });
+      if (stops.length > 1) out.push({ bg: C.accent, emoji: '🗺️', big: `${stops.length} stops`, lines: stops.map((x, n) => `${n + 1}. ${x.name}${x.time ? ` · ${x.time}` : ''}`) });
       // 😎 Badges of the night
       const badged = members.map((m) => [m, badgeOf(m, members, party)]).filter(([, b]) => b && b !== '🎟️ Host');
-      if (badged.length) out.push({ bg: '#E879F9', emoji: '😎', big: 'Badges of the night', lines: badged.slice(0, 6).map(([m, b]) => `${show(m.name)} — ${b}`) });
+      if (badged.length) out.push({ bg: C.pink, emoji: '😎', big: 'Badges of the night', lines: badged.slice(0, 6).map(([m, b]) => `${show(m.name)} — ${b}`) });
       const brought = list.filter((x) => x.claimed_name);
       if (brought.length) out.push({ bg: '#55E0F0', emoji: '🛒', big: 'Who brought what', lines: brought.slice(0, 6).map((x) => `${x.name.split(' · ')[0]} — ${x.claimed_name === 'Me' ? 'host' : x.claimed_name}`) });
       const msgs = chat.filter((m) => m.kind === 'text' && !m.poll_id).length;
@@ -54,7 +54,7 @@ export default function NightRecap({ visible, onClose, party, photos }) {
       if (bills.length) {
         const total = bills.reduce((a, b) => a + (Number(b.total) || 0), 0);
         const mine = bills.reduce((a, b) => a + (Number(((b.bill_participants || []).find((p) => p.name === 'Me') || {}).amount_due) || 0), 0);
-        out.push({ bg: '#22C55E', emoji: '🧾', big: `${inr(total)} spent`, small: `${bills.length} bill${bills.length === 1 ? '' : 's'} · your share ${inr(mine)} · split to the rupee 😎` });
+        out.push({ bg: C.green, emoji: '🧾', big: `${inr(total)} spent`, small: `${bills.length} bill${bills.length === 1 ? '' : 's'} · your share ${inr(mine)} · split to the rupee 😎` });
       } else if (party.split_mode === 'treat') out.push({ bg: '#FBBF24', emoji: '🎁', big: 'It was a treat!', small: 'Someone paid for everyone 💜' });
       else if (budget) {
         const owing = members.filter((m) => m.name !== 'Me' && Number(m.share) > 0);
@@ -68,7 +68,7 @@ export default function NightRecap({ visible, onClose, party, photos }) {
         bg: '#A98BFF', emoji: '🏠', big: `${home} got home safe`,
         small: [first ? `🏆 First home: ${show(first.name)} at ${new Date(first.home_at).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' })}` : null, driver ? `🛡️ ${show(driver.name)} was the driver. Legend.` : null].filter(Boolean).join('\n') || 'Safe nights only 💙',
       });
-      out.push({ bg: '#0E0E13', emoji: '✨', big: 'What a night', small: `Planned on ${BRAND.name}`, end: true });
+      out.push({ bg: C.onLime, emoji: '✨', big: 'What a night', small: `Planned on ${BRAND.name}`, end: true });
       setSlides(out);
     })();
     return () => {
@@ -159,7 +159,7 @@ const styles = StyleSheet.create({
   names: { color: '#fff', fontSize: 18, textAlign: 'center', marginTop: 16, lineHeight: 28, fontWeight: '600' },
   line: { color: '#fff', fontSize: 18, marginTop: 8, fontWeight: '500' },
   shareBtn: { marginTop: 28, backgroundColor: '#fff', borderRadius: 24, paddingVertical: 13, paddingHorizontal: 26, zIndex: 20 },
-  shareText: { color: '#0E0E13', fontSize: 16, fontWeight: '700' },
+  shareText: { color: C.onLime, fontSize: 16, fontWeight: '700' },
   taps: { ...StyleSheet.absoluteFillObject, flexDirection: 'row', top: 110, bottom: 140 },
   tapHalf: { flex: 1 },
 });

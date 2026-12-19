@@ -161,7 +161,7 @@ export default function MyMoneyScreen({ onBack, onProfile, onMemories, onYourDat
             ['📸', 'Memories', C.pink, onMemories],
             ['🫶', 'Friends', C.cyan, onFriends],
             ['👥', 'Groups', '#FFD84D', onGroups],
-            ['🎁', 'Invite', '#FFB3D9', onInvite],
+            ['🎁', 'Invite', C.pink, onInvite],
             ['⚙️', 'Profile', C.lime, onProfile],
             ['🔒', 'Your data', C.cyan, onYourData],
             ['💡', 'Help', '#7CFFB2', onHelp],
@@ -200,7 +200,7 @@ export default function MyMoneyScreen({ onBack, onProfile, onMemories, onYourDat
                 </TouchableOpacity>
                 <Text style={styles.quickLabel}>QUICK ADD</Text>
                 <View style={styles.quick}>
-                  {[['drinks', C.lime], ['cab', C.pink], ['snacks', '#FFB347'], ['entry', C.violet], ['other', null]].map(([k, col]) => (
+                  {[['drinks', C.lime], ['cab', C.pink], ['snacks', C.orange], ['entry', C.violet], ['other', null]].map(([k, col]) => (
                     <TouchableOpacity key={k} style={[styles.quickChip, col ? { backgroundColor: col } : styles.quickOther]} onPress={() => { setAddCat(k); setAdding(true); }} activeOpacity={0.85}>
                       <Text style={[styles.quickText, !col && { color: C.text }]}>{EXPENSE_CATS[k].emoji} {k === 'snacks' ? 'Late-night food' : EXPENSE_CATS[k].label}</Text>
                     </TouchableOpacity>
@@ -280,7 +280,7 @@ export default function MyMoneyScreen({ onBack, onProfile, onMemories, onYourDat
             const rows = [{ label: '🍽️ Nights out (your bill shares)', amount: s.spent - extrasSum }, ...s.extras.map((x) => ({ label: `${EXPENSE_CATS[x.category].emoji} ${EXPENSE_CATS[x.category].label}`, amount: x.amount }))]
               .filter((x) => x.amount > 0)
               .sort((a, b) => b.amount - a.amount);
-            const COLS = [C.violet, C.pink, C.lime, C.cyan, '#FFB347', '#FF8A3D'];
+            const COLS = [C.violet, C.pink, C.lime, C.cyan, C.orange, '#FF8A3D'];
             return (
               <View style={styles.card}>
                 <View style={styles.heroTop}>

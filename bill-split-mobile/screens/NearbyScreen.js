@@ -120,9 +120,9 @@ export default function NearbyScreen({ onBack, initialCategory = 'restobars', ti
 
   // 🎨 poster colour per kind of place (Gautham's "Trending" cards, without photos)
   const POSTER = {
-    restaurant: '#EF4444', fast_food: '#F97316', food_court: '#F97316', bar: '#F59E0B', pub: '#D97706', nightclub: '#A855F7',
-    cafe: '#B45309', hotel: '#3B82F6', cinema: '#E11D48', resort: '#14B8A6', guest_house: '#0EA5E9', attraction: '#22C55E',
-    viewpoint: '#16A34A', beach: '#06B6D4', waterfall: '#0891B2', park: '#22C55E', museum: '#6366F1', fort: '#78716C',
+    restaurant: C.pink, fast_food: C.orange, food_court: C.orange, bar: C.amber, pub: C.amber, nightclub: C.accent,
+    cafe: C.amber, hotel: C.violet, cinema: C.pink, resort: C.cyan, guest_house: C.cyan, attraction: C.green,
+    viewpoint: C.green, beach: C.cyan, waterfall: C.cyan, park: C.green, museum: C.violet, fort: C.faint,
   };
   // Final UX: solid neon poster blocks with dark text, colour rotates down the list
   const NEON = [C.lime, C.violet, C.pink, C.cyan, '#FFD84D'];
@@ -142,8 +142,8 @@ export default function NearbyScreen({ onBack, initialCategory = 'restobars', ti
               </View>
             ) : null}
             {st ? (
-              <View style={[styles.tag, { backgroundColor: st.soon ? '#FBBF24' : st.open ? '#0E0E12' : '#7F1D1D' }]}>
-                <Text style={[styles.tagText, { color: st.open && !st.soon ? C.lime : '#fff' }]}>{st.soon ? 'Closing soon' : st.open ? 'Open now' : 'Closed'}</Text>
+              <View style={[styles.tag, { backgroundColor: st.soon ? C.amber : st.open ? C.bg : C.red }]}>
+                <Text style={[styles.tagText, { color: st.open && !st.soon ? C.lime : C.onLime }]}>{st.soon ? 'Closing soon' : st.open ? 'Open now' : 'Closed'}</Text>
               </View>
             ) : null}
           </View>
@@ -329,7 +329,7 @@ const styles = StyleSheet.create({
   poster: { borderRadius: 18, padding: 16, minHeight: 150, justifyContent: 'flex-end', overflow: 'hidden', borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   posterEmoji: { position: 'absolute', right: 12, top: 10, fontSize: 70 },
   posterTags: { position: 'absolute', left: 12, top: 12, flexDirection: 'row' },
-  tag: { backgroundColor: '#0E0E12', borderRadius: 10, paddingVertical: 3, paddingHorizontal: 8, marginRight: 6 },
+  tag: { backgroundColor: C.onLime, borderRadius: 10, paddingVertical: 3, paddingHorizontal: 8, marginRight: 6 },
   tagText: { color: C.text, fontSize: 11, fontWeight: '800' },
   posterName: { fontFamily: F.display, color: C.onLime, fontSize: 22, lineHeight: 26, marginTop: 40, marginRight: 70 },
   posterArea: { color: C.onLime, opacity: 0.75, fontSize: 13, fontWeight: '700', marginTop: 3 },

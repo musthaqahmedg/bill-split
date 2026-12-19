@@ -15,7 +15,7 @@ import { useFriendsActive } from '../services/active';
 const time = (iso) => new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
 
 // Colour for each friend's name, so the chat is easy to follow
-const NAME_COLORS = ['#F472B6', '#34D399', '#FBBF24', '#A98BFF', '#C6FF3D', '#FB923C', '#2DD4BF'];
+const NAME_COLORS = [C.pink, '#34D399', '#FBBF24', '#A98BFF', C.lime, C.orange, C.cyan];
 const colorFor = (name) => NAME_COLORS[[...name].reduce((a, ch) => a + ch.charCodeAt(0), 0) % NAME_COLORS.length];
 
 export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBooking }) {
@@ -288,7 +288,7 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
 
       {/* 🏷️ Quick sticker replies (v14) */}
       <View style={styles.stickers}>
-        {[['HOT! 🔥', C.lime], ['OK! 👌', C.cyan], ['THANKS 🙏', '#FFB347'], ["THAT'S LIT! 🤟", C.pink]].map(([t, col]) => (
+        {[['HOT! 🔥', C.lime], ['OK! 👌', C.cyan], ['THANKS 🙏', C.orange], ["THAT'S LIT! 🤟", C.pink]].map(([t, col]) => (
           <TouchableOpacity key={t} style={[styles.stick, { backgroundColor: col }]} onPress={() => send(t)} disabled={sending} activeOpacity={0.8}>
             <Text style={styles.stickText}>{t}</Text>
           </TouchableOpacity>

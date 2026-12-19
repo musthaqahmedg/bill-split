@@ -60,7 +60,7 @@ const eventFits = (e, w, now = new Date()) => {
   }
   return true;
 };
-const HUES = [C.lime, C.pink, C.violet, C.cyan, '#FFD84D', '#7CFFB2', '#FF8A3D', '#FFB3D9'];
+const HUES = [C.lime, C.pink, C.violet, C.cyan, '#FFD84D', '#7CFFB2', '#FF8A3D', C.pink];
 const hue = (name) => HUES[((name || '?').charCodeAt(0) || 0) % HUES.length];
 const dayText = (d) => d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
 
@@ -477,7 +477,7 @@ const styles = StyleSheet.create({
   bookBtn: { flex: 1, borderWidth: 2, borderColor: C.cyan, borderRadius: 14, paddingVertical: 9, alignItems: 'center' },
   bookBtnText: { color: C.cyan, fontSize: 15, fontWeight: '900' },
   eventCard: { backgroundColor: C.card, borderRadius: 22, overflow: 'hidden', marginBottom: 12, borderWidth: 2, borderColor: C.violet },
-  eventPoster: { width: '100%', height: 150, backgroundColor: '#2A1B5E' },
+  eventPoster: { width: '100%', height: 150, backgroundColor: C.cardHi },
   eventWhen: { fontFamily: F.pixel, color: C.lime, fontSize: 11 },
   eventTitle: { fontFamily: F.display, color: C.text, fontSize: 22, marginTop: 4 },
   pickedBox: { backgroundColor: C.cardHi, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 14, marginBottom: 14 },

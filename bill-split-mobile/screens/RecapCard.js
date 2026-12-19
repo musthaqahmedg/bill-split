@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Modal, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../services/SoraText';
 import { captureRef } from 'react-native-view-shot';
-import { F, BRAND } from '../services/theme';
+import { C, F, BRAND } from '../services/theme';
 
 const inr = (n) => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
 
@@ -130,25 +130,25 @@ export default function RecapCard({ bill, visible, onClose }) {
 
 const styles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'center', alignItems: 'center', padding: 20 },
-  card: { width: 330, backgroundColor: '#18181F', borderRadius: 24, padding: 24, borderWidth: 1, borderColor: '#2B2B36' },
-  kicker: { color: '#C6FF3D', fontSize: 13, fontWeight: '700', letterSpacing: 1.5 },
+  card: { width: 330, backgroundColor: C.card, borderRadius: 24, padding: 24, borderWidth: 1, borderColor: C.border },
+  kicker: { color: C.lime, fontSize: 13, fontWeight: '700', letterSpacing: 1.5 },
   place: { color: '#fff', fontSize: 28, fontWeight: '800', marginTop: 8 },
-  date: { color: '#A6A6B4', fontSize: 15, marginTop: 4 },
-  stats: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 20, backgroundColor: '#22222B', borderRadius: 16, padding: 14 },
+  date: { color: C.sub, fontSize: 15, marginTop: 4 },
+  stats: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 20, backgroundColor: C.cardHi, borderRadius: 16, padding: 14 },
   stat: { alignItems: 'center', flex: 1 },
   statBig: { fontFamily: F.bold, color: '#fff', fontSize: 16 },
-  statLabel: { color: '#A6A6B4', fontSize: 13, marginTop: 2 },
-  crew: { color: '#E6DAFF', fontSize: 15, marginTop: 16, lineHeight: 20 },
+  statLabel: { color: C.sub, fontSize: 13, marginTop: 2 },
+  crew: { color: C.sub, fontSize: 15, marginTop: 16, lineHeight: 20 },
   awards: { marginTop: 16 },
-  award: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#22222B', borderRadius: 14, padding: 10, marginBottom: 8 },
+  award: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.cardHi, borderRadius: 14, padding: 10, marginBottom: 8 },
   awardEmoji: { fontSize: 28, marginRight: 12 },
   awardText: { flex: 1 },
-  awardTitle: { color: '#C6FF3D', fontSize: 13, fontWeight: '700' },
+  awardTitle: { color: C.lime, fontSize: 13, fontWeight: '700' },
   awardName: { color: '#fff', fontSize: 16, fontWeight: '700', marginTop: 2 },
-  footer: { color: '#73737F', fontSize: 11, textAlign: 'center', marginTop: 14 },
+  footer: { color: C.faint, fontSize: 11, textAlign: 'center', marginTop: 14 },
   buttons: { flexDirection: 'row', width: 330, marginTop: 16 },
   closeBtn: { flex: 1, padding: 14, borderRadius: 10, alignItems: 'center', backgroundColor: '#fff', marginRight: 10 },
-  closeText: { color: '#333', fontSize: 16, fontWeight: '600' },
+  closeText: { color: C.onLime, fontSize: 16, fontWeight: '600' },
   shareBtn: { flex: 1, padding: 14, borderRadius: 10, alignItems: 'center', backgroundColor: '#8B5CF6' },
   shareText: { color: '#fff', fontSize: 16, fontWeight: '700' },
 });

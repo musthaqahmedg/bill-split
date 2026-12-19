@@ -36,7 +36,7 @@ const IDEAS = [
 const TICKETS = [
   { key: 'early', name: 'EARLY BIRD', per: 500, note: 'Chill & cheap', color: '#E2FF3B' },
   { key: 'regular', name: 'REGULAR', per: 1000, note: 'The usual', color: '#55E0F0' },
-  { key: 'owl', name: 'NIGHT OWL', per: 2000, note: 'Going big', color: '#FFB3D9' },
+  { key: 'owl', name: 'NIGHT OWL', per: 2000, note: 'Going big', color: C.pink },
   { key: 'vip', name: 'VIP TABLE', per: 5000, note: 'All out, seats for the squad', color: '#FFD84D' },
 ];
 const FUN = [
@@ -666,7 +666,7 @@ const styles = StyleSheet.create({
   draftSub: { color: C.sub, fontSize: 13, marginTop: 2 },
   draftBtns: { flexDirection: 'row', marginTop: 10 },
   draftGo: { backgroundColor: C.amber, borderRadius: 14, paddingVertical: 7, paddingHorizontal: 14, marginRight: 8 },
-  draftGoText: { color: '#2A1B00', fontSize: 15, fontWeight: '800' },
+  draftGoText: { color: C.onLime, fontSize: 15, fontWeight: '800' },
   draftNo: { borderWidth: 1, borderColor: C.border, borderRadius: 14, paddingVertical: 7, paddingHorizontal: 14 },
   draftNoText: { color: C.sub, fontSize: 15, fontWeight: '600' },
   back: { color: C.lime, fontSize: 16, marginBottom: 12 },

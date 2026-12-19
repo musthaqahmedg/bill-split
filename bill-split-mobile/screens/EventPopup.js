@@ -153,8 +153,8 @@ export default function EventPopup({ visible, events, start = 0, onClose, onRemi
 const styles = StyleSheet.create({
   dim: { flex: 1, backgroundColor: 'rgba(8,8,12,0.88)', justifyContent: 'center', alignItems: 'center' },
   card: { backgroundColor: C.card, borderRadius: 24, borderWidth: 3, borderColor: C.lime, overflow: 'hidden' },
-  poster: { backgroundColor: '#2A1B5E' },
-  skeleton: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', backgroundColor: '#3B1FE0' },
+  poster: { backgroundColor: C.cardHi },
+  skeleton: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', backgroundColor: C.accent },
   skelText: { fontFamily: F.pixel, color: C.lime, fontSize: 16 },
   body: { padding: 16 },
   row: { flexDirection: 'row', alignItems: 'center' },

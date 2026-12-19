@@ -21,3 +21,18 @@ test('every fontSize is on the approved scale', () => {
   }
   assert.deepEqual(hits, []);
 });
+
+// 🌈 Colours (19 Dec): outside the 12 approved design screens, raw colours must be palette colours from services/theme.js.
+import { C, HUES, G } from '../services/theme.js';
+const OK = new Set([...Object.values(C), ...HUES, ...Object.values(G).flat(), '#FFF', '#FFFFFF', '#000', '#000000', '#25D366' /* WhatsApp green */].map((h) => h.toUpperCase()));
+const DESIGNED = /(IntroStory|Splash|WelcomeScreen|LoginScreen|HomeScreen|DiscoverScreen|SquadScreen|NightMode|MeScreen|TabBar|NightSky|Grad|QRCode)\.js$/;
+
+test('no colours from the old look outside the palette', () => {
+  const hits = [];
+  for (const f of files.filter((x) => !DESIGNED.test(x) && x !== 'App.tsx')) {
+    readFileSync(f, 'utf8').split('\n').forEach((line, i) => {
+      for (const m of line.matchAll(/['"](#[0-9A-Fa-f]{3,8})['"]/g)) if (!OK.has(m[1].toUpperCase())) hits.push(`${f}:${i + 1} (${m[1]})`);
+    });
+  }
+  assert.deepEqual(hits, []);
+});

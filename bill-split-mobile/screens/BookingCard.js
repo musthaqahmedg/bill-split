@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
   small: { borderRadius: 12, paddingVertical: 8, paddingHorizontal: 12, marginRight: 8, marginBottom: 6, backgroundColor: 'rgba(255,255,255,0.08)' },
   smallOk: { backgroundColor: C.green },
   smallText: { color: C.text, fontSize: 13, fontWeight: '600' },
-  smallTextDark: { color: '#06281C', fontSize: 13, fontWeight: '700' },
+  smallTextDark: { color: C.onLime, fontSize: 13, fontWeight: '700' },
   btn: { backgroundColor: C.accent, borderRadius: 14, padding: 14, alignItems: 'center', marginTop: 10 },
   btnText: { color: '#fff', fontSize: 15, fontWeight: '600' },
   btnSub: { color: 'rgba(255,255,255,0.75)', fontSize: 13, marginTop: 2 },

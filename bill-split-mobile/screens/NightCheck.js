@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
   chip: { borderWidth: 1, borderColor: C.border, borderRadius: 12, paddingVertical: 4, paddingHorizontal: 9, marginRight: 6, marginBottom: 6 },
   chipOn: { backgroundColor: C.green, borderColor: C.green },
   chipText: { color: C.sub, fontSize: 13, fontWeight: '700' },
-  chipTextOn: { color: '#06281C' },
+  chipTextOn: { color: C.onLime },
   driverRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 6 },
   change: { color: C.accentSoft, fontSize: 13, fontWeight: '700' },
   btn: { backgroundColor: C.accent, borderRadius: 12, paddingVertical: 12, alignItems: 'center', marginTop: 10 },

@@ -58,8 +58,8 @@ function Printer({ code, onShare, onLink, sharing }) {
         <Text style={tk.pTitle}>Earn +{INVITE_XP} XP</Text>
         <Text style={tk.pSub}>for every friend who makes their first plan</Text>
         <View style={tk.lights}>
-          <View style={[tk.light, { backgroundColor: state === 'printing' ? C.lime : '#3A3A44' }]} />
-          <View style={[tk.light, { backgroundColor: state === 'done' ? C.pink : '#3A3A44' }]} />
+          <View style={[tk.light, { backgroundColor: state === 'printing' ? C.lime : C.disabled }]} />
+          <View style={[tk.light, { backgroundColor: state === 'done' ? C.pink : C.disabled }]} />
         </View>
         <TouchableOpacity style={[tk.printBtn, state !== 'idle' && { opacity: 0.5 }]} onPress={print} disabled={state !== 'idle'} activeOpacity={0.85}>
           <Text style={tk.printText}>{state === 'idle' ? 'TAP TO PRINT YOUR TICKET' : state === 'printing' ? 'PRINTING…' : 'PRINTED ✓'}</Text>
@@ -223,14 +223,14 @@ const styles = StyleSheet.create({
 });
 
 const tk = StyleSheet.create({
-  printer: { backgroundColor: '#1F1D26', borderRadius: 26, borderWidth: 2, borderColor: '#2E2B38', paddingTop: 22, paddingHorizontal: 18, paddingBottom: 0, alignItems: 'center' },
+  printer: { backgroundColor: C.card, borderRadius: 26, borderWidth: 2, borderColor: C.border, paddingTop: 22, paddingHorizontal: 18, paddingBottom: 0, alignItems: 'center' },
   pTitle: { fontFamily: F.display, color: C.text, fontSize: 28 },
   pSub: { color: C.sub, fontSize: 15, marginTop: 4, textAlign: 'center' },
   lights: { flexDirection: 'row', marginTop: 14 },
   light: { width: 10, height: 10, borderRadius: 5, marginHorizontal: 5 },
   printBtn: { backgroundColor: C.pink, borderRadius: 16, paddingVertical: 14, alignSelf: 'stretch', alignItems: 'center', marginTop: 14 },
   printText: { fontFamily: F.pixel, color: '#FFFFFF', fontSize: 13, letterSpacing: 1 },
-  slot: { height: 12, alignSelf: 'stretch', marginHorizontal: 24, marginTop: 18, marginBottom: 10, borderRadius: 6, backgroundColor: '#050507', borderTopWidth: 2, borderTopColor: '#000' },
+  slot: { height: 12, alignSelf: 'stretch', marginHorizontal: 24, marginTop: 18, marginBottom: 10, borderRadius: 6, backgroundColor: C.onLime, borderTopWidth: 2, borderTopColor: '#000' },
   ticket: { width: 290, height: TICKET_H, backgroundColor: C.lime, borderRadius: 18, padding: 18, overflow: 'hidden' },
   notch: { position: 'absolute', top: 108, width: 22, height: 22, borderRadius: 11, backgroundColor: C.bg },
   topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },

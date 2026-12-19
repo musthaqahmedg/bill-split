@@ -6,7 +6,7 @@ import { CHARADES, DARES, HOT_SEAT, MOST_LIKELY, NEVER, REVEAL, TRUTHS, WHEEL_RE
 import { getProfile } from '../services/profile';
 import { C, F } from '../services/theme';
 
-const COLORS = ['#8B5CF6', '#FF4FA0', '#55E0F0', '#FBBF24', '#34D399', '#A98BFF', '#F87171', '#A3E635'];
+const COLORS = ['#8B5CF6', '#FF4FA0', '#55E0F0', '#FBBF24', '#34D399', '#A98BFF', '#F87171', C.lime];
 
 // 🎮 Party games: spin the wheel, never have I ever, truth or dare, charades
 export default function PartyGames({ visible, onClose, party }) {
@@ -40,7 +40,7 @@ export default function PartyGames({ visible, onClose, party }) {
     { key: 'tod', emoji: '🎭', name: 'Truth or dare', sub: 'Pass the phone around', color: '#FFD84D' },
     { key: 'charades', emoji: '🤫', name: 'Charades', sub: 'Act it out, 60 seconds', color: '#FF8A3D' },
     { key: 'likely', emoji: '👉', name: 'Most likely to…', sub: 'Point at the friend', color: '#7CFFB2' },
-    { key: 'rather', emoji: '🤔', name: 'Would you rather', sub: 'Pick a side, defend it', color: '#FFB3D9' },
+    { key: 'rather', emoji: '🤔', name: 'Would you rather', sub: 'Pick a side, defend it', color: C.pink },
   ];
 
   return (
@@ -80,7 +80,7 @@ export default function PartyGames({ visible, onClose, party }) {
         {game === 'reveal' && <Reveal players={players} onPost={post} />}
         {game === 'hot' && <HotSeat players={players} />}
         {game === 'wheel' && <Wheel players={players} onPost={post} />}
-        {game === 'never' && <Deck title="🙋 Never have I ever" cards={NEVER} color="#EC4899" hint="Put a finger down if you have 😅" />}
+        {game === 'never' && <Deck title="🙋 Never have I ever" cards={NEVER} color={C.pink} hint="Put a finger down if you have 😅" />}
         {game === 'tod' && <TruthOrDare players={players} />}
         {game === 'charades' && <Charades />}
         {game === 'likely' && <MostLikely players={players} onPost={post} />}
@@ -121,7 +121,7 @@ function Reveal({ players, onPost }) {
     <ScrollView contentContainerStyle={styles.center} keyboardShouldPersistTaps="handled">
       <Text style={styles.gameTitle}>🃏 Reveal together</Text>
       <View style={[styles.bigCard, { backgroundColor: '#E2FF3B', minHeight: 150 }]}>
-        <Text style={[styles.bigCardText, { color: '#0E0E12' }]}>{prompt}</Text>
+        <Text style={[styles.bigCardText, { color: C.onLime }]}>{prompt}</Text>
       </View>
 
       {typing ? (
@@ -197,14 +197,14 @@ function HotSeat({ players }) {
       {time ? <Text style={[styles.timer, time <= 10 && { color: C.red }]}>{time}s</Text> : null}
       <View style={[styles.bigCard, { backgroundColor: '#FF4FA0' }]}>
         <Text style={styles.cardKind}>ASK THEM</Text>
-        <Text style={[styles.bigCardText, { color: '#0E0E12' }]}>{q}</Text>
+        <Text style={[styles.bigCardText, { color: C.onLime }]}>{q}</Text>
       </View>
       <View style={styles.todRow}>
         <TouchableOpacity style={[styles.todBtn, { backgroundColor: C.cardHi }]} onPress={() => setQ((c) => pick(HOT_SEAT, c))}>
           <Text style={[styles.todText, { color: C.text, fontSize: 16 }]}>Next question</Text>
         </TouchableOpacity>
         <TouchableOpacity style={[styles.todBtn, { backgroundColor: C.lime }]} onPress={time ? nextPlayer : start}>
-          <Text style={[styles.todText, { color: '#0E0E12', fontSize: 16 }]}>{time ? 'Next player ›' : 'Start 60s ⏱️'}</Text>
+          <Text style={[styles.todText, { color: C.onLime, fontSize: 16 }]}>{time ? 'Next player ›' : 'Start 60s ⏱️'}</Text>
         </TouchableOpacity>
       </View>
       {!time ? (
@@ -339,7 +339,7 @@ function MostLikely({ players, onPost }) {
     <ScrollView contentContainerStyle={styles.center}>
       <Text style={styles.gameTitle}>👉 Most likely to…</Text>
       <Text style={styles.sub}>3, 2, 1… everyone point!</Text>
-      <View style={[styles.bigCard, { backgroundColor: '#A855F7' }]}>
+      <View style={[styles.bigCard, { backgroundColor: C.accent }]}>
         <Text style={styles.bigCardText}>{card}</Text>
       </View>
       <View style={styles.names}>
@@ -459,7 +459,7 @@ function Charades() {
               <Text style={styles.todText}>Skip ⏭️</Text>
             </TouchableOpacity>
             <TouchableOpacity style={[styles.todBtn, { backgroundColor: C.green }]} onPress={() => next(true)}>
-              <Text style={[styles.todText, { color: '#06281C' }]}>Got it ✅</Text>
+              <Text style={[styles.todText, { color: C.onLime }]}>Got it ✅</Text>
             </TouchableOpacity>
           </View>
         </>
