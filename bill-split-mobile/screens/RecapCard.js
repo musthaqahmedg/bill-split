@@ -130,7 +130,7 @@ export default function RecapCard({ bill, visible, onClose }) {
 
 const styles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'center', alignItems: 'center', padding: 20 },
-  card: { width: 330, backgroundColor: C.card, borderRadius: 24, padding: 24, borderWidth: 1, borderColor: C.border },
+  card: { width: 330, backgroundColor: C.glass, borderRadius: 24, padding: 24, borderWidth: 1, borderColor: C.border },
   kicker: { color: C.lime, fontSize: 13, fontWeight: '700', letterSpacing: 1.5 },
   place: { color: '#fff', fontSize: 28, fontWeight: '800', marginTop: 8 },
   date: { color: C.sub, fontSize: 15, marginTop: 4 },

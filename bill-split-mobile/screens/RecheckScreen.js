@@ -202,12 +202,12 @@ export default function RecheckScreen({ items, bill, onBack, onNext }) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: C.bg, paddingTop: 60, paddingHorizontal: 20, paddingBottom: 30 },
+  container: { flex: 1, backgroundColor: C.bg, paddingTop: 60, paddingHorizontal: 22, paddingBottom: 30 },
   back: { color: C.accentSoft, fontSize: 16, marginBottom: 10 },
   title: { fontFamily: F.display, fontSize: 22, color: C.text },
   sub: { color: C.sub, fontSize: 15, marginTop: 4, marginBottom: 15 },
   list: { flex: 1 },
-  card: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 12, marginBottom: 10 },
+  card: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 12, marginBottom: 10 },
   nameRow: { flexDirection: 'row', alignItems: 'center' },
   name: { flex: 1, fontSize: 16, fontWeight: '700', paddingVertical: 6, marginRight: 8, color: C.text },
   kindTag: { backgroundColor: C.cardHi, borderRadius: 14, paddingVertical: 5, paddingHorizontal: 10 },
@@ -221,13 +221,13 @@ const styles = StyleSheet.create({
   remove: { color: C.red, fontSize: 15 },
   addBtn: { borderWidth: 1, borderColor: C.accent, borderStyle: 'dashed', borderRadius: 16, padding: 14, alignItems: 'center', marginBottom: 15 },
   addText: { color: C.accentSoft, fontSize: 15, fontWeight: '700' },
-  summary: { backgroundColor: C.card, borderRadius: 16, padding: 16, marginBottom: 20 },
+  summary: { backgroundColor: C.glass, borderRadius: 16, padding: 16, marginBottom: 20, borderWidth: 1, borderColor: C.border },
   sumRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
   sumLabel: { fontSize: 15, fontWeight: '700', color: C.text },
   totalInput: { borderBottomWidth: 1, borderBottomColor: C.border, minWidth: 90, fontSize: 16, fontWeight: '700', paddingVertical: 2, textAlign: 'right', color: C.text },
   extras: { color: C.sub, fontSize: 13, marginTop: 4 },
-  button: { backgroundColor: C.accent, padding: 16, borderRadius: 14, alignItems: 'center' },
-  buttonText: { color: '#fff', fontSize: 16, fontWeight: '800' },
-  doneBar: { backgroundColor: C.card, borderTopWidth: 1, borderTopColor: C.border, paddingVertical: 10, paddingHorizontal: 16, alignItems: 'flex-end' },
+  button: { backgroundColor: C.lime, padding: 16, borderRadius: 26, alignItems: 'center' },
+  buttonText: { color: C.onLime, fontSize: 16, fontWeight: '800' },
+  doneBar: { backgroundColor: C.glass, borderTopWidth: 1, borderTopColor: C.border, paddingVertical: 10, paddingHorizontal: 16, alignItems: 'flex-end', borderWidth: 1, borderColor: C.border },
   doneText: { color: C.accentSoft, fontSize: 18, fontWeight: '700' },
 });

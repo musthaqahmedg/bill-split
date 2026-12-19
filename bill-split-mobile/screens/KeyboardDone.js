@@ -38,6 +38,6 @@ export default function KeyboardDone() {
 
 const styles = StyleSheet.create({
   bar: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'flex-end', paddingHorizontal: 16, paddingBottom: 8 },
-  btn: { backgroundColor: C.accent, borderRadius: 18, paddingVertical: 8, paddingHorizontal: 16, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 6, elevation: 4 },
-  done: { color: '#fff', fontSize: 15, fontWeight: '800' },
+  btn: { backgroundColor: C.lime, borderRadius: 26, paddingVertical: 8, paddingHorizontal: 16, shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 6, elevation: 4 },
+  done: { color: C.onLime, fontSize: 15, fontWeight: '800' },
 });

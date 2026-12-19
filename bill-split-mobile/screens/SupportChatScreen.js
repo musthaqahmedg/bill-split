@@ -134,7 +134,7 @@ const styles = StyleSheet.create({
   chipText: { color: C.sub, fontSize: 13 },
   bar: { flexDirection: 'row', alignItems: 'flex-end', padding: 10, paddingBottom: 28, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: 'rgba(255,255,255,0.12)' },
   input: { flex: 1, backgroundColor: 'rgba(255,255,255,0.07)', borderRadius: 20, paddingHorizontal: 14, paddingTop: 10, paddingBottom: 10, color: C.text, fontSize: 15, maxHeight: 110 },
-  send: { width: 38, height: 38, borderRadius: 19, backgroundColor: C.accent, alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
+  send: { width: 38, height: 38, borderRadius: 19, backgroundColor: C.lime, alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
   sendOff: { opacity: 0.4 },
-  sendText: { color: '#fff', fontSize: 18, fontWeight: '700' },
+  sendText: { color: C.onLime, fontSize: 18, fontWeight: '700' },
 });

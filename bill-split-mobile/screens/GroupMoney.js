@@ -203,7 +203,7 @@ export default function GroupMoney({ group, onAdd, onEdit, onCount }) {
 }
 
 const styles = StyleSheet.create({
-  card: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 24, padding: 18, marginBottom: 12 },
+  card: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 24, padding: 18, marginBottom: 12 },
   kicker: { fontFamily: F.pixel, color: C.sub, fontSize: 11 },
   big: { fontFamily: F.display, color: C.text, fontSize: 40, marginTop: 8 },
   bigSub: { color: C.sub, fontSize: 15, fontWeight: '700' },
@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
   headRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 14, marginBottom: 8 },
   label: { fontFamily: F.pixel, color: C.sub, fontSize: 11, marginTop: 14, marginBottom: 8 },
   link: { color: C.lime, fontSize: 15, fontWeight: '800' },
-  box: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 18, paddingHorizontal: 14, marginBottom: 6 },
+  box: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 18, paddingHorizontal: 14, marginBottom: 6 },
   line: { borderTopWidth: 1, borderTopColor: C.border },
   move: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12 },
   moveText: { color: C.sub, fontSize: 15 },

@@ -115,12 +115,12 @@ export function SpaceMoney({ party }) {
 
 const styles = StyleSheet.create({
   kicker: { fontFamily: F.pixel, color: C.sub, fontSize: 11, marginBottom: 8 },
-  row: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderRadius: 18, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: C.border },
+  row: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderRadius: 18, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: C.border },
   emoji: { fontSize: 22, marginRight: 10 },
   name: { color: C.text, fontSize: 15, fontWeight: '800' },
   meta: { color: C.sub, fontSize: 13, marginTop: 2 },
   go: { color: C.faint, fontSize: 22, marginLeft: 8 },
-  money: { backgroundColor: C.card, borderRadius: 20, padding: 16, marginTop: 12, marginBottom: 4, borderWidth: 1, borderColor: C.border },
+  money: { backgroundColor: C.glass, borderRadius: 20, padding: 16, marginTop: 12, marginBottom: 4, borderWidth: 1, borderColor: C.border },
   moneyRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   big: { fontFamily: F.display, color: C.text, fontSize: 28 },
   track: { height: 8, borderRadius: 4, backgroundColor: C.cardHi, overflow: 'hidden', marginTop: 10 },

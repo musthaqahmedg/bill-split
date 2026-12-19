@@ -8,7 +8,6 @@ import { C, F } from '../services/theme';
 // 🫙 Group pocket (Pockets Build 4): the squad fills one pot for a trip or house party.
 // The host sets the target and ticks off who has paid in; friends can add their own on the invite website.
 const inr = (n) => `₹${Math.round(Number(n) || 0).toLocaleString('en-IN')}`;
-const STICKER = { borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' };
 
 export default function SpacePot({ party }) {
   const me = (party.party_members || []).find((m) => m.name === 'Me'); // the host
@@ -72,7 +71,7 @@ export default function SpacePot({ party }) {
   }
 
   return (
-    <View style={[styles.card, STICKER]}>
+    <View style={[styles.card]}>
       <View style={styles.top}>
         <Text style={styles.kicker}>🫙 GROUP POCKET{pot.note ? ` · ${pot.note.toUpperCase()}` : ''}</Text>
         <TouchableOpacity onPress={() => { setTarget(has ? String(Math.round(pot.target)) : ''); setNote(pot.note || ''); setEdit(!edit); }} hitSlop={8}>
@@ -148,11 +147,11 @@ export default function SpacePot({ party }) {
 }
 
 const styles = StyleSheet.create({
-  empty: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderStyle: 'dashed', borderRadius: 20, padding: 14, marginTop: 12 },
+  empty: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderStyle: 'dashed', borderRadius: 20, padding: 14, marginTop: 12 },
   emptyIcon: { fontSize: 28, marginRight: 12 },
   emptyTitle: { fontFamily: F.pixel, color: C.text, fontSize: 13 },
   emptySub: { color: C.sub, fontSize: 13, marginTop: 3 },
-  card: { backgroundColor: C.card, borderRadius: 22, padding: 16, marginTop: 12 },
+  card: { backgroundColor: C.glass, borderRadius: 22, padding: 16, marginTop: 12, borderWidth: 1, borderColor: C.border },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   kicker: { fontFamily: F.pixel, color: C.sub, fontSize: 11, flex: 1 },
   link: { color: C.lime, fontSize: 15, fontWeight: '800' },

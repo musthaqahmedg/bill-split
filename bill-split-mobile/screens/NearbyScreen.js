@@ -302,7 +302,7 @@ function distance(a, b) {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: C.bg, paddingTop: 60, paddingHorizontal: 20 },
+  container: { flex: 1, backgroundColor: C.bg, paddingTop: 60, paddingHorizontal: 22 },
   back: { color: C.lime, fontSize: 16, marginBottom: 10 },
   title: { fontFamily: F.display, fontSize: 22, color: C.text, marginBottom: 12 },
   kicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11, letterSpacing: 1.5 },
@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
   chipOn: { backgroundColor: C.lime, borderColor: C.lime },
   chipText: { color: C.sub, fontSize: 15, fontWeight: '700' },
   chipTextOn: { color: C.onLime },
-  search: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 12, padding: 12, fontSize: 16, color: C.text, marginBottom: 10 },
+  search: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 12, fontSize: 16, color: C.text, marginBottom: 10 },
   filters: { flexDirection: 'row', marginBottom: 6 },
   filter: { borderWidth: 1, borderColor: C.border, borderRadius: 14, paddingVertical: 5, paddingHorizontal: 11, marginRight: 8 },
   note: { color: C.faint, fontSize: 13, marginBottom: 8 },
@@ -327,7 +327,7 @@ const styles = StyleSheet.create({
   locSub: { color: C.sub, fontSize: 13, marginTop: 2 },
   loading: { marginVertical: 16 },
   listPad: { paddingBottom: 40 },
-  card: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 22, padding: 10, marginBottom: 12 },
+  card: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 22, padding: 10, marginBottom: 12 },
   poster: { borderRadius: 18, padding: 16, minHeight: 150, justifyContent: 'flex-end', overflow: 'hidden', borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   posterEmoji: { position: 'absolute', right: 12, top: 10, fontSize: 70 },
   posterTags: { position: 'absolute', left: 12, top: 12, flexDirection: 'row' },
@@ -345,7 +345,7 @@ const styles = StyleSheet.create({
   closed: { color: C.pink },
   actions: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 10 },
   btn: { borderWidth: 1, borderColor: C.border, backgroundColor: C.cardHi, borderRadius: 12, paddingVertical: 7, paddingHorizontal: 11, marginRight: 6, marginBottom: 4 },
-  bookBtn: { backgroundColor: C.accent, borderColor: C.accent },
+  bookBtn: { backgroundColor: C.lime, borderColor: C.lime, borderRadius: 26 },
   bookText: { color: '#fff' },
   btnOn: { backgroundColor: C.amberBg, borderColor: C.amber },
   btnText: { color: C.text, fontSize: 13, fontWeight: '700' },

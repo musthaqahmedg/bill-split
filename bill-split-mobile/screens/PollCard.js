@@ -36,7 +36,7 @@ export default function PollCard({ poll, myId, sender, onVote }) {
 }
 
 const styles = StyleSheet.create({
-  card: { alignSelf: 'stretch', backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 18, padding: 14, marginBottom: 10 },
+  card: { alignSelf: 'stretch', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 18, padding: 14, marginBottom: 10 },
   kicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11, letterSpacing: 1.2 },
   q: { color: C.text, fontSize: 18, fontWeight: '800', marginTop: 4, marginBottom: 8 },
   opt: { borderWidth: 1, borderColor: C.border, borderRadius: 14, marginBottom: 6, overflow: 'hidden', paddingVertical: 9, paddingHorizontal: 12 },

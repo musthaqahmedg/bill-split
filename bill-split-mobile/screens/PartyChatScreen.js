@@ -332,7 +332,7 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
 }
 
 const styles = StyleSheet.create({
-  card: { alignSelf: 'stretch', backgroundColor: C.card, borderWidth: 2, borderRadius: 18, padding: 14, marginVertical: 8 },
+  card: { alignSelf: 'stretch', backgroundColor: C.glass, borderWidth: 2, borderRadius: 18, padding: 14, marginVertical: 8 },
   cardKicker: { fontFamily: F.pixel, color: C.sub, fontSize: 11 },
   cardBody: { color: C.text, fontSize: 15, fontWeight: '800', marginTop: 4 },
   cardOpen: { color: C.lime, fontSize: 15, fontWeight: '800', marginTop: 8 },
@@ -341,10 +341,10 @@ const styles = StyleSheet.create({
   pinOpen: { color: C.lime, fontSize: 13, fontWeight: '800', marginLeft: 8 },
   picker: { flexDirection: 'row', backgroundColor: C.cardHi, borderRadius: 22, paddingHorizontal: 6, paddingVertical: 4, marginBottom: 4, borderWidth: 1, borderColor: C.border },
   pickBtn: { paddingHorizontal: 5, paddingVertical: 2, borderRadius: 14 },
-  pickOn: { backgroundColor: C.accent + '55' },
+  pickOn: { backgroundColor: C.lime + '55' },
   pickEmoji: { fontSize: 22 },
   reacts: { flexDirection: 'row', flexWrap: 'wrap', marginTop: -2, marginBottom: 6 },
-  reactChip: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 12, paddingHorizontal: 7, paddingVertical: 2, marginRight: 4 },
+  reactChip: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 12, paddingHorizontal: 7, paddingVertical: 2, marginRight: 4 },
   reactMine: { borderColor: C.accentSoft },
   reactText: { color: C.text, fontSize: 13 },
   container: { flex: 1, backgroundColor: C.bg, paddingTop: 60 },
@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
   list: { padding: 14, paddingBottom: 8 },
   bubble: { maxWidth: '80%', borderRadius: 16, paddingVertical: 8, paddingHorizontal: 12, marginBottom: 8 },
   mine: { alignSelf: 'flex-end', backgroundColor: C.accent, borderBottomRightRadius: 4 },
-  theirs: { alignSelf: 'flex-start', backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderBottomLeftRadius: 4 },
+  theirs: { alignSelf: 'flex-start', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderBottomLeftRadius: 4 },
   sender: { fontSize: 13, fontWeight: '800', marginBottom: 2 },
   body: { color: C.text, fontSize: 16 },
   time: { color: 'rgba(255,255,255,0.55)', fontSize: 11, alignSelf: 'flex-end', marginTop: 3 },
@@ -380,12 +380,12 @@ const styles = StyleSheet.create({
   viewerImg: { width: '100%', height: '80%' },
   viewerHint: { color: C.sub, fontSize: 13, marginTop: 14 },
   inputRow: { flexDirection: 'row', alignItems: 'flex-end', padding: 10, paddingBottom: 28, borderTopWidth: 1, borderTopColor: C.border, backgroundColor: C.bg },
-  input: { flex: 1, backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 20, paddingHorizontal: 14, paddingTop: 10, paddingBottom: 10, fontSize: 16, color: C.text, maxHeight: 120 },
+  input: { flex: 1, backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 20, paddingHorizontal: 14, paddingTop: 10, paddingBottom: 10, fontSize: 16, color: C.text, maxHeight: 120 },
   pollBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.cardHi, alignItems: 'center', justifyContent: 'center', marginRight: 8 },
   pollText: { fontSize: 22 },
-  sendBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.accent, alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
+  sendBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.lime, alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
   sendOff: { opacity: 0.4 },
-  sendText: { color: '#fff', fontSize: 18, fontWeight: '800' },
+  sendText: { color: C.onLime, fontSize: 18, fontWeight: '800' },
 });
 
 const inrPay = (n) => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');

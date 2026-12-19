@@ -165,7 +165,7 @@ function Row({ h, on, onPress }) {
 }
 
 const styles = StyleSheet.create({
-  box: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 14, marginBottom: 14 },
+  box: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 14, marginBottom: 14 },
   title: { color: C.text, fontSize: 16, fontWeight: '800', marginBottom: 8 },
   line: { color: C.text, fontSize: 15, fontWeight: '700' },
   chips: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 6, marginBottom: 8 },
@@ -175,9 +175,9 @@ const styles = StyleSheet.create({
   chipTextOn: { color: C.onLime },
   driverRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 6 },
   change: { color: C.accentSoft, fontSize: 13, fontWeight: '700' },
-  btn: { backgroundColor: C.accent, borderRadius: 12, paddingVertical: 12, alignItems: 'center', marginTop: 10 },
+  btn: { backgroundColor: C.lime, borderRadius: 26, paddingVertical: 12, alignItems: 'center', marginTop: 10 },
   btnDone: { backgroundColor: C.cardHi },
-  btnText: { color: '#fff', fontSize: 15, fontWeight: '800' },
+  btnText: { color: C.onLime, fontSize: 15, fontWeight: '800' },
   hint: { color: C.faint, fontSize: 11, marginTop: 6 },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: C.bg, borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 20, paddingBottom: 36, maxHeight: '85%' },

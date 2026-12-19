@@ -37,7 +37,7 @@ export default function InviteSheet({ visible, onClose, party, link, onShare, on
 
 const styles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.65)', justifyContent: 'flex-end' },
-  sheet: { backgroundColor: C.card, borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 20, paddingBottom: 40, alignItems: 'center' },
+  sheet: { backgroundColor: C.glass, borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 20, paddingBottom: 40, alignItems: 'center', borderWidth: 1, borderColor: C.border },
   handle: { width: 44, height: 5, borderRadius: 3, backgroundColor: C.border, marginBottom: 14 },
   kicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11, letterSpacing: 1.5 },
   title: { fontFamily: F.display, color: C.text, fontSize: 22, marginTop: 4, textAlign: 'center' },

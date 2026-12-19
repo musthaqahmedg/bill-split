@@ -270,7 +270,7 @@ export default function BringList({ party }) {
 }
 
 const styles = StyleSheet.create({
-  box: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 14, marginBottom: 14 },
+  box: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 14, marginBottom: 14 },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 },
   title: { color: C.text, fontSize: 16, fontWeight: '800' },
   tally: { color: C.lime, fontSize: 13, fontWeight: '800', marginTop: 6, marginBottom: 4 },
@@ -282,8 +282,8 @@ const styles = StyleSheet.create({
   stepText: { color: C.text, fontSize: 22, fontWeight: '800' },
   guests: { color: C.text, fontSize: 16, fontWeight: '800', marginHorizontal: 14, minWidth: 80, textAlign: 'center' },
   planPreview: { color: C.sub, fontSize: 13, lineHeight: 20, marginTop: 10 },
-  planBtn: { backgroundColor: C.accent, borderRadius: 12, paddingVertical: 10, alignItems: 'center', marginTop: 10 },
-  planBtnText: { color: '#fff', fontSize: 15, fontWeight: '800' },
+  planBtn: { backgroundColor: C.lime, borderRadius: 26, paddingVertical: 10, alignItems: 'center', marginTop: 10 },
+  planBtnText: { color: C.onLime, fontSize: 15, fontWeight: '800' },
   empty: { color: C.faint, fontSize: 15, marginBottom: 6 },
   item: { backgroundColor: C.bg, borderRadius: 14, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: C.border },
   itemDone: { opacity: 0.7 },
@@ -299,9 +299,9 @@ const styles = StyleSheet.create({
   sNeed: { color: C.pink },
   sDone: { color: C.faint },
   actions: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 10 },
-  btn: { borderWidth: 1, borderColor: C.border, backgroundColor: C.card, borderRadius: 12, paddingVertical: 7, paddingHorizontal: 10, marginRight: 6, marginBottom: 4 },
-  btnOn: { backgroundColor: C.accent, borderColor: C.accent },
-  btnText: { color: C.text, fontSize: 13, fontWeight: '700' },
+  btn: { borderWidth: 1, borderColor: C.border, backgroundColor: C.glass, borderRadius: 16, paddingVertical: 7, paddingHorizontal: 10, marginRight: 6, marginBottom: 4 },
+  btnOn: { backgroundColor: C.lime, borderColor: C.lime, borderRadius: 26 },
+  btnText: { color: C.onLime, fontSize: 13, fontWeight: '700' },
   btnTextOn: { color: '#fff' },
   undo: { color: C.accentSoft, fontSize: 13, fontWeight: '700', marginTop: 6 },
   addRow: { flexDirection: 'row', marginTop: 6 },

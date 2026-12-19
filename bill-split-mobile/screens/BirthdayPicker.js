@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
   on: { backgroundColor: C.pink },
   text: { color: C.sub, fontSize: 15, fontWeight: '600' },
   textOn: { color: '#fff' },
-  btn: { backgroundColor: C.accent, borderRadius: 16, paddingVertical: 15, alignItems: 'center', marginTop: 24, marginBottom: 30 },
+  btn: { backgroundColor: C.lime, borderRadius: 26, paddingVertical: 15, alignItems: 'center', marginTop: 24, marginBottom: 30 },
   dim: { opacity: 0.5 },
-  btnText: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  btnText: { color: C.onLime, fontSize: 16, fontWeight: '700' },
 });

@@ -96,7 +96,7 @@ export default function AboutPlace({ place }) {
 }
 
 const styles = StyleSheet.create({
-  box: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 18, marginBottom: 16, overflow: 'hidden', minHeight: 60, justifyContent: 'center' },
+  box: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 18, marginBottom: 16, overflow: 'hidden', minHeight: 60, justifyContent: 'center' },
   photo: { width: W, height: 200, backgroundColor: C.cardHi },
   dots: { position: 'absolute', bottom: 8, alignSelf: 'center', flexDirection: 'row' },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.45)', marginHorizontal: 3 },

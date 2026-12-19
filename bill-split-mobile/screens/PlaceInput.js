@@ -226,13 +226,13 @@ export default function PlaceInput({ value, onChange, onFocus, categories = ['al
 }
 
 const styles = StyleSheet.create({
-  input: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 12, padding: 13, fontSize: 16, color: C.text, marginBottom: 10 },
-  panel: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 14, padding: 10, marginBottom: 14 },
+  input: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 13, fontSize: 16, color: C.text, marginBottom: 10 },
+  panel: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 10, marginBottom: 14 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 4 },
   chip: { borderWidth: 1, borderColor: C.border, borderRadius: 14, paddingVertical: 5, paddingHorizontal: 10, marginRight: 6, marginBottom: 6 },
-  chipOn: { backgroundColor: C.accent, borderColor: C.accent },
+  chipOn: { backgroundColor: C.lime, borderColor: C.lime },
   chipText: { color: C.sub, fontSize: 13, fontWeight: '600' },
-  chipTextOn: { color: '#fff' },
+  chipTextOn: { color: C.onLime},
   quickRow: { flexDirection: 'row', marginBottom: 8 },
   quick: { flex: 1, backgroundColor: C.cardHi, borderRadius: 12, paddingVertical: 10, alignItems: 'center', marginRight: 6 },
   quickText: { color: C.text, fontSize: 15, fontWeight: '700' },

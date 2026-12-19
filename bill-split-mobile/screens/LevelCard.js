@@ -131,7 +131,7 @@ const styles = StyleSheet.create({
   earnXp: { color: C.amber, fontSize: 15, fontWeight: '700', width: 52, textAlign: 'right' },
   note: { color: C.faint, fontSize: 13, marginTop: 14 },
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', alignItems: 'center', justifyContent: 'center' },
-  upBox: { backgroundColor: C.card, borderRadius: 28, padding: 30, alignItems: 'center', borderWidth: 2, borderColor: C.amber, width: '80%' },
+  upBox: { backgroundColor: C.glass, borderRadius: 28, padding: 30, alignItems: 'center', borderWidth: 2, borderColor: C.amber, width: '80%' },
   upEmoji: { fontSize: 80 },
   upTitle: { color: C.amber, fontSize: 28, fontWeight: '800', marginTop: 8 },
   upName: { color: C.text, fontSize: 18, fontWeight: '600', marginTop: 4 },

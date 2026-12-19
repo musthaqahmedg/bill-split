@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   day: { fontFamily: F.pixel, color: C.sub, fontSize: 11, marginTop: 14, marginBottom: 8 },
   row: { flexDirection: 'row' },
   rail: { width: 40, alignItems: 'center' },
-  dot: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.card, borderWidth: 1, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
+  dot: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
   dotNow: { borderColor: C.lime, borderWidth: 2 },
   emoji: { fontSize: 16 },
   line: { flex: 1, width: 2, backgroundColor: C.border, minHeight: 14 },

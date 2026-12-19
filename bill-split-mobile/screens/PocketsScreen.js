@@ -24,7 +24,6 @@ import GlowBg from '../components/GlowBg';
 const inr = (n) => `₹${Math.round(Number(n) || 0).toLocaleString('en-IN')}`;
 const EMOJIS = ['💰', '🏠', '🛒', '🚕', '📱', '🧴', '🍽️', '🪩', '🧯', '🐷', '🎁', '✈️', '🎓', '💊', '🐶', '🎮', '👟', '💡', '🏋️', '🎯'];
 const TILE_COLS = [C.lime, C.pink, C.violet, C.cyan, C.orange, C.mint, C.yellow];
-const STICKER = { borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' };
 
 // ---------- setup: income → cycle → assign every rupee ----------
 function Setup({ initial, onSaved, onCancel }) {
@@ -422,7 +421,7 @@ function Tile({ r, wide, col, extra, onOpen, onSwipe }) {
   const mood = moodFor(r);
   return (
     <View {...pan.panHandlers} style={[wide ? styles.tileWide : styles.tileHalf]}>
-      <TouchableOpacity style={[styles.tile, STICKER]} onPress={onOpen} activeOpacity={0.85}>
+      <TouchableOpacity style={[styles.tile]} onPress={onOpen} activeOpacity={0.85}>
         <View style={[styles.tileFill, { height: `${Math.round(r.fill * 100)}%`, backgroundColor: r.empty ? C.red : r.low ? C.pink : col }]} />
         <Text style={styles.tileEmoji}>{r.emoji}</Text>
         <View style={styles.mascot}><Text style={styles.mascotFace}>{mood.face}</Text></View>
@@ -553,7 +552,7 @@ export default function PocketsScreen({ onBack }) {
         </View>
         <Text style={styles.title}>Pockets 💰</Text>
 
-        <View style={[styles.hero, STICKER]}>
+        <View style={[styles.hero]}>
           <Text style={styles.heroKicker}>{view.cyc.label.toUpperCase()} · {view.cyc.daysLeft} DAY{view.cyc.daysLeft === 1 ? '' : 'S'} LEFT</Text>
           <Text style={styles.heroBig}>{inr(view.left)}</Text>
           <Text style={styles.heroSub}>of {inr(view.total)} is still yours this cycle</Text>
@@ -577,7 +576,7 @@ export default function PocketsScreen({ onBack }) {
 
         {/* 🌙 Tonight Pocket */}
         {goingOut ? (
-          <View style={[styles.tonight, STICKER]}>
+          <View style={[styles.tonight]}>
             <View style={styles.topRow}>
               <Text style={styles.tonightKicker}>🌙 TONIGHT POCKET</Text>
               <TouchableOpacity onPress={() => setTonightEdit(tonight ? String(tonight) : '')} hitSlop={8}>
@@ -751,12 +750,12 @@ const styles = StyleSheet.create({
   badgeText: { color: C.onLime, fontSize: 13, fontWeight: '900' },
   paydayBanner: { position: 'absolute', top: 54, left: 20, right: 20, backgroundColor: C.lime, borderRadius: 16, padding: 12, alignItems: 'center' },
   paydayText: { color: C.onLime, fontSize: 15, fontWeight: '900' },
-  coach: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 18, padding: 14, marginTop: 14 },
+  coach: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 18, padding: 14, marginTop: 14 },
   coachKicker: { fontFamily: F.pixel, color: C.sub, fontSize: 11, marginBottom: 6 },
   coachLine: { color: C.text, fontSize: 15, fontWeight: '600', marginTop: 4, lineHeight: 20 },
   coachTip: { color: C.lime, fontSize: 15, fontWeight: '800', marginTop: 8 },
   tileWarn: { color: C.pink, fontSize: 11, fontWeight: '800', marginTop: 3 },
-  untagged: { backgroundColor: C.card, borderWidth: 1, borderColor: C.pink, borderRadius: 18, padding: 14, marginTop: 14 },
+  untagged: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.pink, borderRadius: 18, padding: 14, marginTop: 14 },
   untagTitle: { color: C.text, fontSize: 15, fontWeight: '800', marginBottom: 4 },
   untagRow: { flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 8, borderTopWidth: 1, borderTopColor: C.border },
   untagName: { color: C.sub, fontSize: 15, flex: 1, marginRight: 8 },
@@ -780,19 +779,19 @@ const styles = StyleSheet.create({
   hint: { color: C.faint, fontSize: 13, marginTop: 10 },
   link: { color: C.lime, fontWeight: '800', marginTop: 8 },
   row: { flexDirection: 'row', flexWrap: 'wrap' },
-  chip: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 14, paddingVertical: 8, paddingHorizontal: 13, marginRight: 8, marginBottom: 8 },
-  dayChip: { width: 46, alignItems: 'center', backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 12, paddingVertical: 9, marginRight: 8, marginBottom: 8 },
+  chip: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 14, paddingVertical: 8, paddingHorizontal: 13, marginRight: 8, marginBottom: 8 },
+  dayChip: { width: 46, alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 12, paddingVertical: 9, marginRight: 8, marginBottom: 8 },
   kindChip: { backgroundColor: C.bg, borderWidth: 1, borderColor: C.border, borderRadius: 12, paddingVertical: 6, paddingHorizontal: 10, marginRight: 6 },
   chipOn: { backgroundColor: C.lime, borderColor: C.lime },
   chipText: { color: C.text, fontSize: 13, fontWeight: '700' },
   chipTextOn: { color: C.onLime },
-  incomeBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 18, paddingHorizontal: 16 },
+  incomeBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 18, paddingHorizontal: 16 },
   rupee: { color: C.sub, fontSize: 28, fontWeight: '800', marginRight: 6 },
   incomeInput: { flex: 1, color: C.text, fontSize: 40, fontWeight: '900', paddingVertical: 12 },
-  cta: { backgroundColor: C.lime, borderRadius: 18, padding: 16, alignItems: 'center', marginTop: 24, ...STICKER },
+  cta: { backgroundColor: C.lime, borderRadius: 18, padding: 16, alignItems: 'center', marginTop: 24, ER },
   ctaText: { color: C.onLime, fontSize: 16, fontWeight: '900' },
   off: { opacity: 0.45 },
-  editRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 12, marginTop: 10 },
+  editRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 12, marginTop: 10 },
   editLeft: { flex: 1, flexDirection: 'row', alignItems: 'center' },
   editEmoji: { fontSize: 28, marginRight: 10 },
   editName: { color: C.text, fontSize: 15, fontWeight: '800' },
@@ -806,13 +805,13 @@ const styles = StyleSheet.create({
   remove: { color: C.red, fontSize: 13, fontWeight: '700', marginTop: 10 },
   addBtn: { borderWidth: 1, borderStyle: 'dashed', borderColor: C.border, borderRadius: 16, padding: 14, alignItems: 'center', marginTop: 10 },
   addText: { color: C.text, fontSize: 15, fontWeight: '800' },
-  toggleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: C.card, borderRadius: 16, padding: 14, marginTop: 14 },
+  toggleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: C.glass, borderRadius: 16, padding: 14, marginTop: 14, borderWidth: 1, borderColor: C.border },
   toggleText: { color: C.text, fontSize: 15, fontWeight: '700', flex: 1, marginRight: 10 },
   switch: { width: 46, height: 26, borderRadius: 13, backgroundColor: C.border, padding: 3 },
   switchOn: { backgroundColor: C.lime },
   knob: { width: 20, height: 20, borderRadius: 10, backgroundColor: C.text },
   knobOn: { marginLeft: 20, backgroundColor: C.onLime },
-  footer: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: C.card, borderTopWidth: 1, borderTopColor: C.border, padding: 16, paddingBottom: 30 },
+  footer: { position: 'absolute', left: 0, right: 0, bottom: 0, backgroundColor: C.glass, borderTopWidth: 1, borderTopColor: C.border, padding: 16, paddingBottom: 30, borderWidth: 1, borderColor: C.border },
   footRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   footLabel: { fontFamily: F.pixel, color: C.sub, fontSize: 11 },
   footAmt: { fontFamily: F.display, fontSize: 22 },
@@ -824,7 +823,7 @@ const styles = StyleSheet.create({
   heroTrack: { height: 10, borderRadius: 5, backgroundColor: 'rgba(0,0,0,0.25)', marginTop: 12, overflow: 'hidden' },
   heroFill: { height: 10, backgroundColor: C.lime },
   grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginTop: 6 },
-  tile: { backgroundColor: C.card, borderRadius: 22, padding: 14, marginBottom: 10, overflow: 'hidden', minHeight: 140, justifyContent: 'flex-end' },
+  tile: { backgroundColor: C.glass, borderRadius: 22, padding: 14, marginBottom: 10, overflow: 'hidden', minHeight: 140, justifyContent: 'flex-end', borderWidth: 1, borderColor: C.border },
   tileWide: { width: '100%' },
   tileHalf: { width: '48.5%' },
   tileFill: { position: 'absolute', left: 0, right: 0, bottom: 0, opacity: 0.28 },
@@ -833,7 +832,7 @@ const styles = StyleSheet.create({
   tileLeft: { fontFamily: F.display, color: C.text, fontSize: 22, marginTop: 2 },
   tileOf: { color: C.sub, fontSize: 13, marginTop: 1 },
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
-  sheet: { backgroundColor: C.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 36 },
+  sheet: { backgroundColor: C.glass, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 36, borderWidth: 1, borderColor: C.border },
   handle: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: C.border, marginBottom: 12 },
   sheetTitle: { fontFamily: F.display, color: C.text, fontSize: 22 },
   sheetLeft: { fontFamily: F.display, fontSize: 28, marginTop: 6 },

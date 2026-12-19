@@ -37,7 +37,7 @@ export default function ItemInfo({ item, onClose }) {
 
 const styles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'center', padding: 28 },
-  card: { backgroundColor: C.card, borderRadius: 20, padding: 22, borderWidth: 1, borderColor: C.border },
+  card: { backgroundColor: C.glass, borderRadius: 20, padding: 22, borderWidth: 1, borderColor: C.border },
   title: { fontFamily: F.display, fontSize: 16, marginBottom: 12, color: C.text },
   tag: { alignSelf: 'flex-start', borderRadius: 14, paddingVertical: 6, paddingHorizontal: 12, marginBottom: 14 },
   tagAlcohol: { backgroundColor: C.amberBg },
@@ -46,6 +46,6 @@ const styles = StyleSheet.create({
   tagText: { fontSize: 15, fontWeight: '700', color: C.text },
   about: { fontSize: 16, color: C.sub, lineHeight: 22 },
   note: { fontSize: 13, color: C.faint, marginTop: 14 },
-  btn: { backgroundColor: C.accent, padding: 14, borderRadius: 14, alignItems: 'center', marginTop: 18 },
-  btnText: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  btn: { backgroundColor: C.lime, padding: 14, borderRadius: 26, alignItems: 'center', marginTop: 18 },
+  btnText: { color: C.onLime, fontSize: 16, fontWeight: '800' },
 });

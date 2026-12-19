@@ -140,7 +140,7 @@ export default function QuickAdd({ visible, onClose, partyId = null, onSaved, in
 
 const styles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
-  sheet: { backgroundColor: C.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 36 },
+  sheet: { backgroundColor: C.glass, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 36, borderWidth: 1, borderColor: C.border },
   handle: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: C.border, marginBottom: 12 },
   title: { fontFamily: F.display, color: C.text, fontSize: 18 },
   shotBtn: { borderWidth: 1, borderColor: C.lime, borderStyle: 'dashed', borderRadius: 14, paddingVertical: 11, alignItems: 'center', marginBottom: 8 },

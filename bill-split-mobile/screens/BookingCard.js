@@ -121,9 +121,9 @@ const styles = StyleSheet.create({
   smallOk: { backgroundColor: C.green },
   smallText: { color: C.text, fontSize: 13, fontWeight: '600' },
   smallTextDark: { color: C.onLime, fontSize: 13, fontWeight: '700' },
-  btn: { backgroundColor: C.accent, borderRadius: 14, padding: 14, alignItems: 'center', marginTop: 10 },
-  btnText: { color: '#fff', fontSize: 15, fontWeight: '600' },
-  btnSub: { color: 'rgba(255,255,255,0.75)', fontSize: 13, marginTop: 2 },
+  btn: { backgroundColor: C.lime, borderRadius: 26, padding: 14, alignItems: 'center', marginTop: 10 },
+  btnText: { color: C.onLime, fontSize: 15, fontWeight: '600' },
+  btnSub: { color: C.onLime, opacity: 0.75, fontSize: 13, marginTop: 2 },
   link: { color: C.accentSoft, fontSize: 13, fontWeight: '600', textAlign: 'center', marginTop: 10 },
   hint: { color: C.faint, fontSize: 11, marginTop: 6 },
 });

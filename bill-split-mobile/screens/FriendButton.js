@@ -44,7 +44,7 @@ export default function FriendButton({ user, onChange }) {
 }
 
 const styles = StyleSheet.create({
-  btn: { backgroundColor: C.accent, borderRadius: 12, paddingVertical: 5, paddingHorizontal: 10, marginRight: 8 },
-  btnText: { color: '#fff', fontSize: 13, fontWeight: '600' },
+  btn: { backgroundColor: C.lime, borderRadius: 26, paddingVertical: 5, paddingHorizontal: 10, marginRight: 8 },
+  btnText: { color: C.onLime, fontSize: 13, fontWeight: '600' },
   done: { color: C.faint, fontSize: 13, fontWeight: '600', marginRight: 8 },
 });

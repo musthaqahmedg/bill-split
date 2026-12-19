@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, Pressable, Share, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text, TextInput } from '../services/SoraText';
 import { knownUpi, openUpi, rememberUpi, UPI_APPS, validUpi } from '../services/upi';
-import { C, F, STICK, BRAND } from '../services/theme';
+import { C, F, BRAND } from '../services/theme';
 
 // 💸 Pay ₹X with UPI: picks up their UPI ID (or you type it once), then opens your UPI app with everything filled in
 const inr = (n) => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
@@ -80,13 +80,13 @@ export default function PayUpiSheet({ visible, onClose, to, amount, note, partic
 
 const styles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.65)', justifyContent: 'flex-end' },
-  sheet: { backgroundColor: C.card, borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 20, paddingBottom: 38 },
+  sheet: { backgroundColor: C.glass, borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 20, paddingBottom: 38, borderWidth: 1, borderColor: C.border },
   kicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11 },
   title: { fontFamily: F.display, color: C.text, fontSize: 22, marginTop: 4, marginBottom: 12 },
   label: { color: C.sub, fontSize: 13, fontWeight: '700', marginBottom: 6 },
   input: { backgroundColor: C.bg, borderWidth: 1, borderColor: C.border, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, color: C.text, fontSize: 16, marginBottom: 12 },
   app: { borderWidth: 1, borderColor: C.border, borderRadius: 16, paddingVertical: 13, alignItems: 'center', marginBottom: 8 },
-  appMain: { backgroundColor: C.lime, borderColor: C.lime, paddingVertical: 16, ...STICK },
+  appMain: { backgroundColor: C.lime, borderColor: C.lime, paddingVertical: 16, },
   appText: { color: C.text, fontSize: 15, fontWeight: '900' },
   copy: { color: C.lime, fontSize: 15, fontWeight: '700', textAlign: 'center', marginTop: 6 },
   done: { backgroundColor: C.green || '#7CFFB2', borderRadius: 16, paddingVertical: 14, alignItems: 'center', marginTop: 12 },

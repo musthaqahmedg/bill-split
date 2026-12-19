@@ -144,7 +144,7 @@ const styles = StyleSheet.create({
   body: { paddingHorizontal: 20, paddingTop: 18 },
   cat: { fontFamily: F.pixel, color: C.lime, fontSize: 11 },
   title: { fontFamily: F.display, color: C.text, fontSize: 28, marginTop: 6 },
-  box: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 18, paddingHorizontal: 14, marginTop: 16 },
+  box: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 18, paddingHorizontal: 14, marginTop: 16 },
   line: { flexDirection: 'row', alignItems: 'center', paddingVertical: 13 },
   sep: { borderTopWidth: 1, borderTopColor: C.border },
   icon: { fontSize: 22, marginRight: 12 },

@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 10 },
   chip: { borderWidth: 1, borderColor: C.border, borderRadius: 14, paddingVertical: 6, paddingHorizontal: 10, marginRight: 6, marginBottom: 6 },
   chipText: { color: C.sub, fontSize: 13 },
-  input: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 12, padding: 12, fontSize: 16, color: C.text, marginBottom: 10 },
+  input: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 12, fontSize: 16, color: C.text, marginBottom: 10 },
   optRow: { flexDirection: 'row', alignItems: 'flex-start' },
   flex: { flex: 1 },
   remove: { paddingHorizontal: 12, paddingVertical: 12 },

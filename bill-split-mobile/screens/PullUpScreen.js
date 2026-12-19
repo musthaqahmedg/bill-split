@@ -7,7 +7,7 @@ import { show } from '../services/names';
 import { createParty } from '../services/parties';
 import { findPlaces, getMyLocation, openStatus, placeDetails, showKm } from '../services/places';
 import { menuSummary } from '../services/menus';
-import { C, F, STICK } from '../services/theme';
+import { C, F } from '../services/theme';
 import GlowBg from '../components/GlowBg';
 import { eventsNear, eventWhen } from '../services/events';
 import { Image, Linking } from 'react-native';
@@ -455,11 +455,11 @@ export default function PullUpScreen({ initialVibe = 'restaurants', bookOnly = f
 }
 
 const styles = StyleSheet.create({
-  seg: { flexDirection: 'row', backgroundColor: C.card, borderRadius: 16, padding: 4, borderWidth: 1, borderColor: C.border, marginBottom: 12 },
+  seg: { flexDirection: 'row', backgroundColor: C.glass, borderRadius: 16, padding: 4, borderWidth: 1, borderColor: C.border, marginBottom: 12 },
   segBtn: { flex: 1, borderRadius: 12, paddingVertical: 10, alignItems: 'center' },
   segOn: { backgroundColor: C.lime },
   segText: { color: C.sub, fontSize: 15, fontWeight: '900' },
-  placeCard: { backgroundColor: C.card, borderRadius: 20, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: C.border },
+  placeCard: { backgroundColor: C.glass, borderRadius: 20, padding: 14, marginBottom: 10, borderWidth: 1, borderColor: C.border },
   placeTop: { flexDirection: 'row', alignItems: 'center' },
   placeEmoji: { fontSize: 28, marginRight: 12 },
   placeName: { fontFamily: F.bold, color: C.text, fontSize: 16 },
@@ -476,7 +476,7 @@ const styles = StyleSheet.create({
   planBtnText: { color: C.onLime, fontSize: 15, fontWeight: '900' },
   bookBtn: { flex: 1, borderWidth: 2, borderColor: C.cyan, borderRadius: 14, paddingVertical: 9, alignItems: 'center' },
   bookBtnText: { color: C.cyan, fontSize: 15, fontWeight: '900' },
-  eventCard: { backgroundColor: C.card, borderRadius: 22, overflow: 'hidden', marginBottom: 12, borderWidth: 2, borderColor: C.violet },
+  eventCard: { backgroundColor: C.glass, borderRadius: 22, overflow: 'hidden', marginBottom: 12, borderWidth: 2, borderColor: C.violet },
   eventPoster: { width: '100%', height: 150, backgroundColor: C.cardHi },
   eventWhen: { fontFamily: F.pixel, color: C.lime, fontSize: 11 },
   eventTitle: { fontFamily: F.display, color: C.text, fontSize: 22, marginTop: 4 },
@@ -489,11 +489,11 @@ const styles = StyleSheet.create({
   kicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11, marginTop: 4, marginBottom: 14 },
   nameLabel: { fontFamily: F.pixel, color: C.sub, fontSize: 11, marginBottom: 8 },
   lead: { color: C.sub, fontSize: 15, marginBottom: 12 },
-  chip: { borderWidth: 1, borderColor: C.border, backgroundColor: C.card, borderRadius: 16, paddingVertical: 8, paddingHorizontal: 14, marginRight: 8 },
+  chip: { borderWidth: 1, borderColor: C.border, backgroundColor: C.glass, borderRadius: 16, paddingVertical: 8, paddingHorizontal: 14, marginRight: 8 },
   chipOn: { backgroundColor: C.lime, borderColor: C.lime },
   chipPink: { backgroundColor: C.pink, borderColor: C.pink },
   chipText: { color: C.text, fontSize: 15, fontWeight: '800' },
-  person: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderRadius: 18, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: C.border },
+  person: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderRadius: 18, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: C.border },
   face: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
   faceText: { fontFamily: F.bold, color: C.onLime, fontSize: 15 },
   name: { flex: 1, color: C.text, fontSize: 16, fontWeight: '800' },
@@ -502,19 +502,19 @@ const styles = StyleSheet.create({
   inText: { fontFamily: F.pixel, color: C.lime, fontSize: 11 },
   muted: { color: C.sub, fontSize: 15, marginVertical: 10 },
   addRow: { flexDirection: 'row', marginTop: 8 },
-  input: { flex: 1, backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, color: C.text, fontSize: 15 },
+  input: { flex: 1, backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 12, color: C.text, fontSize: 15 },
   addBtn: { width: 48, marginLeft: 8, borderRadius: 14, backgroundColor: C.lime, alignItems: 'center', justifyContent: 'center' },
   addText: { color: C.onLime, fontSize: 22, fontWeight: '900' },
   link: { color: C.lime, fontSize: 15, fontWeight: '700' },
-  cta: { backgroundColor: C.lime, borderRadius: 18, paddingVertical: 17, alignItems: 'center', marginTop: 20, ...STICK },
+  cta: { backgroundColor: C.lime, borderRadius: 18, paddingVertical: 17, alignItems: 'center', marginTop: 20, },
   ctaOff: { opacity: 0.5 },
   ctaText: { color: C.onLime, fontSize: 16, fontWeight: '900' },
-  spot: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderRadius: 18, padding: 14, marginBottom: 8, borderWidth: 1, borderColor: C.border },
+  spot: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderRadius: 18, padding: 14, marginBottom: 8, borderWidth: 1, borderColor: C.border },
   spotOn: { backgroundColor: C.lime, borderColor: C.lime },
   spotEmoji: { fontSize: 28, marginRight: 12 },
   spotName: { color: C.text, fontSize: 16, fontWeight: '800' },
   spotMeta: { color: C.sub, fontSize: 13, marginTop: 2 },
-  tableRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderRadius: 18, padding: 14, marginTop: 8, borderWidth: 1, borderColor: C.lime },
+  tableRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderRadius: 18, padding: 14, marginTop: 8, borderWidth: 1, borderColor: C.lime },
   box: { width: 26, height: 26, borderRadius: 8, borderWidth: 2, borderColor: C.lime, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
   boxOn: { backgroundColor: C.lime },
   boxTick: { color: C.onLime, fontSize: 16, fontWeight: '900' },

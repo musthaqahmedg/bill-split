@@ -105,13 +105,13 @@ export default function SpaceSongs({ party }) {
 
 const styles = StyleSheet.create({
   label: { fontFamily: F.pixel, color: C.sub, fontSize: 11, marginTop: 14, marginBottom: 8 },
-  addBox: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 18, padding: 12 },
+  addBox: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 18, padding: 12 },
   input: { backgroundColor: C.cardHi, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 11, color: C.text, fontSize: 15 },
   inputGap: { marginTop: 8 },
   addBtn: { backgroundColor: C.lime, borderRadius: 14, paddingVertical: 12, alignItems: 'center', marginTop: 10 },
   off: { backgroundColor: C.disabled },
   addText: { fontFamily: F.display, color: C.onLime, fontSize: 15 },
-  box: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 18, paddingHorizontal: 12 },
+  box: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 18, paddingHorizontal: 12 },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 11 },
   line: { borderTopWidth: 1, borderTopColor: C.border },
   rank: { width: 24, color: C.faint, fontSize: 15, fontWeight: '900' },

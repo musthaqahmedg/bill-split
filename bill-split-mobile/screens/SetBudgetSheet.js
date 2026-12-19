@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Switch, TouchableOpacity, View } from 'react-native';
 import { Text, TextInput } from '../services/SoraText';
 import { saveBudget, setBudgetWarn } from '../services/budget';
-import { C, F, STICK } from '../services/theme';
+import { C, F } from '../services/theme';
 
 // 🎯 SET A BUDGET (new UX): Tonight · This week · This month, quick amounts, warn at 80%
 const TABS = [
@@ -98,7 +98,7 @@ export default function SetBudgetSheet({ visible, onClose, onSaved, budgets, ini
 
 const styles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.65)', justifyContent: 'flex-end' },
-  sheet: { backgroundColor: C.card, borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 20, paddingBottom: 38 },
+  sheet: { backgroundColor: C.glass, borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 20, paddingBottom: 38, borderWidth: 1, borderColor: C.border },
   title: { fontFamily: F.display, color: C.text, fontSize: 22, marginBottom: 14 },
   tabs: { flexDirection: 'row', backgroundColor: C.bg, borderRadius: 16, padding: 4 },
   tab: { flex: 1, borderRadius: 12, paddingVertical: 10, alignItems: 'center' },
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   warnRow: { flexDirection: 'row', alignItems: 'center', marginTop: 16 },
   warnTitle: { color: C.text, fontSize: 15, fontWeight: '800' },
   warnSub: { color: C.sub, fontSize: 13, marginTop: 2 },
-  save: { backgroundColor: C.lime, borderRadius: 18, paddingVertical: 16, alignItems: 'center', marginTop: 18, ...STICK },
+  save: { backgroundColor: C.lime, borderRadius: 18, paddingVertical: 16, alignItems: 'center', marginTop: 18, },
   saveText: { color: C.onLime, fontSize: 16, fontWeight: '900' },
   remove: { color: C.pink, fontSize: 15, fontWeight: '700', textAlign: 'center', marginTop: 12 },
   note: { color: C.faint, fontSize: 13, textAlign: 'center', marginTop: 8 },

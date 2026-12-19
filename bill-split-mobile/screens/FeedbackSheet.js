@@ -79,7 +79,7 @@ export default function FeedbackSheet({ visible, onClose, billId = null }) {
 
 const styles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.65)', justifyContent: 'flex-end' },
-  sheet: { backgroundColor: C.card, borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 20, paddingBottom: 38 },
+  sheet: { backgroundColor: C.glass, borderTopLeftRadius: 26, borderTopRightRadius: 26, padding: 20, paddingBottom: 38, borderWidth: 1, borderColor: C.border },
   kicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11 },
   title: { fontFamily: F.display, color: C.text, fontSize: 22, marginTop: 4, marginBottom: 6 },
   q: { marginTop: 12 },

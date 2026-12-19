@@ -46,7 +46,7 @@ const styles = StyleSheet.create({
   button: { backgroundColor: C.lime, borderRadius: 18, paddingVertical: 15, paddingHorizontal: 26, marginTop: 24, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   buttonText: { color: C.onLime, fontSize: 16, fontWeight: '800' },
   note: { color: C.faint, fontSize: 13, marginTop: 12, textAlign: 'center' },
-  banner: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.card, borderWidth: 1, borderColor: C.lime, borderRadius: 18, padding: 12, marginBottom: 14 },
+  banner: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.lime, borderRadius: 18, padding: 12, marginBottom: 14 },
   bannerEmoji: { fontSize: 22, marginRight: 10 },
   bannerTitle: { color: C.text, fontSize: 15, fontWeight: '700' },
   bannerSub: { color: C.sub, fontSize: 13, marginTop: 2 },

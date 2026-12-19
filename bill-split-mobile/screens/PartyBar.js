@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
   section: { color: C.faint, fontSize: 11, fontWeight: '700', letterSpacing: 0.8, marginTop: 6, marginBottom: 4 },
   ing: { color: C.sub, fontSize: 15, marginTop: 2 },
   bar: { position: 'absolute', left: 16, right: 16, bottom: 30, flexDirection: 'row', gap: 8 },
-  barBtn: { flex: 1.4, backgroundColor: C.accent, borderRadius: 16, paddingVertical: 14, alignItems: 'center' },
+  barBtn: { flex: 1.4, backgroundColor: C.lime, borderRadius: 26, paddingVertical: 14, alignItems: 'center' },
   barGhost: { flex: 1, backgroundColor: C.pink },
-  barText: { color: '#fff', fontSize: 15, fontWeight: '700' },
+  barText: { color: C.onLime, fontSize: 15, fontWeight: '700' },
 });

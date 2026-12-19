@@ -239,17 +239,17 @@ export default function PeopleScreen({ initialPeople, initialNonDrinkers, initia
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: C.bg, paddingTop: 60, paddingHorizontal: 20, paddingBottom: 30 },
+  container: { flex: 1, backgroundColor: C.bg, paddingTop: 60, paddingHorizontal: 22, paddingBottom: 30 },
   back: { color: C.accentSoft, fontSize: 16, marginBottom: 10 },
   title: { fontFamily: F.display, fontSize: 22, marginBottom: 20, color: C.text },
   inputRow: { flexDirection: 'row', marginBottom: 15 },
-  input: { flex: 1, backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 14, padding: 14, fontSize: 16, marginRight: 10, color: C.text },
-  addBtn: { backgroundColor: C.accent, borderRadius: 14, paddingHorizontal: 20, justifyContent: 'center' },
-  addText: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  input: { flex: 1, backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 14, fontSize: 16, marginRight: 10, color: C.text },
+  addBtn: { backgroundColor: C.lime, borderRadius: 26, paddingHorizontal: 20, justifyContent: 'center' },
+  addText: { color: C.onLime, fontSize: 16, fontWeight: '800' },
   recentBox: { marginBottom: 10 },
   recentLabel: { color: C.sub, fontSize: 13, fontWeight: '700', marginBottom: 8 },
   recentChips: { flexDirection: 'row', flexWrap: 'wrap' },
-  recentChip: { backgroundColor: C.card, borderWidth: 1, borderColor: C.border, borderRadius: 16, paddingVertical: 6, paddingHorizontal: 12, marginRight: 8, marginBottom: 8 },
+  recentChip: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, paddingVertical: 6, paddingHorizontal: 12, marginRight: 8, marginBottom: 8 },
   recentText: { color: C.accentSoft, fontSize: 15, fontWeight: '600' },
   list: { flex: 1 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: C.border },
@@ -272,12 +272,12 @@ const styles = StyleSheet.create({
   pairPayer: { color: C.pink, fontWeight: '700' },
 
   count: { color: C.faint, textAlign: 'center', marginVertical: 10 },
-  button: { backgroundColor: C.accent, padding: 16, borderRadius: 14, alignItems: 'center' },
+  button: { backgroundColor: C.lime, padding: 16, borderRadius: 26, alignItems: 'center' },
   disabled: { backgroundColor: '#34343F' },
-  buttonText: { color: '#fff', fontSize: 16, fontWeight: '800' },
+  buttonText: { color: C.onLime, fontSize: 16, fontWeight: '800' },
 
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
-  sheet: { backgroundColor: C.card, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, paddingBottom: 40 },
+  sheet: { backgroundColor: C.glass, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, paddingBottom: 40, borderWidth: 1, borderColor: C.border },
   sheetTitle: { fontFamily: F.bold, fontSize: 18, marginBottom: 10, color: C.text },
   sheetSub: { fontSize: 15, fontWeight: '700', color: C.sub, marginTop: 10, marginBottom: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap' },

@@ -26,7 +26,7 @@ const styles = StyleSheet.create({
   logo: { fontSize: 56, textAlign: 'center' },
   title: { fontFamily: F.display, fontSize: 28, textAlign: 'center', color: C.text, marginTop: 8 },
   subtitle: { fontSize: 16, color: C.accentSoft, marginTop: 6, marginBottom: 40, textAlign: 'center' },
-  button: { backgroundColor: C.accent, padding: 16, borderRadius: 14, alignItems: 'center' },
-  buttonText: { color: '#fff', fontSize: 18, fontWeight: '800' },
+  button: { backgroundColor: C.lime, padding: 16, borderRadius: 26, alignItems: 'center' },
+  buttonText: { color: C.onLime, fontSize: 18, fontWeight: '800' },
   link: { color: C.accentSoft, textAlign: 'center', marginTop: 18, fontSize: 15 },
 });

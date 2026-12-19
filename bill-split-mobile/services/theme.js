@@ -4,6 +4,7 @@
 export const C = {
   bg: '#14042E',        // screen background (deep night purple; GlowBg adds the glows)
   card: '#1F0F36',      // cards and boxes
+  glass: 'rgba(31,15,54,0.92)', // see-through card from the final designs (rows, stats, search)
   cardHi: '#2A1946',    // highlighted card / inner box
   border: '#3D2266',    // card borders
   text: '#F7F7F9',      // main text
