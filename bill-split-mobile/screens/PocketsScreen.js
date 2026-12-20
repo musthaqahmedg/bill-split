@@ -789,7 +789,7 @@ const styles = StyleSheet.create({
   incomeBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 18, paddingHorizontal: 16 },
   rupee: { color: C.sub, fontSize: 28, fontWeight: '800', marginRight: 6 },
   incomeInput: { flex: 1, color: C.text, fontSize: 40, fontWeight: '900', paddingVertical: 12 },
-  cta: { backgroundColor: C.lime, borderRadius: 18, padding: 16, alignItems: 'center', marginTop: 24, ER },
+  cta: { backgroundColor: C.lime, borderRadius: 18, padding: 16, alignItems: 'center', marginTop: 24 },
   ctaText: { color: C.onLime, fontSize: 16, fontWeight: '900' },
   off: { opacity: 0.45 },
   editRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 12, marginTop: 10 },
