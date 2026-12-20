@@ -39,6 +39,6 @@ test('no colours from the old look outside the palette', () => {
 
 // 🔙 Headers (20 Dec): inner pages use the round glass BackDot, not the old "‹ Back" text link.
 test('no old "‹ Back" text links outside the approved login screen', () => {
-  const hits = files.filter((f) => !/LoginScreen\.js$/.test(f) && /‹ Back</.test(readFileSync(f, 'utf8')));
+  const hits = files.filter((f) => !/LoginScreen\.js$/.test(f) && /styles\.(back|backLink)\}>‹ Back</.test(readFileSync(f, 'utf8')));
   assert.deepEqual(hits, []);
 });

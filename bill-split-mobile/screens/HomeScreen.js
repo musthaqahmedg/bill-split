@@ -22,6 +22,7 @@ import { getProfile } from '../services/profile';
 import { billBalance, homeBalance } from '../services/settle';
 import { monthKey, monthLabel, moneySummary, todaySummary } from '../services/money';
 import { C, F, BRAND } from '../services/theme';
+import BackDot from '../components/BackDot';
 const BG = require('../assets/images/welcome-bg.jpg'); // the night + crowd background from the designs
 const EIGHT = require('../assets/images/eight.png');
 import FriendsRow from './FriendsRow';
@@ -244,7 +245,7 @@ export default function HomeScreen({ onNewBill, onOpenBill, onFriends, onNotific
   const header = billsMode ? (
     <View>
       <TouchableOpacity onPress={onBack} hitSlop={10}>
-        <Text style={styles.backLink}>‹ Back</Text>
+        <BackDot />
       </TouchableOpacity>
       <Text style={styles.pageTitle}>{showArchived ? 'Archived' : 'Split Bills'}</Text>
       <Text style={styles.hello}>Split expenses. Keep friendships simple.</Text>
