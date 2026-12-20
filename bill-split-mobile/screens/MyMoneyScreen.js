@@ -536,7 +536,7 @@ function PocketsCard({ onOpen }) {
       .catch(() => setInfo(null));
   }, []);
   if (info === undefined) return null;
-  const sticker = { borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' };
+  const sticker = {};
   return (
     <TouchableOpacity onPress={onOpen} activeOpacity={0.85} style={[{ backgroundColor: C.pink, borderRadius: 24, padding: 18, marginTop: 14 }, sticker]}>
       <Text style={{ fontFamily: F.pixel, color: '#FFFFFF', fontSize: 11, opacity: 0.85 }}>💰 POCKETS</Text>
@@ -565,11 +565,11 @@ const styles = StyleSheet.create({
   tonightBtn: { borderWidth: 1, borderColor: C.lime, borderRadius: 14, paddingVertical: 10, alignItems: 'center', marginTop: 12 },
   tonightBtnText: { color: C.lime, fontSize: 15, fontWeight: '800' },
   meRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
-  meFace: { width: 52, height: 52, borderRadius: 26, backgroundColor: C.violet, alignItems: 'center', justifyContent: 'center', marginRight: 12, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  meFace: { width: 52, height: 52, borderRadius: 26, backgroundColor: C.violet, alignItems: 'center', justifyContent: 'center', marginRight: 12},
   meFaceText: { fontFamily: F.display, color: C.onLime, fontSize: 22 },
   meName: { color: C.sub, fontSize: 15, fontWeight: '700' },
   meLinks: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginBottom: 8 },
-  meLink: { width: '23.5%', marginBottom: 8, borderRadius: 18, paddingVertical: 12, alignItems: 'center', borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  meLink: { width: '23.5%', marginBottom: 8, borderRadius: 18, paddingVertical: 12, alignItems: 'center'},
   meLinkEmoji: { fontSize: 22 },
   meLinkText: { fontFamily: F.pixel, color: C.onLime, fontSize: 11, marginTop: 4 },
   page: { flex: 1, backgroundColor: C.bg },
@@ -578,7 +578,7 @@ const styles = StyleSheet.create({
   back: { color: C.lime, fontSize: 18, marginBottom: 10 },
   headRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   kicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11, letterSpacing: 1.5 },
-  privatePill: { backgroundColor: C.violet, borderRadius: 10, paddingVertical: 3, paddingHorizontal: 9, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  privatePill: { backgroundColor: C.violet, borderRadius: 10, paddingVertical: 3, paddingHorizontal: 9},
   privateText: { color: C.onLime, fontSize: 11, fontWeight: '900' },
   title: { fontFamily: F.display, color: C.text, fontSize: 22, marginTop: 4 },
   hero: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 24, padding: 18, marginTop: 12 },
@@ -588,7 +588,7 @@ const styles = StyleSheet.create({
   heroLeft: { fontFamily: F.bold, color: C.lime, fontSize: 18 },
   track: { height: 10, borderRadius: 5, backgroundColor: C.cardHi, overflow: 'hidden', marginTop: 14, marginBottom: 12 },
   fill: { height: '100%', borderRadius: 5 },
-  moodPill: { backgroundColor: C.pink, borderRadius: 14, paddingVertical: 9, paddingHorizontal: 12, marginTop: 14, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  moodPill: { backgroundColor: C.pink, borderRadius: 14, paddingVertical: 9, paddingHorizontal: 12, marginTop: 14},
   moodText: { color: C.onLime, fontSize: 13, fontWeight: '800' },
   statsRow: { flexDirection: 'row', justifyContent: 'space-between', borderTopWidth: 1, borderTopColor: C.border, paddingTop: 12, marginTop: 14 },
   statInline: { color: C.faint, fontSize: 13 },
@@ -600,7 +600,7 @@ const styles = StyleSheet.create({
   todaySub: { color: C.sub, fontSize: 13, marginTop: 6, lineHeight: 19 },
   quickLabel: { color: C.faint, fontSize: 11, fontWeight: '900', letterSpacing: 1.2, marginTop: 16, marginBottom: 8 },
   quick: { flexDirection: 'row', flexWrap: 'wrap' },
-  quickChip: { borderRadius: 16, paddingVertical: 9, paddingHorizontal: 13, marginRight: 8, marginBottom: 8, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  quickChip: { borderRadius: 16, paddingVertical: 9, paddingHorizontal: 13, marginRight: 8, marginBottom: 8},
   quickOther: { borderWidth: 1, borderColor: C.border },
   moreRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 16, marginTop: 14 },
   moreText: { color: C.text, fontSize: 15, fontWeight: '800' },
@@ -627,7 +627,7 @@ const styles = StyleSheet.create({
   ringBig: { fontFamily: F.bold, color: C.text, fontSize: 28, marginTop: 2 },
   ringSub: { color: C.sub, fontSize: 13, marginTop: 2 },
   mood: { color: C.text, fontSize: 15, fontWeight: '600', marginTop: 12 },
-  setBtn: { alignSelf: 'flex-start', backgroundColor: C.lime, borderRadius: 18, paddingVertical: 10, paddingHorizontal: 18, marginTop: 14, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  setBtn: { alignSelf: 'flex-start', backgroundColor: C.lime, borderRadius: 18, paddingVertical: 10, paddingHorizontal: 18, marginTop: 14},
   setText: { color: C.onLime, fontSize: 15, fontWeight: '900' },
   stats: { flexDirection: 'row', marginTop: 12 },
   stat: { flex: 1, backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 18, paddingVertical: 14, alignItems: 'center', marginHorizontal: 3 },
@@ -693,7 +693,7 @@ const styles = StyleSheet.create({
   picks: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 10 },
   pick: { backgroundColor: C.cardHi, borderRadius: 14, paddingVertical: 7, paddingHorizontal: 12, marginRight: 8, marginBottom: 8 },
   pickText: { color: C.text, fontSize: 15, fontWeight: '600' },
-  saveBtn: { backgroundColor: C.lime, borderRadius: 18, padding: 15, alignItems: 'center', marginTop: 10, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  saveBtn: { backgroundColor: C.lime, borderRadius: 18, padding: 15, alignItems: 'center', marginTop: 10},
   saveText: { color: C.onLime, fontSize: 16, fontWeight: '800' },
   warnRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.bg, borderRadius: 14, padding: 12, marginTop: 6 },
   warnTitle: { color: C.text, fontSize: 15, fontWeight: '800' },

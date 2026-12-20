@@ -222,7 +222,7 @@ const styles = StyleSheet.create({
   week: { flexDirection: 'row', height: 80, marginTop: 12 },
   weekCol: { flex: 1, alignItems: 'center' },
   weekTrack: { flex: 1, width: 18, justifyContent: 'flex-end' },
-  weekBar: { width: '100%', borderRadius: 5, backgroundColor: C.violet, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  weekBar: { width: '100%', borderRadius: 5, backgroundColor: C.violet},
   weekDay: { color: C.faint, fontSize: 11, fontWeight: '800', marginTop: 4 },
   squad: { color: C.sub, fontSize: 13, marginTop: 12 },
   squadNames: { color: C.text, fontWeight: '800' },

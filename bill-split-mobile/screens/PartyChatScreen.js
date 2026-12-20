@@ -368,7 +368,7 @@ const styles = StyleSheet.create({
   emptyText: { color: C.text, fontSize: 18, fontWeight: '800', marginTop: 8 },
   emptySub: { color: C.faint, fontSize: 15, marginTop: 4 },
   stickers: { flexDirection: 'row', paddingHorizontal: 10, paddingTop: 8, backgroundColor: C.bg },
-  stick: { flex: 1, borderRadius: 12, paddingVertical: 8, alignItems: 'center', marginHorizontal: 3, transform: [{ rotate: '-2deg' }], borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  stick: { flex: 1, borderRadius: 12, paddingVertical: 8, alignItems: 'center', marginHorizontal: 3, transform: [{ rotate: '-2deg' }]},
   stickText: { fontFamily: F.pixel, color: C.onLime, fontSize: 11 },
   photoGrid: { flexDirection: 'row', flexWrap: 'wrap', width: 220 },
   photoCell: { width: 106, height: 106, margin: 2, borderRadius: 12, overflow: 'hidden', backgroundColor: C.cardHi },

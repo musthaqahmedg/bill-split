@@ -140,7 +140,7 @@ const styles = StyleSheet.create({
   tickMark: { color: C.onLime, fontSize: 15, fontWeight: '900' },
   tickText: { color: C.text, fontSize: 15, flex: 1, lineHeight: 21 },
   bottom: { paddingHorizontal: 22, paddingTop: 10, paddingBottom: 34, borderTopWidth: 1, borderTopColor: C.border },
-  button: { backgroundColor: C.lime, padding: 16, borderRadius: 18, alignItems: 'center', borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  button: { backgroundColor: C.lime, padding: 16, borderRadius: 18, alignItems: 'center'},
   buttonOff: { opacity: 0.4 },
   buttonText: { color: C.onLime, fontSize: 16, fontWeight: '800' },
   decline: { color: C.faint, fontSize: 15, textAlign: 'center', marginTop: 14 },

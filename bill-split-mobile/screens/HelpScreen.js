@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
   name: { color: C.text, fontSize: 22, fontWeight: '700', marginTop: 12 },
   tag: { color: C.sub, fontSize: 15, marginTop: 3 },
   meta: { color: C.faint, fontSize: 13, marginTop: 6 },
-  chat: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.lime, borderRadius: 16, padding: 14, marginBottom: 10, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  chat: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.lime, borderRadius: 16, padding: 14, marginBottom: 10},
   chatEmoji: { fontSize: 22, marginRight: 12 },
   chatTitle: { color: C.onLime, fontSize: 16, fontWeight: '700' },
   chatSub: { color: 'rgba(255,255,255,0.8)', fontSize: 13, marginTop: 2 },

@@ -62,7 +62,7 @@ const styles = StyleSheet.create({
   emoji: { fontSize: 22 },
   name: { color: C.text, fontSize: 13, fontWeight: '800', marginTop: 3 },
   tag: { color: C.lime, fontSize: 11, fontWeight: '800', marginTop: 1 },
-  cta: { backgroundColor: C.lime, borderRadius: 18, padding: 16, alignItems: 'center', marginTop: 8, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  cta: { backgroundColor: C.lime, borderRadius: 18, padding: 16, alignItems: 'center', marginTop: 8},
   ctaText: { color: C.onLime, fontSize: 16, fontWeight: '900' },
   skip: { color: C.sub, fontSize: 15, textDecorationLine: 'underline' },
 });

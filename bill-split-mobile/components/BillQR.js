@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
   qrBox: { backgroundColor: '#FFFFFF', borderRadius: 24, padding: 16, marginTop: 16, borderWidth: 4, borderColor: C.lime },
   steps: { color: C.text, fontSize: 15, fontWeight: '800', textAlign: 'center', marginTop: 16 },
   sub: { color: C.sub, fontSize: 13, textAlign: 'center', marginTop: 6 },
-  cta: { alignSelf: 'stretch', backgroundColor: C.lime, borderRadius: 18, padding: 16, alignItems: 'center', marginTop: 18, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  cta: { alignSelf: 'stretch', backgroundColor: C.lime, borderRadius: 18, padding: 16, alignItems: 'center', marginTop: 18},
   ctaText: { color: C.onLime, fontSize: 15, fontWeight: '900' },
   close: { color: C.sub, fontSize: 15, fontWeight: '700' },
 });

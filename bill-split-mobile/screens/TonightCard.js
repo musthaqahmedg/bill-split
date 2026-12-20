@@ -128,7 +128,7 @@ export default function TonightCard({ onPlan, onOpenPlan, refreshKey, budget = n
 const styles = StyleSheet.create({
   chips: { marginBottom: 14, marginHorizontal: -2 },
   tiles: { flexDirection: 'row', marginBottom: 14 },
-  tile: { flex: 1, borderRadius: 22, padding: 14, minHeight: 130, marginHorizontal: 3, justifyContent: 'flex-end', borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  tile: { flex: 1, borderRadius: 22, padding: 14, minHeight: 130, marginHorizontal: 3, justifyContent: 'flex-end'},
   tileEmoji: { position: 'absolute', top: 10, left: 12, fontSize: 40 },
   tileTitle: { fontFamily: F.display, color: C.onLime, fontSize: 18, lineHeight: 22 },
   tileKicker: { position: 'absolute', top: 14, left: 14, fontFamily: F.pixel, color: C.onLime, fontSize: 11 },
@@ -136,7 +136,7 @@ const styles = StyleSheet.create({
   tileSub: { color: C.onLime, opacity: 0.75, fontSize: 11, fontWeight: '700' },
   chip: { backgroundColor: 'transparent', borderWidth: 1.5, borderRadius: 18, paddingVertical: 8, paddingHorizontal: 13, marginHorizontal: 3 },
   chipText: { color: C.text, fontSize: 15, fontWeight: '600' },
-  next: { backgroundColor: C.lime, borderRadius: 22, padding: 16, marginBottom: 14, overflow: 'hidden', borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  next: { backgroundColor: C.lime, borderRadius: 22, padding: 16, marginBottom: 14, overflow: 'hidden'},
   nextEmoji: { position: 'absolute', right: 14, bottom: 10, fontSize: 46, opacity: 0.9 },
   live: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.lime, borderRadius: 16, paddingVertical: 10, paddingHorizontal: 12, marginBottom: 12 },
   liveDot: { width: 9, height: 9, borderRadius: 5, backgroundColor: C.lime, marginRight: 10 },

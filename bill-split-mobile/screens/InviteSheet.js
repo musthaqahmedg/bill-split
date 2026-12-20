@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
   qrCard: { backgroundColor: '#fff', borderRadius: 22, padding: 10, marginTop: 16, borderWidth: 4, borderColor: C.lime },
   scan: { color: C.sub, fontSize: 13, textAlign: 'center', marginTop: 12 },
   link: { color: C.faint, fontSize: 13, marginTop: 4, maxWidth: '90%' },
-  primary: { alignSelf: 'stretch', backgroundColor: C.lime, borderRadius: 18, paddingVertical: 15, alignItems: 'center', marginTop: 16, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
+  primary: { alignSelf: 'stretch', backgroundColor: C.lime, borderRadius: 18, paddingVertical: 15, alignItems: 'center', marginTop: 16},
   primaryText: { color: C.onLime, fontSize: 15, fontWeight: '900', letterSpacing: 0.5 },
   secondary: { alignSelf: 'stretch', borderWidth: 1, borderColor: C.border, borderRadius: 18, paddingVertical: 13, alignItems: 'center', marginTop: 10 },
   secondaryText: { color: C.text, fontSize: 15, fontWeight: '800' },

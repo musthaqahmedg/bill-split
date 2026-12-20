@@ -199,6 +199,7 @@ export default function ProfileScreen({ onBack, onLogout, onHelp, onBug, guest, 
           ) : null}
         </View>
 
+        <Text style={styles.section}>👤 About you</Text>
         <Text style={styles.label}>Your name</Text>
         <TextInput
           inputAccessoryViewID={DONE_ID}
@@ -209,71 +210,6 @@ export default function ProfileScreen({ onBack, onLogout, onHelp, onBug, guest, 
           placeholderTextColor={C.faint}
           keyboardAppearance="dark"
         />
-
-        <View style={styles.activeRow}>
-          <View style={styles.activeText}>
-            <Text style={styles.activeTitle}>🟢 Show activity status</Text>
-            <Text style={styles.activeSub}>Friends in your plans and groups see when you're active. Turn off to hide it (you won't see theirs either).</Text>
-          </View>
-          <Switch value={showActive} onValueChange={toggleActive} trackColor={{ true: C.green }} />
-        </View>
-
-        <View style={[styles.activeRow, { marginBottom: 16 }]}>
-          <View style={styles.activeText}>
-            <Text style={styles.activeTitle}>🔒 Show message previews</Text>
-            <Text style={styles.activeSub}>Show the text of notifications on your lock screen. Turn off and it just says "Open the app to see it".</Text>
-          </View>
-          <Switch value={preview} onValueChange={togglePreview} trackColor={{ true: C.green }} />
-        </View>
-
-        <View style={[styles.activeRow, { marginBottom: 16, marginTop: -4 }]}>
-          <View style={styles.activeText}>
-            <Text style={styles.activeTitle}>😂 Fun notifications</Text>
-            <Text style={styles.activeSub}>Cheeky nudges about your plans, polls and bills. Max 3 a week, never late at night.</Text>
-          </View>
-          <Switch value={fun} onValueChange={toggleFun} trackColor={{ true: C.green }} />
-        </View>
-
-        <View style={[styles.activeRow, { marginBottom: 16, marginTop: -4 }]}>
-          <View style={styles.activeText}>
-            <Text style={styles.activeTitle}>🥤 I don't drink</Text>
-            <Text style={styles.activeSub}>You're left out of alcohol items in every split, so you never pay for drinks you didn't have.</Text>
-          </View>
-          <Switch value={dry} onValueChange={async (on) => { setDry(on); try { await setNoAlcohol(on); } catch (e) { setDry(!on); Alert.alert("Couldn't save", e.message); } }} trackColor={{ true: C.green }} />
-        </View>
-
-        <View style={[styles.activeRow, { marginBottom: evAlerts.on ? 8 : 16, marginTop: -4 }]}>
-          <View style={styles.activeText}>
-            <Text style={styles.activeTitle}>🎉 Big event alerts</Text>
-            <Text style={styles.activeSub}>A heads-up when a big party or concert is added in your city. We only keep the city name, never your exact location.</Text>
-          </View>
-          <Switch value={evAlerts.on} onValueChange={(on) => saveEv({ on })} trackColor={{ true: C.green }} />
-        </View>
-        {evAlerts.on ? (
-          <View style={{ marginBottom: 16 }}>
-            <TouchableOpacity style={[styles.input, styles.bdayRow]} onPress={() => setCityOpen(!cityOpen)}>
-              <Text style={evAlerts.city ? styles.bdayText : styles.bdayEmpty}>{evAlerts.city ? `🏙️ ${evAlerts.city}` : '🏙️ Pick your city'}</Text>
-              <Text style={styles.bdayChange}>{cityOpen ? 'Close' : 'Change'}</Text>
-            </TouchableOpacity>
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10 }}>
-              <Text style={{ color: C.sub, fontSize: 13, fontWeight: '700', marginRight: 8 }}>📏 Show events within</Text>
-              {RADII.map((km) => (
-                <TouchableOpacity key={km} onPress={() => { setRad(km); setRadius(km); }} style={{ paddingVertical: 6, paddingHorizontal: 10, borderRadius: 12, marginRight: 6, backgroundColor: radius === km ? C.lime : C.card, borderWidth: 1, borderColor: radius === km ? C.lime : C.border }}>
-                  <Text style={{ color: radius === km ? C.onLime : C.text, fontWeight: '800', fontSize: 13 }}>{km} km</Text>
-                </TouchableOpacity>
-              ))}
-            </View>
-            {cityOpen ? (
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginTop: 8 }}>
-                {Object.keys(CITIES).map((c) => (
-                  <TouchableOpacity key={c} onPress={() => { saveEv({ city: c }); setCityOpen(false); }} style={{ paddingVertical: 8, paddingHorizontal: 12, borderRadius: 14, marginRight: 6, marginBottom: 6, backgroundColor: evAlerts.city === c ? C.lime : C.card, borderWidth: 1, borderColor: evAlerts.city === c ? C.lime : C.border }}>
-                    <Text style={{ color: evAlerts.city === c ? C.onLime : C.text, fontWeight: '700', fontSize: 13 }}>{c}</Text>
-                  </TouchableOpacity>
-                ))}
-              </View>
-            ) : null}
-          </View>
-        ) : null}
 
         <Text style={styles.label}>Birthday</Text>
         <TouchableOpacity style={[styles.input, styles.bdayRow]} onPress={() => setBdayOpen(true)}>
@@ -303,6 +239,7 @@ export default function ProfileScreen({ onBack, onLogout, onHelp, onBug, guest, 
           multiline
         />
 
+        <Text style={styles.section}>🔗 Links</Text>
         <Text style={styles.label}>Instagram</Text>
         <TextInput
           inputAccessoryViewID={DONE_ID}
@@ -330,6 +267,7 @@ export default function ProfileScreen({ onBack, onLogout, onHelp, onBug, guest, 
         />
         <Text style={styles.hintSmall}>Only your friends on {BRAND.name} can see your photo, bio and links.</Text>
 
+        <Text style={styles.section}>💸 Payments</Text>
         <Text style={styles.label}>Your UPI ID</Text>
         <TextInput
           inputAccessoryViewID={DONE_ID}
@@ -347,8 +285,74 @@ export default function ProfileScreen({ onBack, onLogout, onHelp, onBug, guest, 
         </Text>
 
         <TouchableOpacity style={styles.button} onPress={save} disabled={saving}>
-          {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.buttonText}>Save</Text>}
+          {saving ? <ActivityIndicator color={C.onLime} /> : <Text style={styles.buttonText}>Save</Text>}
         </TouchableOpacity>
+
+        <Text style={styles.section}>⚙️ Settings</Text>
+        <View style={styles.activeRow}>
+          <View style={styles.activeText}>
+            <Text style={styles.activeTitle}>🟢 Show activity status</Text>
+            <Text style={styles.activeSub}>Friends in your plans and groups see when you're active. Turn off to hide it (you won't see theirs either).</Text>
+          </View>
+          <Switch value={showActive} onValueChange={toggleActive} trackColor={{ true: C.green }} />
+        </View>
+
+        <View style={styles.activeRow}>
+          <View style={styles.activeText}>
+            <Text style={styles.activeTitle}>🔒 Show message previews</Text>
+            <Text style={styles.activeSub}>Show the text of notifications on your lock screen. Turn off and it just says "Open the app to see it".</Text>
+          </View>
+          <Switch value={preview} onValueChange={togglePreview} trackColor={{ true: C.green }} />
+        </View>
+
+        <View style={styles.activeRow}>
+          <View style={styles.activeText}>
+            <Text style={styles.activeTitle}>😂 Fun notifications</Text>
+            <Text style={styles.activeSub}>Cheeky nudges about your plans, polls and bills. Max 3 a week, never late at night.</Text>
+          </View>
+          <Switch value={fun} onValueChange={toggleFun} trackColor={{ true: C.green }} />
+        </View>
+
+        <View style={styles.activeRow}>
+          <View style={styles.activeText}>
+            <Text style={styles.activeTitle}>🥤 I don't drink</Text>
+            <Text style={styles.activeSub}>You're left out of alcohol items in every split, so you never pay for drinks you didn't have.</Text>
+          </View>
+          <Switch value={dry} onValueChange={async (on) => { setDry(on); try { await setNoAlcohol(on); } catch (e) { setDry(!on); Alert.alert("Couldn't save", e.message); } }} trackColor={{ true: C.green }} />
+        </View>
+
+        <View style={styles.activeRow}>
+          <View style={styles.activeText}>
+            <Text style={styles.activeTitle}>🎉 Big event alerts</Text>
+            <Text style={styles.activeSub}>A heads-up when a big party or concert is added in your city. We only keep the city name, never your exact location.</Text>
+          </View>
+          <Switch value={evAlerts.on} onValueChange={(on) => saveEv({ on })} trackColor={{ true: C.green }} />
+        </View>
+        {evAlerts.on ? (
+          <View style={{ marginBottom: 16 }}>
+            <TouchableOpacity style={[styles.input, styles.bdayRow]} onPress={() => setCityOpen(!cityOpen)}>
+              <Text style={evAlerts.city ? styles.bdayText : styles.bdayEmpty}>{evAlerts.city ? `🏙️ ${evAlerts.city}` : '🏙️ Pick your city'}</Text>
+              <Text style={styles.bdayChange}>{cityOpen ? 'Close' : 'Change'}</Text>
+            </TouchableOpacity>
+            <View style={styles.chipRow}>
+              <Text style={styles.chipLabel}>📏 Within</Text>
+              {RADII.map((km) => (
+                <TouchableOpacity key={km} onPress={() => { setRad(km); setRadius(km); }} style={[styles.chip, radius === km && styles.chipOn]}>
+                  <Text style={[styles.chipText, radius === km && styles.chipTextOn]}>{km} km</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+            {cityOpen ? (
+              <View style={[styles.chipRow, { flexWrap: 'wrap' }]}>
+                {Object.keys(CITIES).map((c) => (
+                  <TouchableOpacity key={c} onPress={() => { saveEv({ city: c }); setCityOpen(false); }} style={[styles.chip, evAlerts.city === c && styles.chipOn]}>
+                    <Text style={[styles.chipText, evAlerts.city === c && styles.chipTextOn]}>{c}</Text>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            ) : null}
+          </View>
+        ) : null}
 
         <View style={styles.divider} />
 
@@ -417,16 +421,16 @@ const styles = StyleSheet.create({
   cameraText: { fontSize: 15 },
   heroName: { fontFamily: F.display, color: C.text, fontSize: 22, marginTop: 12 },
   level: { color: C.amber, fontSize: 13, fontWeight: '700', marginTop: 4 },
-  bio: { minHeight: 70, textAlignVertical: 'top' },
-  hintSmall: { color: C.faint, fontSize: 13, marginTop: 6 },
+  bio: { height: undefined, minHeight: 92, borderRadius: 22, paddingTop: 14, paddingBottom: 14, textAlignVertical: 'top' },
+  hintSmall: { color: C.faint, fontSize: 11, marginTop: -6, marginBottom: 8, marginLeft: 6 },
   bdayRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  bdayText: { color: C.text, fontSize: 16 },
+  bdayText: { color: C.text, fontSize: 15 },
   bdayEmpty: { color: C.faint, fontSize: 15, flex: 1 },
-  bdayChange: { color: C.accentSoft, fontSize: 15, fontWeight: '600' },
-  feedbackRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 18, padding: 14, marginBottom: 12 },
+  bdayChange: { color: C.lime, fontSize: 13, fontWeight: '700' },
+  feedbackRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 22, padding: 16, marginBottom: 12 },
   feedbackEmoji: { fontSize: 22, marginRight: 12 },
   chev: { color: C.faint, fontSize: 22 },
-  activeRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 18, padding: 14, marginTop: 12 },
+  activeRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 22, padding: 16, marginBottom: 12 },
   activeText: { flex: 1, marginRight: 10 },
   activeTitle: { color: C.text, fontSize: 15, fontWeight: '600' },
   activeSub: { color: C.faint, fontSize: 13, marginTop: 2 },
@@ -434,14 +438,21 @@ const styles = StyleSheet.create({
   center: { justifyContent: 'center', alignItems: 'center' },
   back: { color: C.accentSoft, fontSize: 16, marginBottom: 10 },
   title: { fontFamily: F.display, fontSize: 22, color: C.text },
-  phone: { color: C.faint, fontSize: 15, marginTop: 4, marginBottom: 24 },
-  label: { color: C.sub, fontSize: 15, fontWeight: '700', marginBottom: 8 },
-  input: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 14, fontSize: 16, color: C.text, marginBottom: 16 },
-  hint: { color: C.faint, fontSize: 13, marginTop: -8, marginBottom: 20, lineHeight: 18 },
-  button: { backgroundColor: C.lime, padding: 16, borderRadius: 18, alignItems: 'center', borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
-  buttonText: { color: C.onLime, fontSize: 16, fontWeight: '800' },
+  phone: { color: C.faint, fontSize: 13, marginTop: 4, marginBottom: 12 },
+  section: { color: C.text, fontSize: 13, fontWeight: '700', marginTop: 12, marginBottom: 10 },
+  label: { color: C.sub, fontSize: 11, fontWeight: '700', marginBottom: 6, marginLeft: 6 },
+  input: { height: 52, borderRadius: 26, backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, paddingHorizontal: 18, fontSize: 15, color: C.text, marginBottom: 14 },
+  hint: { color: C.faint, fontSize: 11, marginTop: -6, marginBottom: 16, marginLeft: 6, lineHeight: 16 },
+  button: { height: 52, borderRadius: 26, backgroundColor: C.lime, alignItems: 'center', justifyContent: 'center', marginTop: 4, marginBottom: 8 },
+  buttonText: { color: C.onLime, fontSize: 15, fontWeight: '800' },
+  chipRow: { flexDirection: 'row', alignItems: 'center', gap: 7, marginTop: 10 },
+  chipLabel: { color: C.sub, fontSize: 11, fontWeight: '700' },
+  chip: { height: 32, borderRadius: 16, paddingHorizontal: 12, backgroundColor: C.cardHi, justifyContent: 'center' },
+  chipOn: { backgroundColor: C.lime },
+  chipText: { color: C.text, fontSize: 13, fontWeight: '700' },
+  chipTextOn: { color: C.onLime },
   divider: { height: 1, backgroundColor: C.border, marginVertical: 28 },
-  logoutBtn: { borderWidth: 1, borderColor: C.border, padding: 14, borderRadius: 18, alignItems: 'center', marginBottom: 12 },
+  logoutBtn: { height: 52, borderRadius: 26, borderWidth: 1, borderColor: C.border, backgroundColor: C.glass, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   logoutText: { color: C.text, fontSize: 16, fontWeight: '700' },
   linkBtn: { padding: 12, alignItems: 'center' },
   linkText: { color: C.accentSoft, fontSize: 15 },
