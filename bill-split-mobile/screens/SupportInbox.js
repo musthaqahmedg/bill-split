@@ -4,6 +4,7 @@ import { Text } from '../services/SoraText';
 import Pulse from './Pulse';
 import { supportThreads } from '../services/support';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 
 const ago = (t) => {
@@ -27,7 +28,7 @@ export default function SupportInbox({ onBack, onOpen }) {
     <View style={styles.page}>
       <GlowBg />
       <TouchableOpacity onPress={onBack}>
-        <Text style={styles.back}>‹ Back</Text>
+        <BackDot />
       </TouchableOpacity>
       <Text style={styles.title}>Support inbox</Text>
       {list === null ? (

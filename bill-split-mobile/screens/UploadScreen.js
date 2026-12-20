@@ -6,6 +6,7 @@ import { Text } from '../services/SoraText';
 import { findDuplicate } from '../services/bills';
 import { supabase } from '../services/supabaseClient';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import BillSteps from './BillSteps';
 
@@ -149,7 +150,7 @@ export default function UploadScreen({ title = 'Scan the bill', onBack, onNext }
     <View style={styles.container}>
       <GlowBg />
       <TouchableOpacity onPress={onBack}>
-        <Text style={styles.back}>‹ Back</Text>
+        <BackDot />
       </TouchableOpacity>
 
       <BillSteps at={0} />
@@ -231,7 +232,7 @@ const styles = StyleSheet.create({
   back: { color: C.lime, fontSize: 16, marginBottom: 10 },
   kickerPill: { alignSelf: 'flex-start', backgroundColor: C.lime, borderRadius: 12, paddingVertical: 4, paddingHorizontal: 10, marginTop: 4, marginBottom: 8, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   kickerText: { fontFamily: F.pixel, color: C.onLime, fontSize: 11, letterSpacing: 0.6 },
-  title: { fontFamily: F.display, fontSize: 28, marginBottom: 4, color: C.text },
+  title: { fontFamily: F.display, fontSize: 22, marginBottom: 4, color: C.text },
   frame: { flex: 1, marginTop: 12, marginBottom: 15, borderRadius: 20, overflow: 'hidden', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border },
   corner: { position: 'absolute', width: 34, height: 34, borderColor: C.lime },
   cTL: { top: 10, left: 10, borderTopWidth: 4, borderLeftWidth: 4, borderTopLeftRadius: 14 },

@@ -7,6 +7,7 @@ import { Text, TextInput } from '../services/SoraText';
 import KeyboardDone from './KeyboardDone';
 import { INVITE_XP, inviteLink, myInvite, redeemInvite } from '../services/invite';
 import { BRAND, C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 
 // 🎁 Invite friends → become friends automatically + XP (no cash value)
@@ -140,7 +141,7 @@ export default function InviteScreen({ onBack }) {
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <GlowBg />
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-        <TouchableOpacity onPress={onBack} hitSlop={10}><Text style={styles.back}>‹ Back</Text></TouchableOpacity>
+        <TouchableOpacity onPress={onBack} hitSlop={10}><BackDot /></TouchableOpacity>
         <Text style={styles.title}>Invite friends 🎁</Text>
         <Text style={styles.sub}>Nights are better with your squad on the app.</Text>
 
@@ -202,7 +203,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: C.bg },
   body: { paddingTop: 60, paddingHorizontal: 20, paddingBottom: 60 },
   back: { color: C.lime, fontSize: 16, fontWeight: '700', marginBottom: 10 },
-  title: { fontFamily: F.display, color: C.text, fontSize: 28 },
+  title: { fontFamily: F.display, color: C.text, fontSize: 22 },
   sub: { color: C.sub, fontSize: 15, marginTop: 4 },
   codeCard: { backgroundColor: C.violet, borderRadius: 24, padding: 20, marginTop: 20, alignItems: 'center' },
   kicker: { fontFamily: F.pixel, color: C.onLime, fontSize: 11, opacity: 0.8 },

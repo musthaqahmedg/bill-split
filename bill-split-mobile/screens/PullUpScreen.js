@@ -8,6 +8,7 @@ import { createParty } from '../services/parties';
 import { findPlaces, getMyLocation, openStatus, placeDetails, showKm } from '../services/places';
 import { menuSummary } from '../services/menus';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import { eventsNear, eventWhen } from '../services/events';
 import { Image, Linking } from 'react-native';
@@ -186,7 +187,7 @@ export default function PullUpScreen({ initialVibe = 'restaurants', bookOnly = f
       <GlowBg />
       <ScrollView contentContainerStyle={styles.pad} keyboardShouldPersistTaps="handled">
         <TouchableOpacity onPress={step > 0 ? () => setStep(step - 1) : onBack} hitSlop={10}>
-          <Text style={styles.back}>‹ Back</Text>
+          <BackDot />
         </TouchableOpacity>
         <Text style={styles.title}>{step === 0 && bookOnly ? 'BOOK A\nTABLE' : step === 0 ? 'PLAN A\nNIGHT' : step === 1 ? 'WHO’S IN?' : picked ? 'LOCK IT IN' : 'WHERE FIRST?'}</Text>
         <Text style={styles.kicker}>{bookOnly && step === 0 ? 'PICK A SPOT · SEE THE MENU · CHOOSE A TIME' : `STEP ${step + 1} OF 3 · `}{bookOnly && step === 0 ? '' : step === 0 ? 'FIND THE SPOT' : step === 1 ? 'PICK YOUR PEOPLE' : picked ? 'CHECK AND GO' : 'PICK A SPOT'}</Text>
@@ -485,7 +486,7 @@ const styles = StyleSheet.create({
   page: { flex: 1, backgroundColor: C.bg },
   pad: { paddingTop: 60, paddingHorizontal: 20, paddingBottom: 50 },
   back: { color: C.lime, fontSize: 16, fontWeight: '600', marginBottom: 10 },
-  title: { fontFamily: F.display, color: C.text, fontSize: 40 },
+  title: { fontFamily: F.display, color: C.text, fontSize: 22 },
   kicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11, marginTop: 4, marginBottom: 14 },
   nameLabel: { fontFamily: F.pixel, color: C.sub, fontSize: 11, marginBottom: 8 },
   lead: { color: C.sub, fontSize: 15, marginBottom: 12 },

@@ -16,6 +16,7 @@ import { myGroupMoney } from '../services/groupExpenses';
 import { getBudgets, saveBudget } from '../services/budget';
 import PocketPicker from '../components/PocketPicker';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 
 // 💰 Pockets (Gautham's brief, Build 1): every rupee of income gets a pocket, spends come out live,
@@ -84,7 +85,7 @@ function Setup({ initial, onSaved, onCancel }) {
   if (step === 1) {
     return (
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
-        <TouchableOpacity onPress={onCancel} hitSlop={10}><Text style={styles.back}>‹ Back</Text></TouchableOpacity>
+        <TouchableOpacity onPress={onCancel} hitSlop={10}><BackDot /></TouchableOpacity>
         <Text style={styles.title}>Pockets 💰</Text>
         <Text style={styles.sub}>Give every rupee a job. Spends come out of a pocket, so you always know what's still yours.</Text>
 
@@ -130,7 +131,7 @@ function Setup({ initial, onSaved, onCancel }) {
   return (
     <View style={{ flex: 1 }}>
       <ScrollView contentContainerStyle={[styles.body, { paddingBottom: 160 }]} keyboardShouldPersistTaps="handled">
-        <TouchableOpacity onPress={() => (initial ? onCancel() : setStep(1))} hitSlop={10}><Text style={styles.back}>‹ Back</Text></TouchableOpacity>
+        <TouchableOpacity onPress={() => (initial ? onCancel() : setStep(1))} hitSlop={10}><BackDot /></TouchableOpacity>
         <Text style={styles.title}>Fill your pockets</Text>
         <Text style={styles.sub}>{inr(inc)} {cycle === 'monthly' ? 'a month' : 'every 2 weeks'}. We split it for you, change anything.</Text>
         {initial ? (
@@ -547,7 +548,7 @@ export default function PocketsScreen({ onBack }) {
       <GlowBg />
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.topRow}>
-          <TouchableOpacity onPress={onBack} hitSlop={10}><Text style={styles.back}>‹ Back</Text></TouchableOpacity>
+          <TouchableOpacity onPress={onBack} hitSlop={10}><BackDot inline /></TouchableOpacity>
           <TouchableOpacity onPress={() => setMode('edit')} hitSlop={10}><Text style={styles.back}>✏️ Edit</Text></TouchableOpacity>
         </View>
         <Text style={styles.title}>Pockets 💰</Text>
@@ -773,7 +774,7 @@ const styles = StyleSheet.create({
   body: { paddingTop: 60, paddingHorizontal: 20, paddingBottom: 60 },
   topRow: { flexDirection: 'row', justifyContent: 'space-between' },
   back: { color: C.lime, fontSize: 16, fontWeight: '700', marginBottom: 10 },
-  title: { fontFamily: F.display, color: C.text, fontSize: 28 },
+  title: { fontFamily: F.display, color: C.text, fontSize: 22 },
   sub: { color: C.sub, fontSize: 15, marginTop: 4 },
   label: { fontFamily: F.pixel, color: C.sub, fontSize: 11, marginTop: 22, marginBottom: 8 },
   hint: { color: C.faint, fontSize: 13, marginTop: 10 },

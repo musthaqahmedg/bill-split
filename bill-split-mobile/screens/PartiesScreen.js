@@ -7,6 +7,7 @@ import { show } from '../services/names';
 import LevelCard from './LevelCard';
 import StreakCard from './StreakCard';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import { countdown, planBucket, sortPlans } from '../services/when';
 
@@ -151,7 +152,7 @@ export default function PartiesScreen({ onBack, onNewParty, onOpenParty, onGroup
           <>
             {onBack ? (
               <TouchableOpacity onPress={onBack}>
-                <Text style={styles.back}>‹ Back</Text>
+                <BackDot />
               </TouchableOpacity>
             ) : null}
             <Text style={styles.title}>ROOMS</Text>
@@ -219,7 +220,7 @@ const styles = StyleSheet.create({
   back: { color: C.accentSoft, fontSize: 18, marginBottom: 10 },
   header: { flexDirection: 'row', alignItems: 'center', marginBottom: 16 },
   sub: { color: C.sub, fontSize: 15, fontWeight: '500', marginTop: 2 },
-  title: { fontFamily: F.display, fontSize: 40, color: C.text },
+  title: { fontFamily: F.display, fontSize: 22, color: C.text },
   newRoom: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.lime, borderRadius: 24, padding: 18, marginTop: 14, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   newKicker: { fontFamily: F.pixel, color: C.onLime, fontSize: 11, opacity: 0.7 },
   newTitle: { fontFamily: F.display, color: C.onLime, fontSize: 22, marginTop: 2 },

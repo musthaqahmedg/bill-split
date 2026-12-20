@@ -10,6 +10,7 @@ import {
   savePlace, showKm, unsavePlace,
 } from '../services/places';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 
 const AGE_KEY = 'vibeout.ageOk';
@@ -197,7 +198,7 @@ export default function NearbyScreen({ onBack, initialCategory = 'restobars', ti
       <GlowBg />
       {onBack ? (
         <TouchableOpacity onPress={onBack}>
-          <Text style={styles.back}>‹ Back</Text>
+          <BackDot />
         </TouchableOpacity>
       ) : null}
       {discover ? (

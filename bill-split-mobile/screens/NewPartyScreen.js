@@ -15,6 +15,7 @@ import { createParty, sharesFor, updateParty } from '../services/parties';
 import { KINDS, kindOf } from '../services/partyKinds';
 import KeyboardDone, { DONE_ID } from './KeyboardDone';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import { Linking } from 'react-native';
 import { NEEDS, planItems, planTotal, prepTips, shopLink } from '../services/houseplan';
@@ -294,7 +295,7 @@ export default function NewPartyScreen({ onBack, onCreated, group = null, editin
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <GlowBg />
       <TouchableOpacity onPress={() => (step > 0 ? go(step - 1) : leave())}>
-        <Text style={styles.back}>‹ Back</Text>
+        <BackDot />
       </TouchableOpacity>
       <View style={styles.steps}>
         {STEPS.map((st, i) => (
@@ -672,7 +673,7 @@ const styles = StyleSheet.create({
   draftNo: { borderWidth: 1, borderColor: C.border, borderRadius: 14, paddingVertical: 7, paddingHorizontal: 14 },
   draftNoText: { color: C.sub, fontSize: 15, fontWeight: '600' },
   back: { color: C.lime, fontSize: 16, marginBottom: 12 },
-  title: { fontFamily: F.display, fontSize: 28, lineHeight: 36, color: C.text, marginBottom: 8 },
+  title: { fontFamily: F.display, fontSize: 22, lineHeight: 28, color: C.text, marginBottom: 8 },
   list: { flex: 1 },
   scrollPad: { paddingBottom: 260 }, // room so any box can scroll above the keypad
   groupTag: { alignSelf: 'flex-start', color: C.accentSoft, backgroundColor: C.cardHi, borderRadius: 12, paddingVertical: 5, paddingHorizontal: 10, fontSize: 13, fontWeight: '700', marginBottom: 10, overflow: 'hidden' },

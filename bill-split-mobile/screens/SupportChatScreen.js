@@ -3,6 +3,7 @@ import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, S
 import { Text, TextInput } from '../services/SoraText';
 import { getThread, sendSupport, watchThread } from '../services/support';
 import { C } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 
 const QUICK = ['🧾 The scan didn’t work', '💸 Question about paying', '🐞 Something’s broken', '🍽️ I own a restaurant'];
@@ -52,7 +53,7 @@ export default function SupportChatScreen({ onBack, thread }) {
       <GlowBg />
       <View style={styles.top}>
         <TouchableOpacity onPress={onBack}>
-          <Text style={styles.back}>‹ Back</Text>
+          <BackDot inline />
         </TouchableOpacity>
         <View style={styles.head}>
           <Text style={styles.title}>{team ? thread.name : 'Chat with us'}</Text>
@@ -118,7 +119,7 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingBottom: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: 'rgba(255,255,255,0.12)' },
   back: { color: C.accentSoft, fontSize: 16, width: 50 },
   head: { alignItems: 'center' },
-  title: { color: C.text, fontSize: 16, fontWeight: '700' },
+  title: { color: C.text, fontSize: 22, fontWeight: '700' },
   sub: { color: C.faint, fontSize: 13, marginTop: 2 },
   list: { padding: 14, paddingBottom: 20 },
   bubble: { maxWidth: '82%', borderRadius: 18, paddingVertical: 9, paddingHorizontal: 13, marginBottom: 8 },

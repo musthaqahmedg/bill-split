@@ -15,6 +15,7 @@ import { getProfile } from '../services/profile';
 import { homeBalance } from '../services/settle';
 import { supabase } from '../services/supabaseClient';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import { cycleFor, cycleSpends, getPockets, pocketBalances } from '../services/pockets';
 
@@ -140,7 +141,7 @@ export default function MyMoneyScreen({ onBack, onProfile, onMemories, onYourDat
       >
         {onBack ? (
           <TouchableOpacity onPress={onBack}>
-            <Text style={styles.back}>‹ Back</Text>
+            <BackDot />
           </TouchableOpacity>
         ) : null}
         {/* 👤 Me (new UX): you, your shortcuts, then your money */}
@@ -579,7 +580,7 @@ const styles = StyleSheet.create({
   kicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11, letterSpacing: 1.5 },
   privatePill: { backgroundColor: C.violet, borderRadius: 10, paddingVertical: 3, paddingHorizontal: 9, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   privateText: { color: C.onLime, fontSize: 11, fontWeight: '900' },
-  title: { fontFamily: F.display, color: C.text, fontSize: 40, marginTop: 4 },
+  title: { fontFamily: F.display, color: C.text, fontSize: 22, marginTop: 4 },
   hero: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 24, padding: 18, marginTop: 12 },
   heroTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   heroLabel: { color: C.sub, fontSize: 13, fontWeight: '600' },

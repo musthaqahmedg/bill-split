@@ -11,6 +11,7 @@ import { getShowActive, setShowActive } from '../services/active';
 import { getFunNotifs, getPushPreview, setFunNotifs, setPushPreview } from '../services/push';
 import KeyboardDone, { DONE_ID } from './KeyboardDone';
 import { C, F, BRAND } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import { CITIES, RADII, getEventAlerts, getRadius, setEventAlerts, setRadius } from '../services/events';
 
@@ -178,7 +179,7 @@ export default function ProfileScreen({ onBack, onLogout, onHelp, onBug, guest, 
       <GlowBg />
       {onBack ? (
         <TouchableOpacity onPress={onBack}>
-          <Text style={styles.back}>‹ Back</Text>
+          <BackDot />
         </TouchableOpacity>
       ) : null}
 
@@ -432,7 +433,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: C.bg, paddingTop: 60, paddingHorizontal: 22 },
   center: { justifyContent: 'center', alignItems: 'center' },
   back: { color: C.accentSoft, fontSize: 16, marginBottom: 10 },
-  title: { fontFamily: F.display, fontSize: 28, color: C.text },
+  title: { fontFamily: F.display, fontSize: 22, color: C.text },
   phone: { color: C.faint, fontSize: 15, marginTop: 4, marginBottom: 24 },
   label: { color: C.sub, fontSize: 15, fontWeight: '700', marginBottom: 8 },
   input: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 14, fontSize: 16, color: C.text, marginBottom: 16 },

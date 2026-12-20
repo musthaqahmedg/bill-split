@@ -3,6 +3,7 @@ import { ActivityIndicator, Alert, Image, Modal, RefreshControl, ScrollView, Sty
 import { Text } from '../services/SoraText';
 import { supabase } from '../services/supabaseClient';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 
 const ago = (t) => {
@@ -70,7 +71,7 @@ export default function BugListScreen({ onBack }) {
     <View style={styles.page}>
       <GlowBg />
       <TouchableOpacity onPress={onBack}>
-        <Text style={styles.back}>‹ Back</Text>
+        <BackDot />
       </TouchableOpacity>
       <Text style={styles.title}>🐞 Bug reports</Text>
       {blockers ? <Text style={styles.blockers}>🔴 {blockers} blocker{blockers === 1 ? '' : 's'} to fix before launch</Text> : null}

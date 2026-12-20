@@ -7,6 +7,7 @@ import KeyboardDone from './KeyboardDone';
 import { fmt, paidBy, splitShares } from '../services/manualSplit';
 import { deleteGroupExpense, saveGroupExpense } from '../services/groupExpenses';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import { pickAndReadPayment } from '../services/paymentShot';
 import { groupCatFrom } from '../services/quickSpend';
@@ -164,7 +165,7 @@ export default function AddExpenseScreen({ groupId, groupName, people, expense, 
       <GlowBg />
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         <TouchableOpacity onPress={onBack} hitSlop={10}>
-          <Text style={styles.back}>‹ Back</Text>
+          <BackDot />
         </TouchableOpacity>
         <Text style={styles.title}>{expense ? 'Edit expense' : 'Add expense'}</Text>
         {groupName ? <Text style={styles.sub}>in {groupName}</Text> : null}
@@ -321,7 +322,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: C.bg },
   body: { paddingTop: 60, paddingHorizontal: 20, paddingBottom: 80 },
   back: { color: C.lime, fontSize: 16, fontWeight: '600', marginBottom: 10 },
-  title: { fontFamily: F.display, color: C.text, fontSize: 28 },
+  title: { fontFamily: F.display, color: C.text, fontSize: 22 },
   sub: { color: C.sub, fontSize: 15, fontWeight: '600', marginTop: 2 },
   label: { fontFamily: F.pixel, color: C.sub, fontSize: 11, marginTop: 22, marginBottom: 8 },
   hint: { color: C.faint, fontSize: 13, marginTop: 8, marginBottom: 6 },

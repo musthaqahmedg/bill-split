@@ -3,6 +3,7 @@ import { ActivityIndicator, Dimensions, FlatList, Image, RefreshControl, ScrollV
 import { Text } from '../services/SoraText';
 import { EVENT_CATS, eventKm, eventPrice, eventsBrowse, eventWhen, onDay } from '../services/events';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 
 // 🌙 Plan a Night = what's ON around you: parties, live music, comedy, festivals, activities, games.
@@ -82,7 +83,7 @@ export default function PlanNightScreen({ onBack, onOpenEvent, onPlanAnyway }) {
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={async () => { setRefreshing(true); await load(); setRefreshing(false); }} tintColor={C.lime} />}
       >
-        <TouchableOpacity onPress={onBack} hitSlop={10}><Text style={styles.back}>‹ Back</Text></TouchableOpacity>
+        <TouchableOpacity onPress={onBack} hitSlop={10}><BackDot /></TouchableOpacity>
         <Text style={styles.title}>PLAN A{'\n'}NIGHT</Text>
         <Text style={styles.kicker}>DISCOVER WHAT'S HAPPENING AROUND YOU</Text>
 
@@ -171,7 +172,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: C.bg },
   body: { paddingTop: 60, paddingHorizontal: 20, paddingBottom: 60 },
   back: { color: C.lime, fontSize: 16, fontWeight: '700', marginBottom: 10 },
-  title: { fontFamily: F.display, color: C.text, fontSize: 48, lineHeight: 50 },
+  title: { fontFamily: F.display, color: C.text, fontSize: 22, lineHeight: 28 },
   kicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11, marginTop: 6, marginBottom: 14 },
   row: { marginBottom: 10, marginRight: -20 },
   chip: { borderRadius: 18, borderWidth: 1, borderColor: C.border, backgroundColor: C.glass, paddingVertical: 9, paddingHorizontal: 14, marginRight: 8 },

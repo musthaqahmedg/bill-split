@@ -8,6 +8,7 @@ import { EMOJIS } from './GroupsScreen';
 import { kindOf } from '../services/partyKinds';
 import LoadError from '../components/LoadError';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import ActiveTag from './ActiveTag';
 import GroupMoney from './GroupMoney';
@@ -108,7 +109,7 @@ export default function GroupScreen({ groupId, onBack, onDeleted, onPlan, onOpen
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <GlowBg />
       <TouchableOpacity onPress={onBack}>
-        <Text style={styles.back}>‹ Back</Text>
+        <BackDot />
       </TouchableOpacity>
       {editing ? (
         <View style={styles.editBox}>

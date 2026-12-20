@@ -13,6 +13,7 @@ import { findUser, friendsAtParties, myFriends, removeFriend, respond } from '..
 import { avatarUrl } from '../services/profile';
 import { supabase } from '../services/supabaseClient';
 import { C, F, BRAND } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 
 const INVITE = `Join me on ${BRAND.name} 🎉 Plan parties, split bills, no fights → ${BRAND.site}`;
@@ -80,7 +81,7 @@ export default function FriendsScreen({ onBack, startAdding = false, onOpenPlan 
       <GlowBg />
       {onBack ? (
         <TouchableOpacity onPress={onBack}>
-          <Text style={styles.back}>‹ Back</Text>
+          <BackDot />
         </TouchableOpacity>
       ) : null}
       <View style={styles.headRow}>
@@ -417,7 +418,7 @@ const styles = StyleSheet.create({
   kicker: { color: C.sub, fontSize: 15, fontWeight: '500' },
   addBtn: { backgroundColor: C.lime, borderRadius: 22, height: 44, paddingHorizontal: 18, justifyContent: 'center', borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   addText: { color: C.onLime, fontSize: 15, fontWeight: '700' },
-  title: { fontFamily: F.display, fontSize: 28, color: C.text, marginTop: 2 },
+  title: { fontFamily: F.display, fontSize: 22, color: C.text, marginTop: 2 },
   tabs: { flexDirection: 'row', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 4, marginBottom: 14 },
   tab: { flex: 1, paddingVertical: 9, borderRadius: 12, alignItems: 'center' },
   tabOn: { backgroundColor: C.cardHi },

@@ -4,6 +4,7 @@ import { Text } from '../services/SoraText';
 import { getParty, listParties } from '../services/parties';
 import { kindOf } from '../services/partyKinds';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import { nightsStats } from '../services/when';
 import { show } from '../services/names';
@@ -87,7 +88,7 @@ export default function MemoriesScreen({ onOpenPlan, onBack }) {
           <View>
             {onBack ? (
               <TouchableOpacity onPress={onBack} hitSlop={10}>
-                <Text style={styles.back}>‹ Back</Text>
+                <BackDot />
               </TouchableOpacity>
             ) : null}
             <Text style={styles.logo}>● MEMORY VAULT</Text>

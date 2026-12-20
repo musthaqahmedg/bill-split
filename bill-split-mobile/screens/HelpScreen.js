@@ -7,6 +7,7 @@ import { Text } from '../services/SoraText';
 import { FAQ, SUPPORT_EMAIL } from '../services/support';
 import { isAdmin } from '../services/track';
 import { C, BRAND } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -29,7 +30,7 @@ export default function HelpScreen({ onBack, onChat, onInbox, onBugs }) {
     <View style={styles.page}>
       <GlowBg />
       <TouchableOpacity onPress={onBack}>
-        <Text style={styles.back}>‹ Back</Text>
+        <BackDot />
       </TouchableOpacity>
       <ScrollView contentContainerStyle={styles.pad} showsVerticalScrollIndicator={false}>
         <View style={styles.about}>

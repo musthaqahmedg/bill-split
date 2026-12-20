@@ -10,6 +10,7 @@ import { addPhotos, photoUrl } from '../services/photos';
 import { STATUS, partyBooking } from '../services/bookings';
 import { getProfile } from '../services/profile';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import { useFriendsActive } from '../services/active';
 
@@ -241,7 +242,7 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
       <GlowBg />
       <View style={styles.header}>
         <TouchableOpacity onPress={onBack}>
-          <Text style={styles.back}>‹ Back</Text>
+          <BackDot />
         </TouchableOpacity>
         <Text style={styles.title} numberOfLines={1}>💬 {party ? party.title : 'Party chat'}</Text>
         {(() => {
@@ -351,7 +352,7 @@ const styles = StyleSheet.create({
   header: { paddingHorizontal: 20, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: C.border },
   back: { color: C.accentSoft, fontSize: 16, marginBottom: 8 },
   vanish: { color: C.faint, fontSize: 11, marginTop: 4 },
-  title: { fontFamily: F.display, color: C.text, fontSize: 18 },
+  title: { fontFamily: F.display, color: C.text, fontSize: 22 },
   sub: { color: C.faint, fontSize: 13, marginTop: 2 },
   loading: { marginTop: 40 },
   list: { padding: 14, paddingBottom: 8 },

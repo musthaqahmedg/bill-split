@@ -4,6 +4,7 @@ import { Text, TextInput } from '../services/SoraText';
 import { guessKind, KINDS, nextKind } from '../services/kinds';
 import KeyboardDone, { DONE_ID } from './KeyboardDone';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import BillSteps from './BillSteps';
 
@@ -92,7 +93,7 @@ export default function RecheckScreen({ items, bill, onBack, onNext }) {
     >
       <GlowBg />
       <TouchableOpacity onPress={onBack}>
-        <Text style={styles.back}>‹ Back</Text>
+        <BackDot />
       </TouchableOpacity>
 
       <BillSteps at={1} />

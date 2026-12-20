@@ -4,6 +4,7 @@ import { Text } from '../services/SoraText';
 import { clearBadge } from '../services/push';
 import { ICON, listNotifications, markAllRead, onNotification, openNotification } from '../services/notifications';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 
 const ago = (t) => {
@@ -29,7 +30,7 @@ export default function NotificationsScreen({ onBack }) {
     <View style={styles.container}>
       <GlowBg />
       <TouchableOpacity onPress={onBack}>
-        <Text style={styles.back}>‹ Back</Text>
+        <BackDot />
       </TouchableOpacity>
       <Text style={styles.title}>Notifications</Text>
       <FlatList
@@ -67,7 +68,7 @@ export default function NotificationsScreen({ onBack }) {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: C.bg, paddingTop: 60, paddingHorizontal: 16 },
   back: { color: C.accentSoft, fontSize: 18 },
-  title: { fontFamily: F.display, fontSize: 28, color: C.text, marginTop: 14, marginBottom: 12 },
+  title: { fontFamily: F.display, fontSize: 22, color: C.text, marginTop: 14, marginBottom: 12 },
   pad: { paddingBottom: 40 },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 8, borderRadius: 14, marginBottom: 4 },
   unread: { backgroundColor: 'rgba(139,92,246,0.12)' },

@@ -10,6 +10,7 @@ import { show } from '../services/names';
 import KeyboardDone, { DONE_ID } from './KeyboardDone';
 import LoadError from '../components/LoadError';
 import { C, F, BRAND } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import ItemInfo from './ItemInfo';
 import RecapCard from './RecapCard';
@@ -328,7 +329,7 @@ export default function BillDetailScreen({ billId, onBack, onDeleted, onEdit, on
       <GlowBg />
       <View style={styles.topRow}>
         <TouchableOpacity onPress={onBack}>
-          <Text style={styles.back}>‹ Back</Text>
+          <BackDot inline />
         </TouchableOpacity>
         {!archived && (
           <TouchableOpacity onPress={startEdit}>

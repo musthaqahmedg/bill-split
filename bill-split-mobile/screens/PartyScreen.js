@@ -24,6 +24,7 @@ import { getProfile } from '../services/profile';
 import { kindOf } from '../services/partyKinds';
 import LoadError from '../components/LoadError';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import { countdown, planBucket, untilStart } from '../services/when';
 import VoteTab from './VoteTab';
@@ -268,7 +269,7 @@ export default function PartyScreen({ partyId, autoNight = false, initialTab = n
       <GlowBg />
       <View style={styles.topRow}>
         <TouchableOpacity onPress={onBack}>
-          <Text style={styles.back}>‹ Back</Text>
+          <BackDot inline />
         </TouchableOpacity>
         <TouchableOpacity onPress={() => onEdit(party)}>
           <Text style={styles.edit}>✏️ Edit</Text>
@@ -579,7 +580,7 @@ const styles = StyleSheet.create({
   kickerPill: { alignSelf: 'flex-start', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 12, paddingVertical: 4, paddingHorizontal: 10 },
   kickerLive: { backgroundColor: C.lime, borderColor: C.lime },
   kickerText: { fontFamily: F.pixel, color: C.sub, fontSize: 11, letterSpacing: 0.8 },
-  title: { fontFamily: F.display, fontSize: 28, lineHeight: 34, color: C.text, marginTop: 8 },
+  title: { fontFamily: F.display, fontSize: 22, lineHeight: 28, color: C.text, marginTop: 8 },
   meta: { color: C.sub, fontSize: 15, marginTop: 4 },
   count: { backgroundColor: C.violet, borderRadius: 20, padding: 14, marginTop: 14, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
   countKicker: { fontFamily: F.pixel, color: C.onLime, fontSize: 11 },

@@ -6,6 +6,7 @@ import { listParties } from '../services/parties';
 import { getProfile } from '../services/profile';
 import { supabase } from '../services/supabaseClient';
 import { C, F, BRAND } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 
 // 🔒 Your data, in plain words: what we keep, what we never do, who sees what, and your controls
@@ -100,7 +101,7 @@ export default function YourDataScreen({ onBack, onDelete }) {
       <GlowBg />
       <ScrollView contentContainerStyle={styles.pad} showsVerticalScrollIndicator={false}>
         <TouchableOpacity onPress={onBack}>
-          <Text style={styles.back}>‹ Back</Text>
+          <BackDot />
         </TouchableOpacity>
         <Text style={styles.kicker}>Private by design</Text>
         <Text style={styles.title}>🔒 Your data</Text>

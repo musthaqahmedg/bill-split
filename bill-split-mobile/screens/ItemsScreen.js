@@ -5,6 +5,7 @@ import { Text } from '../services/SoraText';
 import { KINDS, kindOf } from '../services/kinds';
 import { show } from '../services/names';
 import { C, F } from '../services/theme';
+import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import BillSteps from './BillSteps';
 import { getNoAlcohol } from '../services/profile';
@@ -130,7 +131,7 @@ export default function ItemsScreen({ items, people, initialClaims, initialNonDr
     <View style={styles.container}>
       <GlowBg />
       <TouchableOpacity onPress={onBack}>
-        <Text style={styles.back}>‹ Back</Text>
+        <BackDot />
       </TouchableOpacity>
 
       <BillSteps at={3} />
@@ -306,7 +307,7 @@ const styles = StyleSheet.create({
   hintLong: { color: C.faint, fontSize: 13, textAlign: 'center', marginBottom: 8 },
   container: { flex: 1, backgroundColor: C.bg, paddingTop: 60, paddingHorizontal: 22, paddingBottom: 30 },
   back: { color: C.lime, fontSize: 16, marginBottom: 10 },
-  title: { fontFamily: F.display, fontSize: 28, color: C.text },
+  title: { fontFamily: F.display, fontSize: 22, color: C.text },
   cuts: { flexGrow: 0, marginBottom: 12 },
   cut: { alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, paddingVertical: 8, paddingHorizontal: 10, marginRight: 8, minWidth: 72 },
   cutFace: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
