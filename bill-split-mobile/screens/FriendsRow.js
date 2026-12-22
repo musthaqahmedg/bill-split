@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
   card: { backgroundColor: C.glass, borderRadius: 22, padding: 14, marginBottom: 14, borderWidth: 1, borderColor: C.border },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   kicker: { fontFamily: F.pixel, color: C.text, fontSize: 13, letterSpacing: 1.2 },
-  activePill: { backgroundColor: C.lime + '22', borderRadius: 10, paddingVertical: 3, paddingHorizontal: 8},
+  activePill: { backgroundColor: C.lime + '22', borderRadius: 999, paddingVertical: 3, paddingHorizontal: 8 },
   activeText: { color: C.lime, fontSize: 11, fontWeight: '900' },
   count: { color: C.faint, fontSize: 13, fontWeight: '700' },
   bday: { color: C.pink, fontSize: 13, fontWeight: '700', marginTop: 6 },
