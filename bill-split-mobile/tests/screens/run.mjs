@@ -33,9 +33,21 @@ const stubs = {
     // 🌙 Home (Tonight): fake data from window.__home
     b.onResolve({ filter: /services\/(expenses|safety|friends|active|supabaseClient|events|budget|bills|parties|chat|profile|notifications|settle|money)$|components\/Tour$|\/(EventPopup|PullUpScreen|FriendsRow|GuestGate|TonightCard)$/ }, (a) => (/(HomeScreen|MeScreen|SquadScreen|NightTabScreen)\.js$/.test(a.importer) ? { path: 'home:' + a.path, namespace: 'stub' } : undefined));
     b.onResolve({ filter: /^expo-haptics$|services\/profile$|supabaseBrowser$|services\/bills$|services\/pockets$|services\/upi$|^expo-sharing$|^react-native-view-shot$|^qrcode$|services\/expenses$|services\/budgetWarn$|\/SafeGradient$|^expo-linking$|^expo-web-browser$|^react-native-safe-area-context$/ }, (a) => ({ path: a.path, namespace: 'stub' }));
+    // 💬 Space chat (page 7): fake chat, plan, booking and profile from window.__chat
+    b.onResolve({ filter: /services\/(chat|parties|photos|bookings|profile|active)$|^\.\/(NewPollSheet|FloatUp)$/ }, (a) => (/PartyChatScreen\.js$/.test(a.importer) ? { path: 'chat7:' + a.path, namespace: 'stub' } : undefined));
     b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({
       loader: 'js',
-      contents: a.path.startsWith('home:') ? ({
+      contents: a.path.startsWith('chat7:') ? ({
+        chat: 'export const REACTIONS=["🔥","😂","❤️"];export const createPoll=async()=>{};export const getPolls=async()=>[];export const getReactions=async()=>[];export const listMessages=async()=>window.__chat.messages;export const markChatSeen=()=>{};export const onNewMessage=()=>()=>{};export const react=async()=>null;export const sendMessage=async(x)=>({id:"n"+Date.now(),member_id:x.memberId,sender_name:"Me",body:x.body,created_at:new Date().toISOString()});export const votePoll=async()=>{};export const postPayRequest=async()=>{};',
+        parties: 'export const getParty=async()=>window.__chat.party;',
+        photos: 'export const addPhotos=async()=>0;export const photoUrl=(p)=>p;',
+        bookings: 'export const STATUS={confirmed:{icon:"✅"},pending:{icon:"⏳"}};export const partyBooking=async()=>window.__chat.pinned;',
+        profile: 'export const getProfile=async()=>({name:"Gautham"});',
+        active: 'export const useFriendsActive=()=>()=>null;',
+        NewPollSheet: 'export default function X(){return null;}',
+        FloatUp: 'import {forwardRef} from "react";export default forwardRef(function F(){return null;});',
+      }[a.path.split('/').pop()])
+      : a.path.startsWith('home:') ? ({
         expenses: 'export const listExpenses=async()=>[];',
         safety: 'export const getNights=async()=>[];export const stats=()=>({current:(window.__home||{}).streak||0});',
         friends: 'export const myFriends=async()=>[];',
@@ -99,7 +111,7 @@ const stubs = {
 const soraDir = join(mobile, 'node_modules/@expo-google-fonts/sora');
 const SORA_CSS = ['300Light', '400Regular', '500Medium', '600SemiBold', '700Bold', '800ExtraBold']
   .map((w) => `@font-face{font-family:'Sora_${w}';src:url('${pathToFileURL(join(soraDir, w, 'Sora_' + w + '.ttf')).href}');}`).join('');
-const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', welcome: 'welcome.harness.jsx', landing: 'landing.harness.tsx', login: 'login.harness.jsx', home: 'home.harness.jsx', tabs: 'tabs.harness.jsx' };
+const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', welcome: 'welcome.harness.jsx', landing: 'landing.harness.tsx', login: 'login.harness.jsx', home: 'home.harness.jsx', tabs: 'tabs.harness.jsx', chat: 'chat.harness.jsx' };
 for (const name of Object.keys(ENTRY)) {
   const entry = join(here, ENTRY[name]);
   await esbuild.build({
@@ -512,7 +524,24 @@ console.log('\n🏠 Website home page');
   await p.close();
 }
 
+console.log('\n💬 Space chat (page 7)');
+{
+  const p = await newPage();
+  await p.goto(page('chat')); await p.waitForTimeout(1200);
+  const has = async (t) => (await p.getByText(t, { exact: false }).count()) > 0;
+  check('header shows title and details', (await has('Sunday Cafe Hangout')) && (await has('4 people · Cafe Zoe · Sun 8 PM')));
+  check('pinned booking on top', await has('Table booked · 8:00 PM'));
+  check('bill card in the chat', (await has('Bill split ready')) && (await has('You owe ₹473')));
+  await p.getByText('🧾 Bills').click(); await p.waitForTimeout(200);
+  check('Bills tab opens the Bills tab of the Space', (await p.evaluate(() => window.__opened)) === 'tab:bills');
+  await p.getByText('Open Bills ›').click(); await p.waitForTimeout(200);
+  check('Open Bills opens that bill', (await p.evaluate(() => window.__opened)) === 'bill:b1');
+  await p.getByText('+', { exact: true }).click(); await p.waitForTimeout(300);
+  check('+ shows poll, ask to pay, photo and stickers', (await has('📊 Poll')) && (await has('💸 Ask to pay')) && (await has('📷 Photo')) && (await has('HOT! 🔥')));
+  await p.close();
+}
 await b.close();
+
 if (errors.length) { console.log('\n❌ Page errors:', errors); fails++; }
 console.log(fails ? `\n${fails} check(s) failed` : '\nAll screen checks passed ✅');
 process.exit(fails ? 1 : 0);

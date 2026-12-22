@@ -1120,6 +1120,10 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
           setPartyTab('booking');
           setScreen('party');
         }}
+        onOpenTab={(t: any) => {
+          setPartyTab(t); // 🗂️ page 7 tabs: Plan · Booking · Bills open that tab of the Space
+          setScreen('party');
+        }}
       />
     );
   }

@@ -14,13 +14,17 @@ import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import { useFriendsActive } from '../services/active';
 
+const TABS = [['chat', '💬 Chat'], ['plan', '📋 Plan'], ['booking', '🍽️ Booking'], ['bills', '🧾 Bills']];
+const initial = (n) => ([...(n || '?').trim()][0] || '?').toUpperCase();
+
 const time = (iso) => new Date(iso).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
 
 // Colour for each friend's name, so the chat is easy to follow
-const NAME_COLORS = [C.pink, '#34D399', '#FBBF24', '#A98BFF', C.lime, C.orange, C.cyan];
+// 🎨 page 7: friends' circles use the four palette colours
+const NAME_COLORS = [C.lime, C.pink, C.violet, C.cyan];
 const colorFor = (name) => NAME_COLORS[[...name].reduce((a, ch) => a + ch.charCodeAt(0), 0) % NAME_COLORS.length];
 
-export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBooking }) {
+export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBooking, onOpenTab }) {
   const [pinned, setPinned] = useState(null); // 📌 this Space's table booking, pinned on top
   useEffect(() => {
     partyBooking(partyId).then(setPinned).catch(() => {});
@@ -35,6 +39,7 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
   const [pollOpen, setPollOpen] = useState(false);
   const [uploading, setUploading] = useState(null); // 📸 "1/3" while photos upload
   const [viewer, setViewer] = useState(null); // 📸 full-screen photo
+  const [more, setMore] = useState(false); // ➕ the tray behind the + button
   const listRef = useRef(null);
 
   useEffect(() => {
@@ -55,6 +60,10 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
   }, [partyId]);
 
   const me = party && (party.party_members || []).find((m) => m.name === 'Me');
+  // 🎨 page 7: circles go in member order (you = lime, then pink, violet, cyan); "Me" shows your own initial
+  const order = party ? (party.party_members || []).map((m) => m.name) : [];
+  const tint = (name) => (order.indexOf(name) >= 0 ? NAME_COLORS[order.indexOf(name) % NAME_COLORS.length] : colorFor(name || '?'));
+  const letter = (name) => initial(name === 'Me' ? myName || 'Me' : name);
   const token = party && party.share_token;
 
   const loadPolls = async () => {
@@ -194,10 +203,10 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
       const r = item.ref || {};
       const go = r.type === 'bill' && onOpenBill ? () => onOpenBill(r.id) : r.type === 'booking' && onOpenBooking ? onOpenBooking : null;
       return (
-        <TouchableOpacity style={[styles.card, r.type === 'bill' ? { borderColor: C.pink } : { borderColor: C.cyan }]} onPress={go || undefined} disabled={!go} activeOpacity={0.85}>
-          <Text style={styles.cardKicker}>{r.type === 'bill' ? 'BILL' : 'BOOKING'}</Text>
+        <TouchableOpacity style={[styles.card, { borderLeftColor: r.type === 'bill' ? C.pink : C.cyan }]} onPress={go || undefined} disabled={!go} activeOpacity={0.85}>
+          <Text style={styles.cardKicker}>{r.type === 'bill' ? '🧾 Bill split ready' : '🍽️ Booking'}</Text>
           <Text style={styles.cardBody}>{item.body}</Text>
-          {go ? <Text style={styles.cardOpen}>Open ›</Text> : null}
+          {go ? <Text style={[styles.cardOpen, { color: r.type === 'bill' ? C.pink : C.lime }]}>{r.type === 'bill' ? 'Open Bills ›' : 'Open ›'}</Text> : null}
         </TouchableOpacity>
       );
     }
@@ -209,7 +218,13 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
     const counts = REACTIONS.map((e) => [e, rs.filter((r) => r.emoji === e).length]).filter(([, n]) => n);
     const myR = me && rs.find((r) => r.member_id === me.id);
     return (
-      <View style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: '82%' }}>
+      <View style={{ flexDirection: 'row', alignItems: 'flex-end', alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: '86%' }}>
+        {!mine ? (
+          <View style={[styles.face, styles.msgFace, { backgroundColor: tint(item.sender_name) }]} accessibilityLabel={item.sender_name}>
+            <Text style={styles.faceText}>{letter(item.sender_name)}</Text>
+          </View>
+        ) : null}
+        <View style={{ flexShrink: 1 }}>
         {picker === item.id ? (
           <View style={[styles.picker, mine ? { alignSelf: 'flex-end' } : null]}>
             {REACTIONS.map((e) => (
@@ -220,9 +235,7 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
           </View>
         ) : null}
         <TouchableOpacity activeOpacity={0.85} onLongPress={() => setPicker(picker === item.id ? null : item.id)} delayLongPress={250} style={[styles.bubble, mine ? styles.mine : styles.theirs, { maxWidth: '100%', alignSelf: 'auto' }]}>
-          {!mine && <Text style={[styles.sender, { color: colorFor(item.sender_name) }]}>{item.sender_name}</Text>}
-          <Text style={styles.body}>{item.body}</Text>
-          <Text style={styles.time}>{time(item.created_at)}</Text>
+          <Text style={[styles.body, mine && styles.bodyMine]}>{item.body}</Text>
         </TouchableOpacity>
         {counts.length ? (
           <View style={[styles.reacts, mine ? { alignSelf: 'flex-end' } : null]}>
@@ -233,6 +246,7 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
             ))}
           </View>
         ) : null}
+        </View>
       </View>
     );
   };
@@ -240,20 +254,31 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
   return (
     <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <GlowBg />
+      {/* 🎨 Page 7 of the final designs: ← · title + details · friends' circles, then the Space tabs */}
       <View style={styles.header}>
         <TouchableOpacity onPress={onBack}>
-          <BackDot />
+          <BackDot inline />
         </TouchableOpacity>
-        <Text style={styles.title} numberOfLines={1}>💬 {party ? party.title : 'Party chat'}</Text>
-        {(() => {
-          const on = party ? (party.party_members || []).filter((m) => m.name !== 'Me' && (activeOf(m) || {}).now) : [];
-          return on.length ? (
-            <Text style={[styles.sub, { color: C.green }]}>🟢 {on.map((m) => m.name).join(', ')} {on.length === 1 ? 'is' : 'are'} active now</Text>
-          ) : (
-            <Text style={styles.sub}>Friends join from your invite link. No app needed.</Text>
-          );
-        })()}
-        <Text style={styles.vanish}>🔒 Only people in this plan can read it · 🔥 disappears 30 days after the last message</Text>
+        <View style={styles.headText}>
+          <Text style={styles.title} numberOfLines={2}>{party ? party.title : 'Party chat'}</Text>
+          <Text style={styles.sub} numberOfLines={1}>
+            {party ? [`${(party.party_members || []).length} people`, party.place, party.party_date].filter(Boolean).join(' · ') : ''}
+          </Text>
+        </View>
+        <View style={styles.faces}>
+          {(party ? party.party_members || [] : []).slice(0, 3).map((m) => (
+            <View key={m.id} style={[styles.face, { backgroundColor: tint(m.name) }, m.name !== 'Me' && (activeOf(m) || {}).now && styles.faceOn]}>
+              <Text style={styles.faceText}>{letter(m.name)}</Text>
+            </View>
+          ))}
+        </View>
+      </View>
+      <View style={styles.tabs}>
+        {TABS.map(([k, label]) => (
+          <TouchableOpacity key={k} style={[styles.tab, k === 'chat' && styles.tabOn]} disabled={k === 'chat' || !onOpenTab} onPress={() => onOpenTab && onOpenTab(k)} activeOpacity={0.85}>
+            <Text style={[styles.tabText, k === 'chat' && styles.tabTextOn]}>{label}</Text>
+          </TouchableOpacity>
+        ))}
       </View>
       {pinned ? (
         <TouchableOpacity style={styles.pin} onPress={onOpenBooking || undefined} disabled={!onOpenBooking} activeOpacity={0.85}>
@@ -278,6 +303,7 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
               <Text style={styles.emptyEmoji}>🎉</Text>
               <Text style={styles.emptyText}>Say hi and start planning!</Text>
               <Text style={styles.emptySub}>Who's bringing what? Where are we going?</Text>
+              <Text style={styles.vanish}>🔒 Only people in this plan can read it · 🔥 disappears 30 days after the last message</Text>
             </View>
           }
         />
@@ -289,36 +315,45 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
         onCreate={(question, options) => createPoll({ token, memberId: me && me.id, question, options })}
       />
 
-      {/* 🏷️ Quick sticker replies (v14) */}
-      <View style={styles.stickers}>
-        {[['HOT! 🔥', C.lime], ['OK! 👌', C.cyan], ['THANKS 🙏', C.orange], ["THAT'S LIT! 🤟", C.pink]].map(([t, col]) => (
-          <TouchableOpacity key={t} style={[styles.stick, { backgroundColor: col }]} onPress={() => send(t)} disabled={sending} activeOpacity={0.8}>
-            <Text style={styles.stickText}>{t}</Text>
-          </TouchableOpacity>
-        ))}
-      </View>
+      {/* ➕ Page 7: extras live behind the + button, so the bar is just  +  ·  message  ·  ↑ */}
+      {more ? (
+        <View style={styles.tray}>
+          <View style={styles.trayRow}>
+            <TouchableOpacity style={styles.trayBtn} onPress={() => { setMore(false); setPollOpen(true); }} disabled={!token}>
+              <Text style={styles.trayText}>📊 Poll</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.trayBtn} onPress={() => { setMore(false); askToPay(); }} disabled={!party}>
+              <Text style={styles.trayText}>💸 Ask to pay</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.trayBtn} onPress={() => { setMore(false); sendPhotos(); }} disabled={!!uploading} accessibilityLabel="Send a photo">
+              <Text style={styles.trayText}>📷 Photo</Text>
+            </TouchableOpacity>
+          </View>
+          <View style={styles.trayRow}>
+            {[['HOT! 🔥', C.lime], ['OK! 👌', C.cyan], ['THANKS 🙌', C.violet], ["THAT'S LIT! 🤟", C.pink]].map(([t, col]) => (
+              <TouchableOpacity key={t} style={[styles.stick, { backgroundColor: col }]} onPress={() => { setMore(false); send(t); }} disabled={sending} activeOpacity={0.8}>
+                <Text style={styles.stickText}>{t}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </View>
+      ) : null}
       <View style={styles.inputRow}>
-        <TouchableOpacity style={styles.pollBtn} onPress={() => setPollOpen(true)} disabled={!token}>
-          <Text style={styles.pollText}>📊</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.pollBtn} onPress={askToPay} disabled={!party}>
-          <Text style={styles.pollText}>💸</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.pollBtn} onPress={sendPhotos} disabled={!!uploading} accessibilityLabel="Send a photo">
-          {uploading ? <Text style={styles.upText}>{uploading}</Text> : <Text style={styles.pollText}>📷</Text>}
+        <TouchableOpacity style={[styles.plusBtn, more && styles.plusOn]} onPress={() => setMore(!more)} accessibilityLabel="More: poll, ask to pay, photo, stickers">
+          {uploading ? <Text style={styles.upText}>{uploading}</Text> : <Text style={[styles.plusText, more && styles.plusTextOn]}>{more ? '×' : '+'}</Text>}
         </TouchableOpacity>
         <TextInput
           style={styles.input}
           value={text}
           onChangeText={setText}
-          placeholder="Message the group…"
+          placeholder="Message the squad"
           placeholderTextColor={C.faint}
           keyboardAppearance="dark"
           multiline
           maxLength={1000}
         />
-        <TouchableOpacity style={[styles.sendBtn, !text.trim() && styles.sendOff]} onPress={send} disabled={!text.trim() || sending}>
-          <Text style={styles.sendText}>➤</Text>
+        <TouchableOpacity style={[styles.sendBtn, !text.trim() && styles.sendOff]} onPress={() => send()} disabled={!text.trim() || sending} accessibilityLabel="Send">
+          <Text style={styles.sendText}>↑</Text>
         </TouchableOpacity>
       </View>
       <FloatUp ref={floater} />
@@ -333,11 +368,11 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
 }
 
 const styles = StyleSheet.create({
-  card: { alignSelf: 'stretch', backgroundColor: C.glass, borderWidth: 2, borderRadius: 18, padding: 14, marginVertical: 8 },
-  cardKicker: { fontFamily: F.pixel, color: C.sub, fontSize: 11 },
-  cardBody: { color: C.text, fontSize: 15, fontWeight: '800', marginTop: 4 },
-  cardOpen: { color: C.lime, fontSize: 15, fontWeight: '800', marginTop: 8 },
-  pin: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.cardHi, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 14, marginHorizontal: 16, marginBottom: 6 },
+  card: { alignSelf: 'stretch', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderLeftWidth: 3, borderRadius: 16, padding: 14, marginVertical: 6, marginLeft: 38 },
+  cardKicker: { color: C.text, fontSize: 15, fontWeight: '800' },
+  cardBody: { color: C.sub, fontSize: 13, marginTop: 4 },
+  cardOpen: { fontSize: 13, fontWeight: '800', marginTop: 10 },
+  pin: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 16, marginHorizontal: 18, marginBottom: 6 },
   pinText: { flex: 1, color: C.text, fontSize: 13, fontWeight: '700' },
   pinOpen: { color: C.lime, fontSize: 13, fontWeight: '800', marginLeft: 8 },
   picker: { flexDirection: 'row', backgroundColor: C.cardHi, borderRadius: 22, paddingHorizontal: 6, paddingVertical: 4, marginBottom: 4, borderWidth: 1, borderColor: C.border },
@@ -348,27 +383,27 @@ const styles = StyleSheet.create({
   reactChip: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 12, paddingHorizontal: 7, paddingVertical: 2, marginRight: 4 },
   reactMine: { borderColor: C.accentSoft },
   reactText: { color: C.text, fontSize: 13 },
-  container: { flex: 1, backgroundColor: C.bg, paddingTop: 60 },
-  header: { paddingHorizontal: 20, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: C.border },
+  container: { flex: 1, backgroundColor: C.bg, paddingTop: 56 },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18, paddingBottom: 14 },
   back: { color: C.accentSoft, fontSize: 16, marginBottom: 8 },
-  vanish: { color: C.faint, fontSize: 11, marginTop: 4 },
-  title: { fontFamily: F.display, color: C.text, fontSize: 22 },
-  sub: { color: C.faint, fontSize: 13, marginTop: 2 },
+  vanish: { color: C.faint, fontSize: 11, marginTop: 14, textAlign: 'center', paddingHorizontal: 20 },
+  title: { fontFamily: F.display, color: C.text, fontSize: 18, lineHeight: 22 },
+  sub: { color: C.sub, fontSize: 11, marginTop: 3 },
   loading: { marginTop: 40 },
-  list: { padding: 14, paddingBottom: 8 },
-  bubble: { maxWidth: '80%', borderRadius: 16, paddingVertical: 8, paddingHorizontal: 12, marginBottom: 8 },
-  mine: { alignSelf: 'flex-end', backgroundColor: C.accent, borderBottomRightRadius: 4 },
-  theirs: { alignSelf: 'flex-start', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderBottomLeftRadius: 4 },
+  list: { paddingHorizontal: 18, paddingTop: 10, paddingBottom: 8 },
+  bubble: { borderRadius: 18, paddingVertical: 10, paddingHorizontal: 16, marginBottom: 10 },
+  mine: { alignSelf: 'flex-end', backgroundColor: C.lime },
+  theirs: { alignSelf: 'flex-start', backgroundColor: C.cardHi },
   sender: { fontSize: 13, fontWeight: '800', marginBottom: 2 },
-  body: { color: C.text, fontSize: 16 },
-  time: { color: 'rgba(255,255,255,0.55)', fontSize: 11, alignSelf: 'flex-end', marginTop: 3 },
+  body: { color: C.text, fontSize: 15 },
+  time: { color: C.faint, fontSize: 11, alignSelf: 'flex-end', marginTop: 2 },
   system: { alignSelf: 'center', color: C.sub, fontSize: 13, backgroundColor: C.cardHi, borderRadius: 12, paddingVertical: 5, paddingHorizontal: 12, marginVertical: 6, overflow: 'hidden' },
   empty: { alignItems: 'center', marginTop: 60 },
   emptyEmoji: { fontSize: 44 },
   emptyText: { color: C.text, fontSize: 18, fontWeight: '800', marginTop: 8 },
   emptySub: { color: C.faint, fontSize: 15, marginTop: 4 },
   stickers: { flexDirection: 'row', paddingHorizontal: 10, paddingTop: 8, backgroundColor: C.bg },
-  stick: { flex: 1, borderRadius: 12, paddingVertical: 8, alignItems: 'center', marginHorizontal: 3, transform: [{ rotate: '-2deg' }]},
+  stick: { flex: 1, height: 36, borderRadius: 18, justifyContent: 'center', alignItems: 'center' },
   stickText: { fontFamily: F.pixel, color: C.onLime, fontSize: 11 },
   photoGrid: { flexDirection: 'row', flexWrap: 'wrap', width: 220 },
   photoCell: { width: 106, height: 106, margin: 2, borderRadius: 12, overflow: 'hidden', backgroundColor: C.cardHi },
@@ -380,13 +415,33 @@ const styles = StyleSheet.create({
   viewer: { flex: 1, backgroundColor: 'rgba(0,0,0,0.95)', alignItems: 'center', justifyContent: 'center' },
   viewerImg: { width: '100%', height: '80%' },
   viewerHint: { color: C.sub, fontSize: 13, marginTop: 14 },
-  inputRow: { flexDirection: 'row', alignItems: 'flex-end', padding: 10, paddingBottom: 28, borderTopWidth: 1, borderTopColor: C.border, backgroundColor: C.bg },
-  input: { flex: 1, backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 999, paddingHorizontal: 14, paddingTop: 10, paddingBottom: 10, fontSize: 16, color: C.text, maxHeight: 120 },
+  inputRow: { flexDirection: 'row', alignItems: 'flex-end', paddingHorizontal: 18, paddingTop: 10, paddingBottom: 30 },
+  input: { flex: 1, minHeight: 48, backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 24, paddingHorizontal: 18, paddingTop: 13, paddingBottom: 13, fontSize: 15, color: C.text, maxHeight: 120 },
   pollBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.cardHi, alignItems: 'center', justifyContent: 'center', marginRight: 8 },
   pollText: { fontSize: 22 },
-  sendBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: C.lime, alignItems: 'center', justifyContent: 'center', marginLeft: 8 },
-  sendOff: { opacity: 0.4 },
-  sendText: { color: C.onLime, fontSize: 18, fontWeight: '800' },
+  sendBtn: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.lime, alignItems: 'center', justifyContent: 'center', marginLeft: 10 },
+  sendOff: {},
+  headText: { flex: 1, marginLeft: 12, marginRight: 8 },
+  faces: { flexDirection: 'row' },
+  face: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', marginLeft: 6 },
+  faceOn: { borderWidth: 2, borderColor: C.green },
+  faceText: { color: C.onLime, fontSize: 11, fontWeight: '800' },
+  msgFace: { marginLeft: 0, marginRight: 8, marginBottom: 10 },
+  bodyMine: { color: C.onLime, fontWeight: '800' },
+  tabs: { flexDirection: 'row', paddingHorizontal: 18, gap: 8, marginBottom: 12 },
+  tab: { height: 44, borderRadius: 22, paddingHorizontal: 13, backgroundColor: C.cardHi, justifyContent: 'center' },
+  tabOn: { backgroundColor: C.lime },
+  tabText: { color: C.text, fontSize: 13, fontWeight: '700' },
+  tabTextOn: { color: C.onLime, fontWeight: '800' },
+  tray: { paddingHorizontal: 18, paddingTop: 10, gap: 8 },
+  trayRow: { flexDirection: 'row', gap: 8 },
+  trayBtn: { flex: 1, height: 40, borderRadius: 20, backgroundColor: C.cardHi, borderWidth: 1, borderColor: C.border, alignItems: 'center', justifyContent: 'center' },
+  trayText: { color: C.text, fontSize: 13, fontWeight: '700' },
+  plusBtn: { width: 48, height: 48, borderRadius: 24, backgroundColor: C.cardHi, alignItems: 'center', justifyContent: 'center', marginRight: 10 },
+  plusOn: { backgroundColor: C.lime },
+  plusText: { color: C.text, fontSize: 22, fontWeight: '600' },
+  plusTextOn: { color: C.onLime },
+  sendText: { color: C.onLime, fontSize: 22, fontWeight: '800' },
 });
 
 const inrPay = (n) => '₹' + Math.round(Number(n) || 0).toLocaleString('en-IN');
