@@ -451,7 +451,7 @@ export default function BillDetailScreen({ billId, onBack, onDeleted, onEdit, on
         ) : toCollect.length > 0 ? (
           <View style={styles.settle}>
             <View style={styles.settleTop}>
-              <Text style={styles.settleTitle}>SETTLE UP</Text>
+              <Text style={styles.settleTitle}>💸 Settle up</Text>
               <Text style={styles.settleCount}>{paidList.length} of {toCollect.length} settled</Text>
             </View>
             <View style={styles.segs}>
