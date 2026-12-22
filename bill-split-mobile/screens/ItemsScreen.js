@@ -352,7 +352,7 @@ const styles = StyleSheet.create({
   chipAll: { borderWidth: 1, borderColor: C.border, borderRadius: 16, paddingVertical: 6, paddingHorizontal: 12, marginBottom: 8 },
   chipAllText: { color: C.sub, fontSize: 15 },
   shared: { color: C.faint, fontSize: 13, marginTop: 2 },
-  equalBtn: { alignSelf: 'flex-start', backgroundColor: C.cardHi, borderRadius: 14, paddingVertical: 7, paddingHorizontal: 12, marginBottom: 12 },
+  equalBtn: { alignSelf: 'flex-start', backgroundColor: C.cardHi, borderRadius: 999, paddingVertical: 7, paddingHorizontal: 12, marginBottom: 12 },
   equalText: { color: C.sub, fontSize: 13, fontWeight: '600' },
   countBox: { backgroundColor: C.bg, borderRadius: 12, padding: 10, marginTop: 2 },
   countTitle: { color: C.sub, fontSize: 13, fontWeight: '700', marginBottom: 4 },
@@ -379,5 +379,5 @@ const styles = StyleSheet.create({
   infoTagText: { fontSize: 15, fontWeight: '700', color: C.text },
   infoAbout: { fontSize: 16, color: C.sub, lineHeight: 22 },
   infoNote: { fontSize: 13, color: C.faint, marginTop: 14 },
-  infoBtn: { backgroundColor: C.lime, padding: 14, borderRadius: 14, alignItems: 'center', marginTop: 18},
+  infoBtn: { backgroundColor: C.lime, padding: 14, borderRadius: 999, alignItems: 'center', marginTop: 18},
 });

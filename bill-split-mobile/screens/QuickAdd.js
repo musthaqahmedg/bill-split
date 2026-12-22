@@ -162,7 +162,7 @@ const styles = StyleSheet.create({
   rupee: { color: C.sub, fontSize: 40, fontWeight: '700', marginRight: 4 },
   amount: { color: C.text, fontSize: 44, fontWeight: '900', width: '70%', textAlign: 'center' }, // fixed width: iOS doesn't grow the box when a quick amount is tapped
   quick: { flexDirection: 'row', justifyContent: 'center', marginTop: 6 },
-  quickBtn: { backgroundColor: C.cardHi, borderRadius: 14, paddingVertical: 7, paddingHorizontal: 14, marginHorizontal: 4 },
+  quickBtn: { backgroundColor: C.cardHi, borderRadius: 999, paddingVertical: 7, paddingHorizontal: 14, marginHorizontal: 4 },
   quickText: { color: C.text, fontSize: 15, fontWeight: '700' },
   note: { backgroundColor: C.bg, borderWidth: 1, borderColor: C.border, borderRadius: 14, padding: 12, color: C.text, fontSize: 15, marginTop: 14 },
   save: { backgroundColor: C.lime, borderRadius: 18, padding: 16, alignItems: 'center', marginTop: 12, overflow: 'hidden'},

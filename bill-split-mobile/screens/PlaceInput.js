@@ -226,7 +226,7 @@ export default function PlaceInput({ value, onChange, onFocus, categories = ['al
 }
 
 const styles = StyleSheet.create({
-  input: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 13, fontSize: 16, color: C.text, marginBottom: 10 },
+  input: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 999, padding: 13, fontSize: 16, color: C.text, marginBottom: 10 },
   panel: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 10, marginBottom: 14 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 4 },
   chip: { borderWidth: 1, borderColor: C.border, borderRadius: 14, paddingVertical: 5, paddingHorizontal: 10, marginRight: 6, marginBottom: 6 },

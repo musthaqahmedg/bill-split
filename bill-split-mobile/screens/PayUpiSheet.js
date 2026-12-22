@@ -84,7 +84,7 @@ const styles = StyleSheet.create({
   kicker: { fontFamily: F.pixel, color: C.lime, fontSize: 11 },
   title: { fontFamily: F.display, color: C.text, fontSize: 22, marginTop: 4, marginBottom: 12 },
   label: { color: C.sub, fontSize: 13, fontWeight: '700', marginBottom: 6 },
-  input: { backgroundColor: C.bg, borderWidth: 1, borderColor: C.border, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12, color: C.text, fontSize: 16, marginBottom: 12 },
+  input: { backgroundColor: C.bg, borderWidth: 1, borderColor: C.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 12, color: C.text, fontSize: 16, marginBottom: 12 },
   app: { borderWidth: 1, borderColor: C.border, borderRadius: 16, paddingVertical: 13, alignItems: 'center', marginBottom: 8 },
   appMain: { backgroundColor: C.lime, borderColor: C.lime, paddingVertical: 16, },
   appText: { color: C.text, fontSize: 15, fontWeight: '900' },

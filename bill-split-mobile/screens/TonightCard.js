@@ -149,7 +149,7 @@ const styles = StyleSheet.create({
   nextTitle: { fontFamily: F.display, color: C.onLime, fontSize: 22, lineHeight: 28, marginTop: 6, marginRight: 50 },
   nextMeta: { color: C.onLime, opacity: 0.75, fontSize: 13, fontWeight: '600', marginTop: 4, marginRight: 50 },
   nextBtns: { flexDirection: 'row', alignItems: 'center', marginTop: 12 },
-  nextBtn: { backgroundColor: C.onLime, borderRadius: 14, paddingVertical: 8, paddingHorizontal: 14 },
+  nextBtn: { backgroundColor: C.onLime, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 14 },
   recapBtn: { backgroundColor: C.lime, borderRadius: 26, paddingVertical: 8, paddingHorizontal: 12, marginLeft: 8 },
   recapText: { color: C.onLime, fontSize: 15, fontWeight: '800' },
   nextBtnText: { color: C.lime, fontSize: 15, fontWeight: '900' },

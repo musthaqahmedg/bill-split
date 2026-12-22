@@ -104,7 +104,7 @@ export default function LevelCard({ refreshKey }) {
 }
 
 const styles = StyleSheet.create({
-  card: { flexDirection: 'row', alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 16, padding: 12, marginBottom: 10, borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.12)' },
+  card: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderRadius: 22, padding: 12, marginBottom: 10, borderWidth: 1, borderColor: C.border },
   emoji: { fontSize: 28, marginRight: 12 },
   flex: { flex: 1 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
@@ -119,7 +119,7 @@ const styles = StyleSheet.create({
   done: { color: C.accentSoft, fontSize: 16, fontWeight: '600' },
   big: { color: C.amber, fontSize: 40, fontWeight: '800', marginTop: 10 },
   section: { color: C.faint, fontSize: 11, fontWeight: '700', letterSpacing: 0.8, marginTop: 22, marginBottom: 8 },
-  level: { flexDirection: 'row', alignItems: 'center', padding: 12, borderRadius: 12, marginBottom: 6, backgroundColor: 'rgba(255,255,255,0.04)' },
+  level: { flexDirection: 'row', alignItems: 'center', padding: 12, borderRadius: 22, marginBottom: 6, backgroundColor: C.glass, borderWidth: 1, borderColor: C.border },
   levelOn: { backgroundColor: 'rgba(251,191,36,0.15)', borderWidth: 1, borderColor: C.amber },
   locked: { opacity: 0.45 },
   levelEmoji: { fontSize: 22, marginRight: 12 },

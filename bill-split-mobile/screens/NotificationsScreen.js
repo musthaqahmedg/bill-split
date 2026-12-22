@@ -72,7 +72,7 @@ const styles = StyleSheet.create({
   pad: { paddingBottom: 40 },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 8, borderRadius: 14, marginBottom: 4 },
   unread: { backgroundColor: 'rgba(139,92,246,0.12)' },
-  iconBox: { width: 42, height: 42, borderRadius: 21, backgroundColor: 'rgba(255,255,255,0.07)', alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  iconBox: { width: 42, height: 42, borderRadius: 21, backgroundColor: C.glass, alignItems: 'center', justifyContent: 'center', marginRight: 12, borderWidth: 1, borderColor: C.border },
   icon: { fontSize: 22 },
   flex: { flex: 1 },
   rowTitle: { color: C.text, fontSize: 15, fontWeight: '600' },

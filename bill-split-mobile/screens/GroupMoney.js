@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
   moveText: { color: C.sub, fontSize: 15 },
   bold: { color: C.text, fontWeight: '800' },
   moveAmt: { fontFamily: F.display, fontSize: 18, marginTop: 2 },
-  payBtn: { backgroundColor: C.pink, borderRadius: 12, paddingVertical: 8, paddingHorizontal: 10, marginLeft: 8 },
+  payBtn: { backgroundColor: C.pink, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 10, marginLeft: 8 },
   payText: { color: C.onLime, fontSize: 13, fontWeight: '900' },
   paidBtn: { borderWidth: 1, borderColor: C.lime, borderRadius: 12, paddingVertical: 8, paddingHorizontal: 10, marginLeft: 8 },
   paidText: { color: C.lime, fontSize: 13, fontWeight: '900' },

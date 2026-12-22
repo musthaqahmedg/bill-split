@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
   inputRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.bg, borderRadius: 14, paddingHorizontal: 12 },
   rupee: { color: C.sub, fontSize: 18, fontWeight: '800' },
   input: { flex: 1, color: C.text, fontSize: 18, fontWeight: '900', paddingVertical: 10, marginLeft: 4 },
-  noteInput: { backgroundColor: C.bg, borderRadius: 14, padding: 12, color: C.text, fontSize: 15, marginTop: 8 },
-  btn: { backgroundColor: C.lime, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center', marginTop: 8 },
+  noteInput: { backgroundColor: C.bg, borderRadius: 999, padding: 12, color: C.text, fontSize: 15, marginTop: 8 },
+  btn: { backgroundColor: C.lime, borderRadius: 999, paddingVertical: 12, paddingHorizontal: 16, alignItems: 'center', marginTop: 8 },
   btnText: { color: C.onLime, fontSize: 15, fontWeight: '900' },
 });

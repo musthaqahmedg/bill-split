@@ -168,7 +168,7 @@ const styles = StyleSheet.create({
   settingsLink: { color: C.accentSoft, fontSize: 15, marginTop: 14 },
   limited: { backgroundColor: C.amberBg, borderRadius: 10, padding: 10, marginBottom: 8 },
   limitedText: { color: C.amber, fontSize: 13, fontWeight: '700' },
-  search: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 12, fontSize: 16, color: C.text, marginBottom: 8 },
+  search: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 999, padding: 12, fontSize: 16, color: C.text, marginBottom: 8 },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: C.border },
   avatar: { width: 38, height: 38, borderRadius: 19, backgroundColor: C.cardHi, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
   avatarOn: { backgroundColor: C.green },

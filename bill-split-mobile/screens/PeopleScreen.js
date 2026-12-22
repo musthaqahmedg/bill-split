@@ -244,7 +244,7 @@ const styles = StyleSheet.create({
   back: { color: C.accentSoft, fontSize: 16, marginBottom: 10 },
   title: { fontFamily: F.display, fontSize: 22, marginBottom: 20, color: C.text },
   inputRow: { flexDirection: 'row', marginBottom: 15 },
-  input: { flex: 1, backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 14, fontSize: 16, marginRight: 10, color: C.text },
+  input: { flex: 1, backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 999, padding: 14, fontSize: 16, marginRight: 10, color: C.text },
   addBtn: { backgroundColor: C.lime, borderRadius: 26, paddingHorizontal: 20, justifyContent: 'center' },
   addText: { color: C.onLime, fontSize: 16, fontWeight: '800' },
   recentBox: { marginBottom: 10 },
@@ -289,6 +289,6 @@ const styles = StyleSheet.create({
   sheetButtons: { flexDirection: 'row', marginTop: 16 },
   cancelBtn: { flex: 1, padding: 14, borderRadius: 14, alignItems: 'center', borderWidth: 1, borderColor: C.border, marginRight: 10 },
   cancelText: { color: C.sub, fontSize: 16, fontWeight: '700' },
-  doneBtn: { flex: 1, padding: 14, borderRadius: 14, alignItems: 'center', backgroundColor: C.pink},
+  doneBtn: { flex: 1, padding: 14, borderRadius: 999, alignItems: 'center', backgroundColor: C.pink},
   doneOff: { backgroundColor: C.disabled },
 });

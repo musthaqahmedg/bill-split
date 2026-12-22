@@ -689,7 +689,7 @@ const styles = StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: C.glass, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, paddingBottom: 40, borderWidth: 1, borderColor: C.border },
   sheetTitle: { fontFamily: F.bold, color: C.text, fontSize: 18, marginBottom: 6 },
-  input: { backgroundColor: C.bg, borderWidth: 1, borderColor: C.border, borderRadius: 16, padding: 14, color: C.text, fontSize: 22, fontWeight: '700', marginTop: 14 },
+  input: { backgroundColor: C.bg, borderWidth: 1, borderColor: C.border, borderRadius: 999, padding: 14, color: C.text, fontSize: 22, fontWeight: '700', marginTop: 14 },
   picks: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 10 },
   pick: { backgroundColor: C.cardHi, borderRadius: 14, paddingVertical: 7, paddingHorizontal: 12, marginRight: 8, marginBottom: 8 },
   pickText: { color: C.text, fontSize: 15, fontWeight: '600' },

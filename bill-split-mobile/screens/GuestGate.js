@@ -51,5 +51,5 @@ const styles = StyleSheet.create({
   bannerEmoji: { fontSize: 22, marginRight: 10 },
   bannerTitle: { color: C.text, fontSize: 15, fontWeight: '700' },
   bannerSub: { color: C.sub, fontSize: 13, marginTop: 2 },
-  bannerBtn: { color: C.onLime, backgroundColor: C.lime, borderRadius: 12, overflow: 'hidden', paddingVertical: 6, paddingHorizontal: 12, fontWeight: '800', fontSize: 13, marginLeft: 8},
+  bannerBtn: { color: C.onLime, backgroundColor: C.lime, borderRadius: 999, overflow: 'hidden', paddingVertical: 6, paddingHorizontal: 12, fontWeight: '800', fontSize: 13, marginLeft: 8},
 });

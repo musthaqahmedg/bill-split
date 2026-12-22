@@ -239,7 +239,7 @@ const styles = StyleSheet.create({
   tab: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 9, borderRadius: 12 },
   tabOn: { backgroundColor: C.lime },
   tabText: { color: C.sub, fontSize: 15, fontWeight: '700' },
-  tabTextOn: { color: C.onLime },
+  tabTextOn: { color: C.onLime},
   tabCount: { color: C.faint, fontSize: 13, fontWeight: '800' },
   whenRow: { flexDirection: 'row', marginTop: 5 },
   whenPill: { backgroundColor: C.accent + '33', borderRadius: 10, paddingVertical: 3, paddingHorizontal: 8 },

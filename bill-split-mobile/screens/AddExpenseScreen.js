@@ -331,7 +331,7 @@ const styles = StyleSheet.create({
   chipOn: { backgroundColor: C.lime, borderColor: C.lime },
   chipText: { color: C.text, fontSize: 15, fontWeight: '700' },
   chipTextOn: { color: C.onLime },
-  input: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 12, color: C.text, fontSize: 16 },
+  input: { backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 12, color: C.text, fontSize: 16 },
   amountBox: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 18, paddingHorizontal: 16 },
   rupee: { fontFamily: F.display, color: C.lime, fontSize: 28, marginRight: 6 },
   amount: { flex: 1, fontFamily: F.display, color: C.text, fontSize: 28, paddingVertical: 12 },

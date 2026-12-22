@@ -147,8 +147,8 @@ const styles = StyleSheet.create({
   awardName: { color: '#fff', fontSize: 16, fontWeight: '700', marginTop: 2 },
   footer: { color: C.faint, fontSize: 11, textAlign: 'center', marginTop: 14 },
   buttons: { flexDirection: 'row', width: 330, marginTop: 16 },
-  closeBtn: { flex: 1, padding: 14, borderRadius: 10, alignItems: 'center', backgroundColor: '#fff', marginRight: 10 },
+  closeBtn: { flex: 1, padding: 14, borderRadius: 999, alignItems: 'center', backgroundColor: '#fff', marginRight: 10 },
   closeText: { color: C.onLime, fontSize: 16, fontWeight: '600' },
-  shareBtn: { flex: 1, padding: 14, borderRadius: 10, alignItems: 'center', backgroundColor: '#8B5CF6' },
+  shareBtn: { flex: 1, padding: 14, borderRadius: 999, alignItems: 'center', backgroundColor: '#8B5CF6' },
   shareText: { color: '#fff', fontSize: 16, fontWeight: '700' },
 });

@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   emoji: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center', marginRight: 6, marginBottom: 6, backgroundColor: C.cardHi },
   emojiOn: { backgroundColor: C.lime },
   emojiText: { fontSize: 22 },
-  input: { backgroundColor: C.bg, borderWidth: 1, borderColor: C.border, borderRadius: 12, padding: 12, fontSize: 16, color: C.text },
+  input: { backgroundColor: C.bg, borderWidth: 1, borderColor: C.border, borderRadius: 999, padding: 12, fontSize: 16, color: C.text },
   row: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 10 },
   cancelBtn: { paddingVertical: 10, paddingHorizontal: 14 },
   cancelText: { color: C.sub, fontSize: 15 },

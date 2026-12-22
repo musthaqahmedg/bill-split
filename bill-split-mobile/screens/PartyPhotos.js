@@ -132,7 +132,7 @@ export default function PartyPhotos({ party }) {
 }
 
 const styles = StyleSheet.create({
-  box: { backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 16, padding: 14, marginBottom: 14, borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.12)' },
+  box: { backgroundColor: C.glass, borderRadius: 22, padding: 14, marginBottom: 14, borderWidth: 1, borderColor: C.border },
   top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 },
   title: { color: C.text, fontSize: 16, fontWeight: '700' },
   addBtn: { backgroundColor: C.lime, borderRadius: 26, paddingVertical: 6, paddingHorizontal: 12 },
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   thumb: { borderRadius: 10, backgroundColor: 'rgba(255,255,255,0.06)' },
   more: { position: 'absolute', borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center' },
   moreText: { color: '#fff', fontSize: 22, fontWeight: '700' },
-  recapBtn: { marginTop: 12, borderRadius: 12, paddingVertical: 11, alignItems: 'center', backgroundColor: 'rgba(236,72,153,0.15)' },
+  recapBtn: { marginTop: 12, borderRadius: 999, paddingVertical: 11, alignItems: 'center', backgroundColor: 'rgba(236,72,153,0.15)' },
   recapText: { color: C.pink, fontSize: 15, fontWeight: '700' },
   viewer: { flex: 1, backgroundColor: '#000' },
   caption: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 20, marginTop: 14 },

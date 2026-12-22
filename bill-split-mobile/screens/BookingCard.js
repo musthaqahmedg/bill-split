@@ -106,7 +106,7 @@ export default function BookingCard({ party, onTakeOut, refreshKey }) {
 }
 
 const styles = StyleSheet.create({
-  box: { backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 16, padding: 14, marginBottom: 14, borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.12)' },
+  box: { backgroundColor: C.glass, borderRadius: 22, padding: 14, marginBottom: 14, borderWidth: 1, borderColor: C.border },
   boxOk: { borderColor: C.green },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   title: { color: C.text, fontSize: 16, fontWeight: '700' },
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
   place: { color: C.text, fontSize: 18, fontWeight: '600', marginTop: 8 },
   meta: { color: C.sub, fontSize: 13, marginTop: 3 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 12 },
-  small: { borderRadius: 12, paddingVertical: 8, paddingHorizontal: 12, marginRight: 8, marginBottom: 6, backgroundColor: 'rgba(255,255,255,0.08)' },
+  small: { borderRadius: 999, paddingVertical: 8, paddingHorizontal: 12, marginRight: 8, marginBottom: 6, backgroundColor: C.cardHi },
   smallOk: { backgroundColor: C.green },
   smallText: { color: C.text, fontSize: 13, fontWeight: '600' },
   smallTextDark: { color: C.onLime, fontSize: 13, fontWeight: '700' },

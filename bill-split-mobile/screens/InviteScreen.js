@@ -219,8 +219,8 @@ const styles = StyleSheet.create({
   step: { color: C.text, fontSize: 15, lineHeight: 22, marginBottom: 6 },
   note: { color: C.faint, fontSize: 13, marginTop: 4 },
   redeemRow: { flexDirection: 'row' },
-  input: { flex: 1, backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 12, color: C.text, fontSize: 18, fontWeight: '800', letterSpacing: 3 },
-  useBtn: { backgroundColor: C.lime, borderRadius: 14, paddingHorizontal: 18, justifyContent: 'center', marginLeft: 8 },
+  input: { flex: 1, backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 12, color: C.text, fontSize: 18, fontWeight: '800', letterSpacing: 3 },
+  useBtn: { backgroundColor: C.lime, borderRadius: 999, paddingHorizontal: 18, justifyContent: 'center', marginLeft: 8 },
   useText: { color: C.onLime, fontSize: 15, fontWeight: '900' },
   off: { backgroundColor: C.disabled },
 });

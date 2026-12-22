@@ -84,11 +84,11 @@ const styles = StyleSheet.create({
   on: { color: C.green, fontWeight: '600' },
   bio: { color: C.sub, fontSize: 15, textAlign: 'center', marginTop: 10, lineHeight: 21 },
   stats: { flexDirection: 'row', marginTop: 18, width: '100%' },
-  stat: { flex: 1, alignItems: 'center', backgroundColor: 'rgba(255,255,255,0.05)', borderRadius: 14, paddingVertical: 12, marginHorizontal: 4 },
+  stat: { flex: 1, alignItems: 'center', backgroundColor: C.glass, borderRadius: 22, paddingVertical: 12, marginHorizontal: 4, borderWidth: 1, borderColor: C.border },
   statNum: { color: C.text, fontSize: 22, fontWeight: '700' },
   statLabel: { color: C.faint, fontSize: 11, marginTop: 3 },
   links: { flexDirection: 'row', marginTop: 16 },
-  link: { backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 14, paddingVertical: 8, paddingHorizontal: 14, marginHorizontal: 5 },
+  link: { backgroundColor: C.cardHi, borderRadius: 999, paddingVertical: 8, paddingHorizontal: 14, marginHorizontal: 5 },
   linkText: { color: C.text, fontSize: 15, fontWeight: '600' },
   faint: { color: C.faint, fontSize: 13, marginTop: 14 },
 });
