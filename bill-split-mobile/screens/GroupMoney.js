@@ -105,7 +105,7 @@ export default function GroupMoney({ group, onAdd, onEdit, onCount }) {
       {bal.moves.length ? (
         <>
           <View style={styles.headRow}>
-            <Text style={styles.label}>SETTLE UP · {bal.moves.length} {bal.moves.length === 1 ? 'payment' : 'payments'}</Text>
+            <Text style={styles.label}>💸 Settle up · {bal.moves.length} {bal.moves.length === 1 ? 'payment' : 'payments'}</Text>
             <TouchableOpacity onPress={share} hitSlop={8}><Text style={styles.link}>Share</Text></TouchableOpacity>
           </View>
           <View style={styles.box}>
