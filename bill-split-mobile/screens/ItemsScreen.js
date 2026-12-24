@@ -13,7 +13,7 @@ import { getNoAlcohol } from '../services/profile';
 const FACES = [C.lime, C.pink, C.violet, C.cyan, C.orange, '#7CFFB2'];
 const initials = (n) => show(n).slice(0, 2).toUpperCase();
 
-export default function ItemsScreen({ items, people, initialClaims, initialNonDrinkers, initialJoinedAt, onBack, onNext, bill }) {
+export default function ItemsScreen({ items, people, initialClaims, initialNonDrinkers, initialJoinedAt = null, onBack, onNext, bill = null }) {
   const [nonDrinkers, setNonDrinkers] = useState(
     (initialNonDrinkers || []).filter((p) => people.includes(p))
   );
