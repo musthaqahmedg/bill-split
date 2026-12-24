@@ -40,9 +40,16 @@ async function signInWithGoogle() {
   const res = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
   if (res.type !== 'success') return false;
   const hash = new URLSearchParams((res.url.split('#')[1] || res.url.split('?')[1] || ''));
+  // 🔁 newer Supabase setups send back a one-time code instead of tokens: swap it for a session
+  const code = hash.get('code');
+  if (code) {
+    const { error: ce } = await supabase.auth.exchangeCodeForSession(code);
+    if (ce) throw ce;
+    return true;
+  }
   const access_token = hash.get('access_token');
   const refresh_token = hash.get('refresh_token');
-  if (!access_token || !refresh_token) throw new Error('Google sign-in did not finish. Try again.');
+  if (!access_token || !refresh_token) throw new Error(hash.get('error_description') || 'Google sign-in did not finish. Try again.');
   const { error: e2 } = await supabase.auth.setSession({ access_token, refresh_token });
   if (e2) throw e2;
   return true;
