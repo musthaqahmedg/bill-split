@@ -30,7 +30,7 @@ function PlanCard({ item, index, onPress, bucket }) {
   const members = item.party_members || [];
   const owing = members.filter((m) => m.name !== 'Me' && Number(m.share) > 0);
   const paid = owing.filter((m) => m.paid_at).length;
-  const going = members.filter((m) => m.rsvp === 'in' || m.name === 'Me').length;
+  const going = members.filter((m) => m.rsvp === 'in' || m.rsvp === 'late' || m.name === 'Me').length;
   const out = members.filter((m) => m.live_status === 'omw' || m.live_status === 'here').length;
   const when = countdown(item);
   const anim = useRef(new Animated.Value(0)).current;

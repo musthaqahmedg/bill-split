@@ -30,7 +30,7 @@ export default function MorningRecap({ visible, onClose, party }) {
   if (!party) return null;
   const k = kindOf(party.kind);
   const members = party.party_members || [];
-  const came = members.filter((m) => m.rsvp === 'in' || m.name === 'Me');
+  const came = members.filter((m) => m.rsvp === 'in' || m.rsvp === 'late' || m.name === 'Me');
   const home = members.filter((m) => m.home_at).length;
   const stops = (Array.isArray(party.stops) ? party.stops : []).filter((x) => x && x.name);
   const time = nightLength(members);

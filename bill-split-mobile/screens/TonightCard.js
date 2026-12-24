@@ -48,7 +48,7 @@ export default function TonightCard({ onPlan, onOpenPlan, refreshKey, budget = n
     } catch (e) {}
   };
 
-  const going = next ? (next.party_members || []).filter((m) => m.rsvp === 'in' || m.name === 'Me').length : 0;
+  const going = next ? (next.party_members || []).filter((m) => m.rsvp === 'in' || m.rsvp === 'late' || m.name === 'Me').length : 0;
   const k = next ? kindOf(next.kind) : null;
 
   return (

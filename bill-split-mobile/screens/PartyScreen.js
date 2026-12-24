@@ -161,9 +161,9 @@ export default function PartyScreen({ partyId, autoNight = false, initialTab = n
     );
   };
 
-  const going = members.filter((m) => m.rsvp === 'in' || m.name === 'Me').length;
+  const going = members.filter((m) => m.rsvp === 'in' || m.rsvp === 'late' || m.name === 'Me').length;
   const answered = members.filter((m) => m.rsvp && m.name !== 'Me').length;
-  const BADGE = { in: '🙌 In', out: '😢 Out', maybe: '🤔 Maybe' };
+  const BADGE = { in: '🙌 In', out: '😢 Out', maybe: '🤔 Maybe', late: '⏰ Late' };
 
   const requests = members.filter((m) => m.bill_requested_at && m.name !== 'Me');
   const toggleHide = async (hide) => {
@@ -253,7 +253,7 @@ export default function PartyScreen({ partyId, autoNight = false, initialTab = n
       ) : null}
       {m.name !== 'Me' ? (
         <View style={{ alignItems: 'flex-end' }}>
-          <Text style={[styles.rsvp, m.rsvp === 'in' && styles.rsvpIn, m.rsvp === 'out' && styles.rsvpOut]}>{m.rsvp ? BADGE[m.rsvp] : '⏳ No answer'}</Text>
+          <Text style={[styles.rsvp, (m.rsvp === 'in' || m.rsvp === 'late') && styles.rsvpIn, m.rsvp === 'out' && styles.rsvpOut]}>{m.rsvp ? BADGE[m.rsvp] : '⏳ No answer'}</Text>
           {m.phone ? (
             <TouchableOpacity onPress={() => whatsapp(m)} hitSlop={6}>
               <Text style={styles.wa}>💬 WhatsApp</Text>

@@ -212,7 +212,7 @@ export default function HomeScreen({ onNewBill, onOpenBill, onFriends, onNotific
     unreadPerSpace(spaces).then((u) => live && setChatNew(u)).catch(() => {});
     return () => { live = false; };
   }, [spaceIds]);
-  const goingOf = (p) => (p.party_members || []).filter((m) => m.rsvp === 'in' || m.name === 'Me').length;
+  const goingOf = (p) => (p.party_members || []).filter((m) => m.rsvp === 'in' || m.rsvp === 'late' || m.name === 'Me').length;
   const outOf = (p) => (p.party_members || []).filter((m) => m.live_status === 'omw' || m.live_status === 'here').length;
   const nextLine = (p) => {
     // a bill in this Space still open → that's the next thing to do

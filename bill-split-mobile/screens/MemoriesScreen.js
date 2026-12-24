@@ -52,7 +52,7 @@ export default function MemoriesScreen({ onOpenPlan, onBack }) {
   }
 
   const [top, ...rest] = plans;
-  const people = (p) => (p.party_members || []).filter((m) => m.rsvp === 'in' || m.name === 'Me').length;
+  const people = (p) => (p.party_members || []).filter((m) => m.rsvp === 'in' || m.rsvp === 'late' || m.name === 'Me').length;
 
   // Poster cards (Final UX): solid neon blocks with dark text, colour rotates per night
   const POSTERS = [C.lime, C.violet, C.pink, C.cyan];

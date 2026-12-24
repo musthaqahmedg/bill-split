@@ -23,6 +23,7 @@ function statusOf(m) {
   if (live === 'omw') return '🚶 on my way';
   if (m.is_driver) return '🚗 sober driver tonight';
   if (m.rsvp === 'in') return '🙌 coming';
+  if (m.rsvp === 'late') return '⏰ running late';
   if (m.rsvp === 'maybe') return '🤔 maybe';
   if (m.rsvp === 'out') return "😢 can't make it";
   return '⏳ hasn’t replied yet';
@@ -111,7 +112,7 @@ export default function SquadScreen({ onOpen, onOpenChat, onRooms, onMemories, o
             {me ? (
               <View style={styles.rsvpRow}>
                 {RSVP.map(([k, label]) => {
-                  const on = me.rsvp === k;
+                  const on = me.rsvp === k || (k === 'in' && me.rsvp === 'late');
                   return (
                     <TouchableOpacity key={k} style={[styles.rsvp, on && styles.rsvpOn]} onPress={() => setMine(k)} activeOpacity={0.85} accessibilityState={{ selected: on }}>
                       <Text style={[styles.rsvpText, on && { color: C.lime }]}>{label}</Text>
@@ -119,6 +120,14 @@ export default function SquadScreen({ onOpen, onOpenChat, onRooms, onMemories, o
                   );
                 })}
               </View>
+            ) : null}
+            {/* ⏰ Late pill (24 Dec): once you're in, one small link to tell the squad you're running late */}
+            {me && (me.rsvp === 'in' || me.rsvp === 'late') ? (
+              <TouchableOpacity style={styles.lateLink} onPress={() => setMine(me.rsvp === 'late' ? 'in' : 'late')} accessibilityRole="button">
+                <Text style={[styles.lateText, me.rsvp === 'late' && { color: C.cyan }]}>
+                  {me.rsvp === 'late' ? "⏰ You're running late · on time after all?" : '⏰ Running late?'}
+                </Text>
+              </TouchableOpacity>
             ) : null}
 
             {members.filter((m) => m.name !== 'Me').map((m) => {
@@ -175,6 +184,8 @@ const styles = StyleSheet.create({
   heroTitle: { color: C.onLime, fontSize: 18, fontWeight: '800' },
   heroSub: { color: C.onLime, fontSize: 13, marginTop: 4 },
   rsvpRow: { flexDirection: 'row', gap: 8, marginBottom: 12 },
+  lateLink: { alignSelf: 'center', marginTop: -4, marginBottom: 12, paddingVertical: 4, paddingHorizontal: 10 },
+  lateText: { color: C.sub, fontSize: 13, fontWeight: '700' },
   rsvp: { flex: 1, height: 44, borderRadius: 22, backgroundColor: '#2A1946', alignItems: 'center', justifyContent: 'center' },
   rsvpOn: { backgroundColor: '#0E0321' },
   rsvpText: { color: C.text, fontSize: 13, fontWeight: '700' },

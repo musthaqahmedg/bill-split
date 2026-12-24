@@ -33,7 +33,7 @@ export default function NightRecap({ visible, onClose, party, photos }) {
       if (!alive) return;
       const k = kindOf(party.kind);
       const members = party.party_members || [];
-      const came = members.filter((m) => m.rsvp === 'in' || m.name === 'Me');
+      const came = members.filter((m) => m.rsvp === 'in' || m.rsvp === 'late' || m.name === 'Me');
       const out = [];
       out.push({ bg: k.color || C.accent, emoji: k.emoji, big: party.title, small: [party.party_date, party.place && party.place.replace(/^My place 🏠 · .*/, 'My place 🏠')].filter(Boolean).join(' · ') || 'The night recap' });
       out.push({ bg: '#FF4FA0', emoji: '🙌', big: `${came.length} ${came.length === 1 ? 'legend' : 'legends'} showed up`, names: came.map((m) => show(m.name)) });
