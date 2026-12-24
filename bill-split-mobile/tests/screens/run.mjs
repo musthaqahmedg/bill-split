@@ -34,12 +34,13 @@ const stubs = {
     b.onResolve({ filter: /services\/(expenses|safety|friends|active|supabaseClient|events|budget|bills|parties|chat|profile|notifications|settle|money)$|components\/Tour$|\/(EventPopup|PullUpScreen|FriendsRow|GuestGate|TonightCard)$/ }, (a) => (/(HomeScreen|MeScreen|SquadScreen|NightTabScreen)\.js$/.test(a.importer) ? { path: 'home:' + a.path, namespace: 'stub' } : undefined));
     b.onResolve({ filter: /^expo-haptics$|services\/profile$|supabaseBrowser$|services\/bills$|services\/pockets$|services\/upi$|^expo-sharing$|^react-native-view-shot$|^qrcode$|services\/expenses$|services\/budgetWarn$|\/SafeGradient$|^expo-linking$|^expo-web-browser$|^react-native-safe-area-context$/ }, (a) => ({ path: a.path, namespace: 'stub' }));
     // 💬 Space chat (page 7): fake chat, plan, booking and profile from window.__chat
-    b.onResolve({ filter: /services\/(chat|parties|photos|bookings|profile|active)$|^\.\/(NewPollSheet|FloatUp)$/ }, (a) => (/PartyChatScreen\.js$/.test(a.importer) ? { path: 'chat7:' + a.path, namespace: 'stub' } : undefined));
+    b.onResolve({ filter: /services\/(chat|parties|photos|bookings|profile|active|blocks)$|^\.\/(NewPollSheet|FloatUp)$/ }, (a) => (/PartyChatScreen\.js$/.test(a.importer) ? { path: 'chat7:' + a.path, namespace: 'stub' } : undefined));
     b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({
       loader: 'js',
       contents: a.path.startsWith('chat7:') ? ({
         chat: 'export const REACTIONS=["🔥","😂","❤️"];export const createPoll=async()=>{};export const getPolls=async()=>[];export const getReactions=async()=>[];export const listMessages=async()=>window.__chat.messages;export const markChatSeen=()=>{};export const onNewMessage=()=>()=>{};export const react=async()=>null;export const sendMessage=async(x)=>({id:"n"+Date.now(),member_id:x.memberId,sender_name:"Me",body:x.body,created_at:new Date().toISOString()});export const votePoll=async()=>{};export const postPayRequest=async()=>{};export const REPORT_REASONS=[["spam","🗑️ Spam or scam"]];export const reportMessage=async(id,r)=>{window.__reported=[id,r];};',
         parties: 'export const getParty=async()=>window.__chat.party;',
+        blocks: 'export const blockedMembers=async()=>[];export const blockSender=async(id)=>{window.__blocked=id;return "x";};',
         photos: 'export const addPhotos=async()=>0;export const photoUrl=(p)=>p;',
         bookings: 'export const STATUS={confirmed:{icon:"✅"},pending:{icon:"⏳"}};export const partyBooking=async()=>window.__chat.pinned;',
         profile: 'export const getProfile=async()=>({name:"Gautham"});',
@@ -546,10 +547,15 @@ console.log('\n💬 Space chat (page 7)');
   await hold('Cafe Zoe at 8? 🔥');
   check("a friend's message shows the 🚩 report button", (await p.getByText('🚩', { exact: true }).count()) === 1);
   await p.getByText('🚩', { exact: true }).click(); await p.waitForTimeout(300);
-  check('report sheet shows the message and reasons', (await has('Report this message')) && (await has('Rohan: “Cafe Zoe at 8? 🔥”')) && (await has('🗑️ Spam or scam')));
-  p.once('dialog', (d) => d.dismiss());
+  check('report sheet shows the message and reasons', (await has('Report or block')) && (await has('Rohan: “Cafe Zoe at 8? 🔥”')) && (await has('🗑️ Spam or scam')));
   await p.getByText('🗑️ Spam or scam').click(); await p.waitForTimeout(300);
   check('picking a reason reports that message', JSON.stringify(await p.evaluate(() => window.__reported)) === '["a","spam"]');
+  // 🚫 block: hold Anu's message → 🚩 → Block Anu → confirm → her messages disappear
+  await hold('Running late 15 min 😅');
+  await p.getByText('🚩', { exact: true }).click(); await p.waitForTimeout(300);
+  check('sheet offers to block the sender', await has('🚫 Block Anu'));
+  await p.getByText('🚫 Block Anu').click(); await p.waitForTimeout(500);
+  check("after blocking, Anu's messages are hidden", (await p.evaluate(() => window.__blocked)) === 'd' && !(await has('Running late 15 min')));
   await p.getByText('+', { exact: true }).click(); await p.waitForTimeout(300);
   check('+ shows poll, ask to pay, photo and stickers', (await has('📊 Poll')) && (await has('💸 Ask to pay')) && (await has('📷 Photo')) && (await has('HOT! 🔥')));
   await p.close();

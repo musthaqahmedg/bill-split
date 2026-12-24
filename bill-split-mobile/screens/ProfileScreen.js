@@ -13,6 +13,7 @@ import KeyboardDone, { DONE_ID } from './KeyboardDone';
 import { C, F, BRAND } from '../services/theme';
 import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
+import BlockedPeople from '../components/BlockedPeople';
 import { CITIES, RADII, getEventAlerts, getRadius, setEventAlerts, setRadius } from '../services/events';
 
 export default function ProfileScreen({ onBack, onLogout, onHelp, onBug, guest, onSaveAccount, onYourData, onMoney }) {
@@ -377,6 +378,8 @@ export default function ProfileScreen({ onBack, onLogout, onHelp, onBug, guest, 
             <Text style={styles.chev}>›</Text>
           </TouchableOpacity>
         ) : null}
+
+        <BlockedPeople />
 
         {onYourData ? (
           <TouchableOpacity style={styles.feedbackRow} onPress={onYourData}>

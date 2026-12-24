@@ -1,6 +1,10 @@
 // 💬 Page 7 of the final designs: Space chat with the same sample conversation (Sunday Cafe Hangout)
 import { createRoot } from 'react-dom/client';
+import { Alert } from 'react-native';
 import PartyChatScreen from '../../screens/PartyChatScreen';
+// Alerts: remember them, and press the red (destructive) button like a person confirming
+window.__alerts = [];
+Alert.alert = (title, msg, btns) => { window.__alerts.push(title); const b = (btns || []).find((x) => x.style === 'destructive'); if (b && b.onPress) b.onPress(); };
 const t = (m) => new Date(Date.UTC(2026, 11, 20, 14, m)).toISOString();
 window.__chat = {
   party: { id: 'p1', title: 'Sunday Cafe Hangout', place: 'Cafe Zoe', party_date: 'Sun 8 PM', share_token: 'tok',

@@ -13,6 +13,7 @@ import { C, F } from '../services/theme';
 import BackDot from '../components/BackDot';
 import GlowBg from '../components/GlowBg';
 import { useFriendsActive } from '../services/active';
+import { blockSender, blockedMembers } from '../services/blocks';
 
 const TABS = [['chat', '💬 Chat'], ['plan', '📋 Plan'], ['booking', '🍽️ Booking'], ['bills', '🧾 Bills']];
 const initial = (n) => ([...(n || '?').trim()][0] || '?').toUpperCase();
@@ -88,6 +89,24 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
   const floater = useRef(null);
   // 🚩 report sheet: the message being reported (someone else's)
   const [reporting, setReporting] = useState(null);
+  // 🚫 people I blocked: their messages are hidden for me
+  const [hidden, setHidden] = useState([]);
+  useEffect(() => { let on = true; blockedMembers(partyId).then((ids) => on && setHidden(ids)); return () => { on = false; }; }, [partyId]);
+  const askBlock = () => {
+    const msg = reporting;
+    setReporting(null);
+    Alert.alert(`Block ${msg.sender_name}?`, 'You won’t see their messages, and you won’t be friends any more. They won’t be told. You can unblock in Profile.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Block', style: 'destructive', onPress: async () => {
+        try {
+          await blockSender(msg.id);
+          setHidden((h) => (h.includes(msg.member_id) ? h : [...h, msg.member_id]));
+        } catch (e) {
+          Alert.alert('Could not block', 'Please try again.');
+        }
+      } },
+    ]);
+  };
   const sendReport = async (reason) => {
     const msg = reporting;
     setReporting(null);
@@ -310,7 +329,7 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
       ) : (
         <FlatList
           ref={listRef}
-          data={messages}
+          data={messages.filter((m) => !m.member_id || !hidden.includes(m.member_id))}
           keyExtractor={(m) => m.id}
           renderItem={renderItem}
           contentContainerStyle={styles.list}
@@ -384,13 +403,16 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
       <Modal visible={!!reporting} transparent animationType="fade" onRequestClose={() => setReporting(null)}>
         <TouchableOpacity style={styles.reportBg} activeOpacity={1} onPress={() => setReporting(null)}>
           <TouchableOpacity activeOpacity={1} style={styles.reportSheet}>
-            <Text style={styles.reportTitle}>🚩 Report this message</Text>
+            <Text style={styles.reportTitle}>🚩 Report or block</Text>
             <Text style={styles.reportSub} numberOfLines={2}>{reporting ? `${reporting.sender_name}: “${reporting.body}”` : ''}</Text>
             {REPORT_REASONS.map(([k, label]) => (
               <TouchableOpacity key={k} style={styles.reportRow} onPress={() => sendReport(k)} activeOpacity={0.85}>
                 <Text style={styles.reportRowText}>{label}</Text>
               </TouchableOpacity>
             ))}
+            <TouchableOpacity style={[styles.reportRow, styles.blockRow]} onPress={askBlock} activeOpacity={0.85}>
+              <Text style={[styles.reportRowText, { color: C.pink }]}>🚫 Block {reporting ? reporting.sender_name : ''}</Text>
+            </TouchableOpacity>
             <TouchableOpacity onPress={() => setReporting(null)} style={styles.reportCancel}>
               <Text style={styles.reportCancelText}>Cancel</Text>
             </TouchableOpacity>
@@ -415,6 +437,7 @@ const styles = StyleSheet.create({
   reportSub: { color: C.sub, fontSize: 13, marginBottom: 14 },
   reportRow: { backgroundColor: C.glass, borderRadius: 16, borderWidth: 1, borderColor: C.border, paddingVertical: 14, paddingHorizontal: 16, marginBottom: 8 },
   reportRowText: { color: C.text, fontSize: 15, fontWeight: '600' },
+  blockRow: { borderColor: C.pink, marginTop: 6 },
   reportCancel: { alignItems: 'center', paddingVertical: 12, marginTop: 4 },
   reportCancelText: { color: C.sub, fontSize: 15, fontWeight: '700' },
   picker: { flexDirection: 'row', backgroundColor: C.cardHi, borderRadius: 22, paddingHorizontal: 6, paddingVertical: 4, marginBottom: 4, borderWidth: 1, borderColor: C.border },
