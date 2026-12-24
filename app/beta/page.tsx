@@ -41,7 +41,7 @@ export default function Beta() {
 
         <h2 style={s.h2}>Good to know</h2>
         <ul style={s.ul}>
-          <li>Android only for now · India, UK and Ireland · adults 18+.</li>
+          <li>Android only for now · open in every country · adults 18+.</li>
           <li>Free. No ads. Try it as a guest, no sign-up needed.</li>
           <li>Why 14 days? Google asks new apps to be tested by 12 people for 14 days before they can launch for everyone. You&apos;re helping a small indie team launch 🙏</li>
           <li>Found a bug? Shake your phone in the app, or write to <a style={s.link} href={`mailto:${CONTACT}?subject=W8UP%20beta%20feedback`}>{CONTACT}</a>.</li>
