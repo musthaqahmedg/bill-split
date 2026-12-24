@@ -125,7 +125,7 @@ for (const name of Object.keys(ENTRY)) {
 if (process.env.SHOTS) {
   const br = await chromium.launch({ channel: 'chrome', executablePath: process.env.CHROME || undefined, args: ['--no-sandbox'] });
   for (const n of process.env.SHOTS.split(',')) {
-    const p = await br.newPage({ viewport: { width: 390, height: 844 } });
+    const p = await br.newPage({ viewport: { width: Number(process.env.SHOT_W || 390), height: Number(process.env.SHOT_H || 844) }, deviceScaleFactor: Number(process.env.SHOT_SCALE || 1) });  // 📸 Play Store: SHOT_W=405 SHOT_H=720 SHOT_SCALE=2.6667 → 1080x1920
     p.on('pageerror', (e) => console.log('  ⚠️ ' + n + ': ' + String(e).slice(0, 300)));
     await p.goto(pathToFileURL(join(out, n + '.html')).href + (process.env.HASH || ''));
     await p.waitForTimeout(Number(process.env.WAIT || 1500));
