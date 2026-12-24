@@ -38,7 +38,7 @@ const stubs = {
     b.onLoad({ filter: /.*/, namespace: 'stub' }, (a) => ({
       loader: 'js',
       contents: a.path.startsWith('chat7:') ? ({
-        chat: 'export const REACTIONS=["🔥","😂","❤️"];export const createPoll=async()=>{};export const getPolls=async()=>[];export const getReactions=async()=>[];export const listMessages=async()=>window.__chat.messages;export const markChatSeen=()=>{};export const onNewMessage=()=>()=>{};export const react=async()=>null;export const sendMessage=async(x)=>({id:"n"+Date.now(),member_id:x.memberId,sender_name:"Me",body:x.body,created_at:new Date().toISOString()});export const votePoll=async()=>{};export const postPayRequest=async()=>{};',
+        chat: 'export const REACTIONS=["🔥","😂","❤️"];export const createPoll=async()=>{};export const getPolls=async()=>[];export const getReactions=async()=>[];export const listMessages=async()=>window.__chat.messages;export const markChatSeen=()=>{};export const onNewMessage=()=>()=>{};export const react=async()=>null;export const sendMessage=async(x)=>({id:"n"+Date.now(),member_id:x.memberId,sender_name:"Me",body:x.body,created_at:new Date().toISOString()});export const votePoll=async()=>{};export const postPayRequest=async()=>{};export const REPORT_REASONS=[["spam","🗑️ Spam or scam"]];export const reportMessage=async(id,r)=>{window.__reported=[id,r];};',
         parties: 'export const getParty=async()=>window.__chat.party;',
         photos: 'export const addPhotos=async()=>0;export const photoUrl=(p)=>p;',
         bookings: 'export const STATUS={confirmed:{icon:"✅"},pending:{icon:"⏳"}};export const partyBooking=async()=>window.__chat.pinned;',
@@ -538,6 +538,18 @@ console.log('\n💬 Space chat (page 7)');
   check('Bills tab opens the Bills tab of the Space', (await p.evaluate(() => window.__opened)) === 'tab:bills');
   await p.getByText('Open Bills ›').click(); await p.waitForTimeout(200);
   check('Open Bills opens that bill', (await p.evaluate(() => window.__opened)) === 'bill:b1');
+  // 🚩 report: hold a friend's message → 🚩 → pick a reason → sent; my own message has no 🚩
+  const hold = async (t) => { const bx = await p.getByText(t, { exact: true }).boundingBox(); await p.mouse.move(bx.x + 5, bx.y + 5); await p.mouse.down(); await p.waitForTimeout(500); await p.mouse.up(); await p.waitForTimeout(200); };
+  await hold('Booked ✅ table for 4');
+  check('my own message has no 🚩 report button', (await p.getByText('🚩', { exact: true }).count()) === 0);
+  await hold('Booked ✅ table for 4');
+  await hold('Cafe Zoe at 8? 🔥');
+  check("a friend's message shows the 🚩 report button", (await p.getByText('🚩', { exact: true }).count()) === 1);
+  await p.getByText('🚩', { exact: true }).click(); await p.waitForTimeout(300);
+  check('report sheet shows the message and reasons', (await has('Report this message')) && (await has('Rohan: “Cafe Zoe at 8? 🔥”')) && (await has('🗑️ Spam or scam')));
+  p.once('dialog', (d) => d.dismiss());
+  await p.getByText('🗑️ Spam or scam').click(); await p.waitForTimeout(300);
+  check('picking a reason reports that message', JSON.stringify(await p.evaluate(() => window.__reported)) === '["a","spam"]');
   await p.getByText('+', { exact: true }).click(); await p.waitForTimeout(300);
   check('+ shows poll, ask to pay, photo and stickers', (await has('📊 Poll')) && (await has('💸 Ask to pay')) && (await has('📷 Photo')) && (await has('HOT! 🔥')));
   await p.close();

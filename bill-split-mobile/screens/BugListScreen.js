@@ -13,7 +13,7 @@ const ago = (t) => {
   if (m < 1440) return `${Math.round(m / 60)}h ago`;
   return `${Math.round(m / 1440)}d ago`;
 };
-const EMOJI = { bug: '🐞', idea: '💡', love: '❤️' };
+const EMOJI = { bug: '🐞', idea: '💡', love: '❤️', report: '🚩' };
 const SEV = [
   ['blocker', '🔴 Blocker', '#F87171'],
   ['major', '🟠 Major', '#FBBF24'],

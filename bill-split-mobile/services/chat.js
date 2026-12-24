@@ -68,6 +68,21 @@ export async function postPayRequest(partyId) {
 }
 
 // 😂 Emoji reactions on chat messages
+// 🚩 Report someone's message to our team (shows in Help → Bug reports for the team)
+export const REPORT_REASONS = [
+  ['harassment', '😡 Bullying or harassment'],
+  ['sexual', '🔞 Sexual content'],
+  ['child_safety', '🧒 Child safety'],
+  ['violence', '⚠️ Violence or threats'],
+  ['spam', '🗑️ Spam or scam'],
+  ['other', '💬 Something else'],
+];
+export async function reportMessage(messageId, reason) {
+  track('partyChat', 'reported a message');
+  const { error } = await supabase.rpc('report_message', { p_message: messageId, p_reason: reason });
+  if (error) throw error;
+}
+
 export const REACTIONS = ['😂', '🔥', '❤️', '👀', '🙌', '😮'];
 export async function getReactions(token) {
   const { data, error } = await supabase.rpc('get_reactions', { p_token: token });

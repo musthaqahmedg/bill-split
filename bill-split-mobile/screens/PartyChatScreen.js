@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, FlatList, Image, KeyboardAvoidingView, Modal, Platform, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text, TextInput } from '../services/SoraText';
-import { REACTIONS, createPoll, getPolls, getReactions, listMessages, markChatSeen, onNewMessage, react, sendMessage, votePoll, postPayRequest } from '../services/chat';
+import { REACTIONS, REPORT_REASONS, reportMessage, createPoll, getPolls, getReactions, listMessages, markChatSeen, onNewMessage, react, sendMessage, votePoll, postPayRequest } from '../services/chat';
 import FloatUp from './FloatUp';
 import NewPollSheet from './NewPollSheet';
 import PollCard from './PollCard';
@@ -86,6 +86,19 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
   const [reactions, setReactions] = useState({});
   const [picker, setPicker] = useState(null); // message id showing the reaction bar
   const floater = useRef(null);
+  // 🚩 report sheet: the message being reported (someone else's)
+  const [reporting, setReporting] = useState(null);
+  const sendReport = async (reason) => {
+    const msg = reporting;
+    setReporting(null);
+    try {
+      await reportMessage(msg.id, reason);
+      Alert.alert('Thanks for telling us 🙏', 'Our team will look at this message. If someone is in danger, call 112.');
+    } catch (e) {
+      Alert.alert('Could not send the report', 'Please try again, or write to us in Help → Chat with us.');
+    }
+  };
+
   const doReact = async (messageId, emoji) => {
     setPicker(null);
     if (!me) return;
@@ -232,6 +245,11 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
                 <Text style={styles.pickEmoji}>{e}</Text>
               </TouchableOpacity>
             ))}
+            {!mine ? (
+              <TouchableOpacity onPress={() => { setPicker(null); setReporting(item); }} style={styles.pickBtn} hitSlop={4} accessibilityLabel="Report this message">
+                <Text style={styles.pickEmoji}>🚩</Text>
+              </TouchableOpacity>
+            ) : null}
           </View>
         ) : null}
         <TouchableOpacity activeOpacity={0.85} onLongPress={() => setPicker(picker === item.id ? null : item.id)} delayLongPress={250} style={[styles.bubble, mine ? styles.mine : styles.theirs, { maxWidth: '100%', alignSelf: 'auto' }]}>
@@ -363,6 +381,22 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
           <Text style={styles.viewerHint}>Tap to close</Text>
         </TouchableOpacity>
       </Modal>
+      <Modal visible={!!reporting} transparent animationType="fade" onRequestClose={() => setReporting(null)}>
+        <TouchableOpacity style={styles.reportBg} activeOpacity={1} onPress={() => setReporting(null)}>
+          <TouchableOpacity activeOpacity={1} style={styles.reportSheet}>
+            <Text style={styles.reportTitle}>🚩 Report this message</Text>
+            <Text style={styles.reportSub} numberOfLines={2}>{reporting ? `${reporting.sender_name}: “${reporting.body}”` : ''}</Text>
+            {REPORT_REASONS.map(([k, label]) => (
+              <TouchableOpacity key={k} style={styles.reportRow} onPress={() => sendReport(k)} activeOpacity={0.85}>
+                <Text style={styles.reportRowText}>{label}</Text>
+              </TouchableOpacity>
+            ))}
+            <TouchableOpacity onPress={() => setReporting(null)} style={styles.reportCancel}>
+              <Text style={styles.reportCancelText}>Cancel</Text>
+            </TouchableOpacity>
+          </TouchableOpacity>
+        </TouchableOpacity>
+      </Modal>
     </KeyboardAvoidingView>
   );
 }
@@ -375,6 +409,14 @@ const styles = StyleSheet.create({
   pin: { flexDirection: 'row', alignItems: 'center', backgroundColor: C.glass, borderWidth: 1, borderColor: C.border, borderRadius: 16, paddingVertical: 14, paddingHorizontal: 16, marginHorizontal: 18, marginBottom: 6 },
   pinText: { flex: 1, color: C.text, fontSize: 13, fontWeight: '700' },
   pinOpen: { color: C.lime, fontSize: 13, fontWeight: '800', marginLeft: 8 },
+  reportBg: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' },
+  reportSheet: { backgroundColor: C.card, borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 22, paddingBottom: 34, borderWidth: 1, borderColor: C.border },
+  reportTitle: { color: C.text, fontSize: 18, fontWeight: '800', marginBottom: 6 },
+  reportSub: { color: C.sub, fontSize: 13, marginBottom: 14 },
+  reportRow: { backgroundColor: C.glass, borderRadius: 16, borderWidth: 1, borderColor: C.border, paddingVertical: 14, paddingHorizontal: 16, marginBottom: 8 },
+  reportRowText: { color: C.text, fontSize: 15, fontWeight: '600' },
+  reportCancel: { alignItems: 'center', paddingVertical: 12, marginTop: 4 },
+  reportCancelText: { color: C.sub, fontSize: 15, fontWeight: '700' },
   picker: { flexDirection: 'row', backgroundColor: C.cardHi, borderRadius: 22, paddingHorizontal: 6, paddingVertical: 4, marginBottom: 4, borderWidth: 1, borderColor: C.border },
   pickBtn: { paddingHorizontal: 5, paddingVertical: 2, borderRadius: 14 },
   pickOn: { backgroundColor: C.lime + '55' },

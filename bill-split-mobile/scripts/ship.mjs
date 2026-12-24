@@ -1,4 +1,5 @@
 // 🚀 Send the latest app to testers in one go:  npm run ship -- "what changed"
+//    Add --play to ALSO update the Play Store app (production channel):  npm run ship -- "what changed" --play
 // 1) get the latest code from GitHub  2) install libraries if they changed  3) publish to the "preview" channel
 // Works on Windows PowerShell, macOS and Linux.
 import { execSync, spawnSync } from 'node:child_process';
@@ -14,7 +15,8 @@ const live = (cmd, args) => {
   }
 };
 
-const message = (process.argv.slice(2).join(' ').replace(/["`$]/g, '').trim()) || `Update ${new Date().toLocaleDateString('en-IN')}`;
+const toPlay = process.argv.includes('--play');
+const message = (process.argv.slice(2).filter((a) => a !== '--play').join(' ').replace(/["`$]/g, '').trim()) || `Update ${new Date().toLocaleDateString('en-IN')}`;
 console.log('🚀 Shipping:', message);
 
 // 1. npm install on Windows sometimes rewrites package-lock.json, which blocks git pull. That file only
@@ -58,5 +60,10 @@ if (cfg.owner !== 'opyo-app' || !pid || !(cfg.updates && cfg.updates.url || '').
 // 4. Publish. The "preview" channel is what Gautham's QR code opens.
 const code = (readFileSync('services/buildInfo.js', 'utf8').match(/CODE_DATE = '([^']+)'/) || [])[1];
 live('eas', ['update', '--channel', 'preview', '--message', JSON.stringify(message), '--environment', 'preview', '--non-interactive']);
+if (toPlay) {
+  // 📲 Play Store app (closed test + later the public app) listens on the "production" channel
+  live('eas', ['update', '--channel', 'production', '--message', JSON.stringify(message), '--environment', 'production', '--non-interactive']);
+  console.log('\n📲 Play Store app updated too. Testers get it the next time they open W8UP twice.');
+}
 console.log(`\n✅ Sent! Code of ${code || '?'}. Testers: close Expo Go fully and open it again (twice if needed).`);
 console.log('   Check on their phone: Me → Help → bottom line shows "code of ' + (code || '?') + '"');
