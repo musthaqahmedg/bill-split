@@ -34,10 +34,13 @@ async function googleOn() {
 }
 
 async function signInWithGoogle() {
-  const redirectTo = Linking.createURL('auth');
+  // 🔁 24 Dec: Google comes back to our website (an https address Supabase always accepts),
+  // which hands the login to the app. Supabase would not accept the exp:// address directly.
+  const appUrl = Linking.createURL('auth');
+  const redirectTo = `https://w8up.vercel.app/auth/return?to=${encodeURIComponent(appUrl)}`;
   const { data, error } = await supabase.auth.signInWithOAuth({ provider: 'google', options: { redirectTo, skipBrowserRedirect: true } });
   if (error) throw error;
-  const res = await WebBrowser.openAuthSessionAsync(data.url, redirectTo);
+  const res = await WebBrowser.openAuthSessionAsync(data.url, appUrl);
   if (res.type !== 'success') return false;
   const hash = new URLSearchParams((res.url.split('#')[1] || res.url.split('?')[1] || ''));
   // 🔁 newer Supabase setups send back a one-time code instead of tokens: swap it for a session
