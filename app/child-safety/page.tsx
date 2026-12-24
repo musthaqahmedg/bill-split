@@ -31,7 +31,7 @@ export default function ChildSafety() {
 
         <h2 style={s.h2}>How to report a concern</h2>
         <ul style={s.ul}>
-          <li><b>In the app:</b> Me → Help → <b>Chat with us</b>, or shake your phone on any screen to send a report to our team.</li>
+          <li><b>In the app:</b> Me → About &amp; Help → <b>Chat with us</b>, or shake your phone on any screen to send a report to our team.</li>
           <li><b>By email:</b> <a style={s.link} href={`mailto:${CONTACT}?subject=Child%20safety%20report`}>{CONTACT}</a> (subject: Child safety report).</li>
           <li>If a child is in immediate danger, call <b>112</b> (India) or your local emergency number first.</li>
         </ul>
