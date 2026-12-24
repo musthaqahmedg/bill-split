@@ -1,7 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, Animated, Easing, FlatList, Image, Linking, RefreshControl, ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { Alert, Animated, Dimensions, Easing, FlatList, Image, Linking, Platform, RefreshControl, ScrollView, StatusBar, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { Text } from '../services/SoraText';
+import { initialWindowMetrics } from 'react-native-safe-area-context';
+import { LinearGradient } from '../components/SafeGradient';
 import { listExpenses } from '../services/expenses';
 import { getNights, stats as nightStats } from '../services/safety';
 import { myFriends } from '../services/friends';
@@ -37,6 +39,9 @@ const hello = () => {
 };
 // 📣 v14: lime strip that scrolls forever at the top of Home
 const STRIP = 'PLAN ✦ PARTY ✦ SPLIT ✦ REPEAT ✦ '; // as in the final designs
+// 📱 24 Dec: the ticker starts below the phone's own clock / camera notch (was a fixed -40 that slid under it)
+const TOP = (initialWindowMetrics && initialWindowMetrics.insets && initialWindowMetrics.insets.top) || (Platform.OS === 'android' ? StatusBar.currentHeight || 24 : 0);
+const SCREEN_H = Dimensions.get('window').height;
 function Marquee() {
   const x = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -436,7 +441,9 @@ export default function HomeScreen({ onNewBill, onOpenBill, onFriends, onNotific
 
   return (
     <View style={styles.container}>
-      <Image source={BG} style={styles.bgImg} resizeMode="cover" />
+      <Image source={BG} style={[styles.bgImg, { height: Math.max(844, SCREEN_H) }]} resizeMode="cover" />
+      {/* soft fade into the tab bar, so the crowd art never ends in a hard band */}
+      <LinearGradient colors={['rgba(20,4,46,0)', C.bg]} style={styles.bgFade} pointerEvents="none" />
       {pop ? (
         <EventPopup
           visible
@@ -473,6 +480,7 @@ const styles = StyleSheet.create({
   // 🌙 Home (Spaces pipeline)
   // sizes measured from the final design (page 6) at 390 x 844
   bgImg: { position: 'absolute', top: 0, left: 0, right: 0, height: 844 },
+  bgFade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 140 },
   logoRow: { flexDirection: 'row', alignItems: 'center' },
   logoText: { color: C.text, fontSize: 28, fontWeight: '800', fontStyle: 'italic', transform: [{ skewX: '-10deg' }] },
   logoEight: { width: 30, height: 36, marginHorizontal: -1 },
@@ -512,7 +520,7 @@ const styles = StyleSheet.create({
   scanSub: { color: C.onLime, fontSize: 13, fontWeight: '700', opacity: 0.75, marginTop: 2 },
   scanGo: { fontFamily: F.display, color: C.onLime, fontSize: 28, marginLeft: 8 },
   container: { flex: 1, backgroundColor: C.bg },
-  list: { paddingTop: 60, paddingHorizontal: 22, paddingBottom: 24 },
+  list: { paddingTop: TOP + 18, paddingHorizontal: 22, paddingBottom: 24 },
   header: { flexDirection: 'row', alignItems: 'center', marginBottom: 14 },
   hello: { color: C.sub, fontSize: 13, marginTop: 4, marginBottom: 6 },
   vibe: { borderRadius: 16, paddingVertical: 12, paddingHorizontal: 14, marginRight: 8, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
@@ -522,7 +530,7 @@ const styles = StyleSheet.create({
   qEmoji: { fontSize: 40 },
   qLabel: { fontFamily: F.display, color: C.onLime, fontSize: 18, lineHeight: 22, marginTop: 8 },
   title: { fontSize: 28, lineHeight: 33, color: C.text, fontWeight: '800', marginTop: 2 },
-  strip: { marginHorizontal: -30, marginTop: -40, marginBottom: 24, backgroundColor: C.lime, paddingVertical: 7, overflow: 'hidden', transform: [{ rotate: '-2.5deg' }] },
+  strip: { marginHorizontal: -30, marginTop: 0, marginBottom: 24, backgroundColor: C.lime, paddingVertical: 7, overflow: 'hidden', transform: [{ rotate: '-2.5deg' }] },
   stripText: { fontFamily: F.display, color: C.onLime, fontSize: 13, width: 2400, flexWrap: 'nowrap' },
   clock: { fontFamily: F.pixel, color: C.sub, fontSize: 13 },
   outPill: { alignSelf: 'flex-start', backgroundColor: C.lime, borderRadius: 14, paddingVertical: 5, paddingHorizontal: 12, marginTop: 6, borderRightWidth: 3, borderBottomWidth: 4, borderRightColor: '#F7F7F9', borderBottomColor: '#F7F7F9' },
