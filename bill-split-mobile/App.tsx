@@ -616,6 +616,7 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
         people={people}
         initialClaims={claims}
         initialNonDrinkers={nonDrinkers}
+        bill={bill}
         onBack={() => setScreen('people')}
         onNext={(picked: any, dry: any) => {
           if (dry) setNonDrinkers(dry);

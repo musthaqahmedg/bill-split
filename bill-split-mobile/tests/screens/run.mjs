@@ -111,7 +111,7 @@ const stubs = {
 const soraDir = join(mobile, 'node_modules/@expo-google-fonts/sora');
 const SORA_CSS = ['300Light', '400Regular', '500Medium', '600SemiBold', '700Bold', '800ExtraBold']
   .map((w) => `@font-face{font-family:'Sora_${w}';src:url('${pathToFileURL(join(soraDir, w, 'Sora_' + w + '.ttf')).href}');}`).join('');
-const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', welcome: 'welcome.harness.jsx', landing: 'landing.harness.tsx', login: 'login.harness.jsx', home: 'home.harness.jsx', tabs: 'tabs.harness.jsx', chat: 'chat.harness.jsx' };
+const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', welcome: 'welcome.harness.jsx', landing: 'landing.harness.tsx', login: 'login.harness.jsx', home: 'home.harness.jsx', tabs: 'tabs.harness.jsx', chat: 'chat.harness.jsx', split8: 'split8.harness.jsx' };
 for (const name of Object.keys(ENTRY)) {
   const entry = join(here, ENTRY[name]);
   await esbuild.build({
@@ -188,35 +188,37 @@ console.log('\n🧾 Who had what? (app)');
   await p.goto(page('items'));
 await p.waitForTimeout(800);
 
-await check('title shows "What did you have?"', await has('What did'));
-await check('starts with Done · next person', await has('Done · next person'));
+await check('page 8 header: Split Bills', await has('Split Bills'));
+await check('Finalize greyed with 4 items unclaimed', await has('Finalize · 4 items unclaimed'));
+await check('unclaimed items say "Nobody yet · tap to claim"', await has('Nobody yet · tap to claim'));
 
 // You: fries, pizza, beer
 await p.getByText('French Fries Parmesan Garlic').click();
 await p.getByText('Rei Cotta Pizza - Large').click();
 await p.getByText('Kingfisher Ultra', { exact: false }).click();
-await check('footer counts 3 items for you', await has('You · 3 items picked'));
-await p.getByText('Done · next person').click();
+await check('You owe ₹1,570 for your 3 items', (await has('You owe')) && (await has('₹1,570')));
+await check('your item says Only you', await has('Only you'));
+await p.getByLabel('Pick items for Alina').click();
 await p.waitForTimeout(200);
 await check('next person is Alina', await has('Alina</') || (await p.locator('text=Alina').count()) > 1);
-await check('fries shows "also had this" for Alina', await has('also had this'));
+await check('Alina sees fries already has someone', await has('Only you'));
 await p.getByText('French Fries Parmesan Garlic').click();
 await p.getByText('Coke').click();
-await check('shared share shown (₹175 each)', await has('₹175 each'));
-await p.getByText('Done · next person').click();
+await check('fries now "Shared by 2 · ₹175 each"', await has('Shared by 2 · ₹175 each'));
+await p.getByLabel('Pick items for Anuraj').click();
 // Anuraj: not drinking → beer skipped
 await p.getByText('Not drinking?').click();
 await check('Anuraj marked not drinking', await has('Anuraj is not drinking'));
 await check('beer shows skipped note', await has("Not drinking, so this one's skipped"));
 await p.getByText('Rei Cotta Pizza - Large').click();
-await p.getByText('Done · next person').click();
+await p.getByLabel('Pick items for Kanchan').click();
 // Kanchan + Ram: beer
 await p.getByText('Kingfisher Ultra', { exact: false }).click();
-await check('"How many?" appears for a shared 3× beer', await has('How many?'));
-await p.getByText('Done · next person').click();
+await check('"How many did Kanchan have?" appears for a shared 3× beer', await has('How many did Kanchan have?'));
+await p.getByLabel('Pick items for Ram').click();
 await p.getByText('Kingfisher Ultra', { exact: false }).click();
-await check('last person + all claimed → SEE THE SPLIT', await has('SEE THE SPLIT'));
-await p.getByText('SEE THE SPLIT').click();
+await check('all claimed → Finalize turns on', await has('Finalize →'));
+await p.getByText('Finalize →').click();
 const r = await p.evaluate(() => window.__result);
 await check('split result handed on', !!r);
 if (r) {
@@ -229,7 +231,7 @@ if (r) {
 }
 // tap a face to jump back
 await p.getByText('Alina', { exact: true }).first().click();
-await check('tapping a face switches person', await has('Alina · 2 items picked'));
+await check('tapping a face switches person (Alina owes ₹265)', (await has('Alina owes')) && (await has('₹265')));
   await p.close();
 }
 
