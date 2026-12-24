@@ -342,7 +342,15 @@ export default function HomeScreen({ onNewBill, onOpenBill, onFriends, onNotific
         ) : null}
         {onProfile ? (
           <TouchableOpacity style={[styles.bell, styles.avatar]} onPress={onProfile} accessibilityLabel="Profile">
-            <Text style={styles.avatarText}>{name ? name[0].toUpperCase() : '👤'}</Text>
+            {name ? (
+              <Text style={styles.avatarText}>{name[0].toUpperCase()}</Text>
+            ) : (
+              // 👤 guests: a clean dark head-and-shoulders shape (the 👤 emoji looked muddy on lime)
+              <View style={styles.guestFace} accessibilityLabel="Guest">
+                <View style={styles.guestHead} />
+                <View style={styles.guestBody} />
+              </View>
+            )}
           </TouchableOpacity>
         ) : null}
       </View>
@@ -488,6 +496,9 @@ const styles = StyleSheet.create({
   streakText: { color: C.onLime, fontSize: 15, fontWeight: '800' },
   avatar: { backgroundColor: C.lime, borderWidth: 0, marginLeft: 10 },
   avatarText: { color: C.onLime, fontSize: 15, fontWeight: '800' },
+  guestFace: { alignItems: 'center', justifyContent: 'flex-end', width: 22, height: 20 },
+  guestHead: { width: 9, height: 9, borderRadius: 5, backgroundColor: C.onLime, marginBottom: 1 },
+  guestBody: { width: 18, height: 8, borderTopLeftRadius: 9, borderTopRightRadius: 9, backgroundColor: C.onLime },
   homeSection: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 4, marginBottom: 10 },
   homeSectionText: { color: C.text, fontSize: 13, fontWeight: '700' },
   kicker: { fontFamily: F.pixel, color: C.sub, fontSize: 11 },
