@@ -168,7 +168,7 @@ export default function TabBar({ current, onTab, onPlan, onBill }) {
 const styles = StyleSheet.create({
   bar: { flexDirection: 'row', backgroundColor: '#120624', borderTopWidth: 1, borderTopColor: '#4B1E8A', paddingTop: 10 }, // as in the final designs
   slot: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  icon: { fontSize: 22, lineHeight: 26 },
+  icon: { fontSize: 22, lineHeight: 32, paddingTop: 2 }, // 24 Dec: 26 cut the tops off iPhone emojis
   iconOff: { opacity: 0.45 },
   label: { color: C.sub, fontSize: 11, fontWeight: '700', marginTop: 4 },
   liveDot: { position: 'absolute', top: 6, right: '30%', width: 9, height: 9, borderRadius: 5, backgroundColor: C.lime, shadowColor: C.lime, shadowOpacity: 0.9, shadowRadius: 6, shadowOffset: { width: 0, height: 0 }, elevation: 4 },
