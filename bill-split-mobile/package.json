@@ -56,6 +56,8 @@
     "@expo/ngrok": "^4.1.0",
     "@types/react": "~19.2.2",
     "esbuild": "^0.24.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
     "playwright-core": "1.49",
     "typescript": "~6.0.3"
   },
