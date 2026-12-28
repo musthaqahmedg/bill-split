@@ -24,14 +24,19 @@ export default function Beta() {
         </p>
 
         <h2 style={s.h2}>Join in 2 minutes</h2>
+        <div style={s.warn}>
+          ⚠️ <b>Please do all 3 steps.</b> Joining the group alone doesn&apos;t count. Google only counts you after step 2, when you tap <b>&quot;Become a tester&quot;</b>.
+        </div>
         <ol style={s.ol}>
           <li style={s.li}>
-            <b>Join the tester group</b> with the Google account on your Android phone.
-            <br /><a style={s.btn} href={GROUP}>1 · Join the group</a>
+            <b>Join the tester group</b> with the Google account on your Android phone. It opens in a new tab, so <b>come back here</b> after joining.
+            <br /><a style={s.btn} href={GROUP} target="_blank" rel="noopener noreferrer">1 · Join the group ↗</a>
           </li>
-          <li style={s.li}>
-            <b>Become a tester</b> on Google Play (same Google account).
-            <br /><a style={s.btn} href={OPT_IN}>2 · Become a tester</a>
+          <li style={{ ...s.li, ...s.key }}>
+            <span style={s.badge}>MOST IMPORTANT</span><br />
+            <b>Tap &quot;Become a tester&quot;</b> on the Google Play page (same Google account). You should then see <b>&quot;You are a tester&quot;</b>.
+            <br /><a style={s.btn} href={OPT_IN} target="_blank" rel="noopener noreferrer">2 · Become a tester ↗</a>
+            <br /><span style={s.small}>If it says the page isn&apos;t available, wait a minute after joining the group and try again.</span>
           </li>
           <li style={s.li}>
             <b>Install {BRAND.name}</b> from the Play Store and <b>keep it for 14 days</b>. Open it now and then. That&apos;s it!
@@ -67,5 +72,9 @@ const s: Record<string, React.CSSProperties> = {
   btn: { display: 'inline-block', marginTop: 8, background: '#E2FF3B', color: '#0E0321', fontWeight: 800, borderRadius: 26, padding: '12px 22px', textDecoration: 'none' },
   ul: { color: '#E6DAFF', margin: 0, paddingLeft: 20 },
   link: { color: '#C9A8FF', fontWeight: 700 },
+  warn: { background: 'rgba(255,79,154,0.14)', border: '1px solid rgba(255,79,154,0.5)', borderRadius: 14, padding: '12px 14px', color: '#FFE3F0', fontSize: 15, margin: '0 0 16px' },
+  key: { background: 'rgba(226,255,59,0.08)', border: '1px solid rgba(226,255,59,0.45)', borderRadius: 14, padding: '12px 14px', marginLeft: -20, paddingLeft: 34 },
+  badge: { display: 'inline-block', background: '#E2FF3B', color: '#0E0321', fontSize: 11, fontWeight: 800, letterSpacing: 1, borderRadius: 8, padding: '2px 8px' },
+  small: { fontSize: 13, color: '#B8A6D9' },
   foot: { color: '#8C7AAE', fontSize: 13, marginTop: 32 },
 };

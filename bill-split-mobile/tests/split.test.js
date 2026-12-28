@@ -461,3 +461,34 @@ test('🗂️ Space netting: two bills, I paid one, Arun paid the other → one 
   assert.equal(n2.Bibin, undefined);
   assert.equal(n2.Arun, 100);
 });
+
+// 💡 Idea from a beta tester on Bluesky (28 Dec): shared starter + a discount + an awkward total,
+// then someone changes what they had AFTER claiming. Shares must still add up exactly, every time.
+test('edit after claiming: shared starter, discount, awkward total still add up exactly', () => {
+  const people = ['A', 'B', 'C'];
+  const items = [
+    { name: 'Shared nachos', price: 349, qty: 1 },
+    { name: 'Burger', price: 289, qty: 1 },
+    { name: 'Pasta', price: 333, qty: 1 },
+    { name: 'Mojito', price: 199, qty: 2 },
+  ];
+  const bill = { tax: 58.5, service_charge: 58.33, discount: 117, tip: 50 }; // awkward paise everywhere
+  const before = run({ people, items, bill, claims: [['A', 'B', 'C'], ['A'], ['B'], ['C', 'C']] });
+  // B changes their mind: had a mojito too (not the pasta), and leaves the nachos to A and C
+  const after = run({ people, items, bill, claims: [['A', 'C'], ['A'], ['C'], ['B', 'C']] });
+  for (const r of [before, after]) {
+    assert.equal(r.sum, Math.round(349 + 289 + 333 + 199 + 58.5 + 58.33 - 117 + 50));
+    assert.equal(sumOf(r.finalOf), r.sum);
+    for (const n of people) assert.ok(Number.isInteger(r.finalOf[n]), `${n} pays whole rupees`);
+  }
+  // The shared starter is split only between the people who shared it
+  const nachosB = after.shares.find((s) => s.name === 'B').mine.find((m) => m.name === 'Shared nachos');
+  assert.equal(nachosB, undefined);
+  // Many quick edits in a row never drift by even ₹1
+  let claims = [['A', 'B', 'C'], ['A'], ['B'], ['C', 'C']];
+  for (let k = 0; k < 50; k++) {
+    claims = claims.map((c, i) => (k % 3 === i % 3 ? [...c.slice(1), people[k % 3]] : c));
+    const r = run({ people, items, bill, claims });
+    assert.equal(sumOf(r.finalOf), r.sum, `edit #${k + 1}`);
+  }
+});
