@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { paidMap, transfers } from '../services/settle.js';
 import { computeSplit } from '../services/splitEngine.js';
+import { demoNumbers } from '../services/fairDemo.js';
 
 const sumOf = (o) => Object.values(o).reduce((a, b) => a + b, 0);
 const run = (args) => computeSplit(args);
@@ -491,4 +492,13 @@ test('edit after claiming: shared starter, discount, awkward total still add up 
     const r = run({ people, items, bill, claims });
     assert.equal(sumOf(r.finalOf), r.sum, `edit #${k + 1}`);
   }
+});
+
+test('first-open demo: equal ₹591 each vs fair, mocktail person saves ₹213', () => {
+  const { total, equal, fair, saves } = demoNumbers();
+  assert.equal(total, 2363);
+  assert.equal(equal, 591);
+  assert.equal(sumOf(fair), total);
+  assert.equal(fair.Asha, 378);
+  assert.equal(saves, 213);
 });

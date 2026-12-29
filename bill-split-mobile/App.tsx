@@ -57,6 +57,7 @@ import PlanNightScreen from './screens/PlanNightScreen';
 import EventScreen from './screens/EventScreen';
 import Tour, { resetTour, tourDone } from './components/Tour';
 import IntroStory from './screens/IntroStory';
+import FairSplitDemo from './screens/FairSplitDemo';
 import PocketsScreen from './screens/PocketsScreen';
 import { goingOutGuard } from './services/pockets';
 import Celebrate from './screens/Celebrate';
@@ -95,6 +96,7 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
   const [checking, setChecking] = useState(true); // looking for a saved login
   const [introDone, setIntroDone] = useState(false); // 💡 neon logo intro played (or skipped)
   const [welcomed, setWelcomed] = useState(true); // seen the welcome slides on this phone?
+  const [demoSeen, setDemoSeen] = useState(true); // ⚖️ seen the equal-vs-fair demo (first open only)
   const [guest, setGuest] = useState(false); // 👤 trying the app without an account
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((_e, session) => setGuest(!!(session && session.user && (session.user as any).is_anonymous)));
@@ -412,7 +414,9 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
         } else if (data.session) setLocked(true);
         else {
           const seen = await AsyncStorage.getItem('vibeout.welcomed').catch(() => null);
+          const demo = await AsyncStorage.getItem('vibeout.fairDemo').catch(() => null);
           setWelcomed(!!seen);
+          setDemoSeen(!!seen || !!demo); // people who already used the app skip the demo
         }
       })
       .finally(() => setTimeout(() => setChecking(false), Math.max(0, 1100 - (Date.now() - openedAt))));
@@ -459,6 +463,16 @@ function App({ onScreen, registerNav, onBug }: { onScreen?: (s: string) => void;
   }
 
   if (!loggedIn) {
+    if (!welcomed && !demoSeen) {
+      return (
+        <FairSplitDemo
+          onDone={() => {
+            AsyncStorage.setItem('vibeout.fairDemo', '1').catch(() => {});
+            setDemoSeen(true);
+          }}
+        />
+      );
+    }
     if (!welcomed) {
       return (
         <WelcomeScreen

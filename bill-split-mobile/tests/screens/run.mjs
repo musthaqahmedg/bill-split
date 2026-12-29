@@ -112,7 +112,7 @@ const stubs = {
 const soraDir = join(mobile, 'node_modules/@expo-google-fonts/sora');
 const SORA_CSS = ['300Light', '400Regular', '500Medium', '600SemiBold', '700Bold', '800ExtraBold']
   .map((w) => `@font-face{font-family:'Sora_${w}';src:url('${pathToFileURL(join(soraDir, w, 'Sora_' + w + '.ttf')).href}');}`).join('');
-const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', welcome: 'welcome.harness.jsx', landing: 'landing.harness.tsx', login: 'login.harness.jsx', home: 'home.harness.jsx', tabs: 'tabs.harness.jsx', chat: 'chat.harness.jsx', split8: 'split8.harness.jsx', homeguest: 'homeguest.harness.jsx' };
+const ENTRY = { items: 'items.harness.jsx', billpage: 'billpage.harness.tsx', invite: 'invite.harness.tsx', billqr: 'billqr.harness.jsx', sendbills: 'sendbills.harness.jsx', paypage: 'paypage.harness.tsx', backtap: 'backtap.harness.jsx', groupshot: 'groupshot.harness.jsx', me: 'me.harness.jsx', splash: 'splash.harness.jsx', welcome: 'welcome.harness.jsx', fairdemo: 'fairdemo.harness.jsx', landing: 'landing.harness.tsx', login: 'login.harness.jsx', home: 'home.harness.jsx', tabs: 'tabs.harness.jsx', chat: 'chat.harness.jsx', split8: 'split8.harness.jsx', homeguest: 'homeguest.harness.jsx' };
 for (const name of Object.keys(ENTRY)) {
   const entry = join(here, ENTRY[name]);
   await esbuild.build({
@@ -146,6 +146,27 @@ async function newPage() {
   const p = await b.newPage({ viewport: { width: 390, height: 844 } });
   p.on('pageerror', (e) => errors.push(String(e)));
   return p;
+}
+
+console.log('\n⚖️ First-open demo (equal vs fair)');
+{
+  const p = await newPage();
+  const has = async (t) => (await p.getByText(t, { exact: false }).count()) > 0;
+  await p.goto(page('fairdemo'));
+  await p.waitForTimeout(600);
+  await check('starts with the equal split: everyone ₹591', (await has('split\nit equally')) || (await has('split')) && (await p.getByText('₹591', { exact: true }).count()) === 4);
+  await check('bill shows the total ₹2363', await has('₹2363'));
+  if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT + '-1.png' });
+  await p.getByText('✨ Split it fairly', { exact: true }).click();
+  await p.waitForTimeout(1600);
+  await check('fair split: Asha ₹378, cocktail drinkers ₹661–662', (await has('₹378')) && (await has('₹662')) && (await has('₹661')));
+  await check('explains Asha overpaid ₹213', await has('pay ₹213'));
+  if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT + '-2.png' });
+  await p.getByText('Try it with your bill →', { exact: true }).click();
+  await check('"Try it with your bill" moves on', await p.evaluate(() => window.__demoDone === 1));
+  await p.getByText('Skip', { exact: true }).click();
+  await check('Skip moves on too', await p.evaluate(() => window.__demoDone === 2));
+  await p.close();
 }
 
 console.log('\n👋 Welcome slides (app, pages 3–5 design)');
