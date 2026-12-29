@@ -41,7 +41,7 @@ const stubs = {
         chat: 'export const REACTIONS=["🔥","😂","❤️"];export const createPoll=async()=>{};export const getPolls=async()=>[];export const getReactions=async()=>[];export const listMessages=async()=>window.__chat.messages;export const markChatSeen=()=>{};export const onNewMessage=()=>()=>{};export const react=async()=>null;export const sendMessage=async(x)=>({id:"n"+Date.now(),member_id:x.memberId,sender_name:"Me",body:x.body,created_at:new Date().toISOString()});export const votePoll=async()=>{};export const postPayRequest=async()=>{};export const REPORT_REASONS=[["spam","🗑️ Spam or scam"]];export const reportMessage=async(id,r)=>{window.__reported=[id,r];};',
         parties: 'export const getParty=async()=>window.__chat.party;',
         blocks: 'export const blockedMembers=async()=>[];export const blockSender=async(id)=>{window.__blocked=id;return "x";};',
-        photos: 'export const addPhotos=async()=>0;export const photoUrl=(p)=>p;',
+        photos: 'export const addPhotos=async()=>0;export const signPhotos=async(ps)=>Object.fromEntries(ps.map((p)=>[p,p]));',
         bookings: 'export const STATUS={confirmed:{icon:"✅"},pending:{icon:"⏳"}};export const partyBooking=async()=>window.__chat.pinned;',
         profile: 'export const getProfile=async()=>({name:"Gautham"});',
         active: 'export const useFriendsActive=()=>()=>null;',

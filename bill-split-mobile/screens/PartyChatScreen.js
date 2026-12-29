@@ -6,7 +6,7 @@ import FloatUp from './FloatUp';
 import NewPollSheet from './NewPollSheet';
 import PollCard from './PollCard';
 import { getParty } from '../services/parties';
-import { addPhotos, photoUrl } from '../services/photos';
+import { addPhotos, signPhotos } from '../services/photos';
 import { STATUS, partyBooking } from '../services/bookings';
 import { getProfile } from '../services/profile';
 import { C, F } from '../services/theme';
@@ -40,6 +40,14 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
   const [pollOpen, setPollOpen] = useState(false);
   const [uploading, setUploading] = useState(null); // 📸 "1/3" while photos upload
   const [viewer, setViewer] = useState(null); // 📸 full-screen photo
+  const [photoUrls, setPhotoUrls] = useState({}); // 🔐 photo path -> short-lived signed link
+  const photoKey = (messages || []).flatMap((m) => (m.ref && m.ref.type === 'photos' && Array.isArray(m.ref.paths) ? m.ref.paths.slice(0, 4) : [])).join('|');
+  useEffect(() => {
+    if (!photoKey) return;
+    let live = true;
+    signPhotos(photoKey.split('|')).then((u) => live && setPhotoUrls((old) => ({ ...old, ...u }))).catch(() => {});
+    return () => { live = false; };
+  }, [photoKey]);
   const [more, setMore] = useState(false); // ➕ the tray behind the + button
   const listRef = useRef(null);
 
@@ -214,9 +222,9 @@ export default function PartyChatScreen({ partyId, onBack, onOpenBill, onOpenBoo
           {!mine ? <Text style={[styles.sender, { color: colorFor(item.sender_name), marginLeft: 4 }]}>{item.sender_name}</Text> : null}
           <View style={styles.photoGrid}>
             {shown.map((pth, i) => (
-              <TouchableOpacity key={pth} onPress={() => setViewer(photoUrl(pth))} activeOpacity={0.85}
+              <TouchableOpacity key={pth} onPress={() => photoUrls[pth] && setViewer(photoUrls[pth])} activeOpacity={0.85}
                 style={[styles.photoCell, shown.length === 1 && styles.photoOne]}>
-                <Image source={{ uri: photoUrl(pth) }} style={styles.photoImg} resizeMode="cover" />
+                {photoUrls[pth] ? <Image source={{ uri: photoUrls[pth] }} style={styles.photoImg} resizeMode="cover" /> : <View style={styles.photoImg} />}
                 {i === 3 && paths.length > 4 ? (
                   <View style={styles.photoMore}><Text style={styles.photoMoreText}>+{paths.length - 4}</Text></View>
                 ) : null}

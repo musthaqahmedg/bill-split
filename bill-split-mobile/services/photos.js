@@ -32,12 +32,32 @@ export async function shrink(asset, max = 1280) {
   return ImageManipulator.manipulateAsync(asset.uri, [{ resize: { width } }], { format: ImageManipulator.SaveFormat.JPEG, compress: 0.7, base64: true });
 }
 
-export const photoUrl = (path) => supabase.storage.from('party-photos').getPublicUrl(path).data.publicUrl;
+// 🔐 29 Dec: photos load through signed links that expire (the bucket goes private once testers have this update).
+// Kept for 50 minutes so scrolling doesn't ask again; until the switch, the public link is the fallback.
+const publicUrl = (path) => supabase.storage.from('party-photos').getPublicUrl(path).data.publicUrl;
+const signed = new Map(); // path -> { url, until }
+export async function signPhotos(paths) {
+  const now = Date.now();
+  const need = [...new Set(paths)].filter((p) => !(signed.get(p)?.until > now));
+  if (need.length) {
+    try {
+      const { data, error } = await supabase.storage.from('party-photos').createSignedUrls(need, 3600);
+      if (!error) (data || []).forEach((d) => d.signedUrl && signed.set(d.path, { url: d.signedUrl, until: now + 50 * 60 * 1000 }));
+    } catch (e) { /* fall back below */ }
+  }
+  const out = {};
+  for (const p of paths) out[p] = signed.get(p)?.url || publicUrl(p);
+  return out;
+}
+const withUrls = async (rows) => {
+  const urls = await signPhotos(rows.map((r) => r.path));
+  return rows.map((p) => ({ ...p, url: urls[p.path] }));
+};
 
 export async function listPhotos(partyId) {
   const { data, error } = await supabase.from('party_photos').select('*').eq('party_id', partyId).order('created_at', { ascending: false });
   if (error) throw error;
-  return (data || []).map((p) => ({ ...p, url: photoUrl(p.path) }));
+  return withUrls(data || []);
 }
 
 // Pick up to 10 photos (or take one), shrink, upload, then tell the group
@@ -74,5 +94,5 @@ export async function deletePhoto(photo) {
 export async function listAllPhotos(limit = 120) {
   const { data, error } = await supabase.from('party_photos').select('id, party_id, path, created_at').order('created_at', { ascending: false }).limit(limit);
   if (error) throw error;
-  return (data || []).map((p) => ({ ...p, url: photoUrl(p.path) }));
+  return withUrls(data || []);
 }

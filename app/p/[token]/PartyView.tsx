@@ -534,7 +534,8 @@ export default function PartyView({ party, token, supabaseUrl, supabaseKey }: {
             <p style={s.label}>📸 Photos · {photos.length}</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 4, marginBottom: 16 }}>
               {photos.map((ph) => {
-                const url = `${supabaseUrl}/storage/v1/object/public/party-photos/${ph.path}`;
+                // 📸 29 Dec: through our checker (only people with this party's link), which hands out a 1-hour signed link
+                const url = `${supabaseUrl}/functions/v1/party-photo?t=${token}&p=${encodeURIComponent(ph.path)}`;
                 return (
                   <a key={ph.id} href={url} target="_blank" rel="noreferrer" title={`📸 ${ph.uploader_name}`}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
